@@ -41,8 +41,8 @@ RUN \
       apt-get -yqq update \
       && DEBIAN_FRONTEND=noninteractive apt-get -yqq -o Dpkg::Options::=--force-confold upgrade \
       && apt-get -yqq install --no-install-recommends --no-install-suggests \
-        apt-file apt-utils bats build-essential ca-certificates curl extrepo ffmpeg file git gnupg jq passwd \
-        libffi-dev ripgrep rsync tini tree unzip util-linux vim wget zsh
+        apt-file apt-utils bats bubblewrap build-essential ca-certificates curl extrepo ffmpeg file git gnupg jq passwd \
+        libffi-dev ripgrep rsync socat tini tree unzip util-linux vim wget zsh
 
 # hadolint ignore=DL3008
 RUN \
@@ -84,7 +84,10 @@ RUN \
 
 RUN \
       groupadd --gid "${USER_GID}" "${USER_NAME}" \
-      && useradd --uid "${USER_UID}" --gid "${USER_GID}" --shell /usr/bin/zsh --create-home "${USER_NAME}"
+      && useradd --uid "${USER_UID}" --gid "${USER_GID}" --shell /usr/bin/zsh --create-home "${USER_NAME}" \
+      && install -d -m 0700 -o "${USER_UID}" -g "${USER_GID}" \
+        /workspace /workspace/repos /workspace/.agsrv-stage /workspace/.agsrv-state \
+      && install -d -m 0755 -o "${USER_UID}" -g "${USER_GID}" /opt/agsrv
 
 HEALTHCHECK NONE
 
@@ -150,6 +153,15 @@ RUN \
       && node --version \
       && npm --version \
       && npx --version
+
+# agsrv runs in its own environment so its dependencies cannot change the dev tools in /opt/cli/.venv.
+RUN \
+      --mount=type=cache,target=/opt/agent/.cache/uv,uid="${USER_UID}",gid="${USER_GID}",sharing=locked \
+      UV_PROJECT_ENVIRONMENT=/opt/agsrv/.venv uv sync --project /opt/cli --locked --no-default-groups \
+        --group agsrv --python 3.13 --no-install-project \
+      && /opt/agsrv/.venv/bin/python -c 'from agsrv.main import app' \
+      && /opt/agsrv/.venv/bin/uvicorn --version \
+      && find /opt/agsrv/.venv -type d -name __pycache__ -prune -exec rm -rf {} +
 
 RUN \
       --mount=type=cache,target=/opt/agent/.cache/uv,uid="${USER_UID}",gid="${USER_GID}",sharing=locked \
