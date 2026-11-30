@@ -92,9 +92,48 @@ services:
       - capability-token
       - --ws-token-file
       - /run/secrets/CODEX_WS_TOKEN
+  agsrv:
+    extends:
+      service: herdr
+    profiles:
+      - agsrv
+    container_name: agsrv
+    restart: unless-stopped
+    tty: false
+    stdin_open: false
+    working_dir: /workspace/repos
+    volumes:
+      - agsrv-data:/workspace
+    environment:
+      AGSRV_API_KEY: ${AGSRV_API_KEY:-}
+      AGSRV_WORKSPACE_ROOT: /workspace/repos
+      AGSRV_TMP_STAGING_DIRS: /workspace=/workspace/.agsrv-stage
+      AGSRV_JOBS_DB_PATH: /workspace/.agsrv-state/jobs.sqlite3
+      AGSRV_ALLOW_UNAUTHENTICATED: 'false'
+      AGSRV_ALLOW_UNSANDBOXED: ${AGSRV_ALLOW_UNSANDBOXED:-false}
+      AGSRV_MUSE_ENABLED: ${AGSRV_MUSE_ENABLED:-false}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports:
+      - '127.0.0.1:8000:8000'
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, http://127.0.0.1:8000/health]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    command:
+      - /opt/agsrv/.venv/bin/uvicorn
+      - agsrv.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - '8000'
+      - --workers
+      - '1'
 volumes:
   home-data:
   hermes-data:
+  agsrv-data:
 secrets:
   CODEX_WS_TOKEN:
     environment: CODEX_WS_TOKEN
