@@ -4,10 +4,10 @@ requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
     "python_full_version >= '3.14' and sys_platform != 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
-    "python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
-    "python_full_version < '3.14' and sys_platform != 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
     "python_full_version >= '3.14' and sys_platform == 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "python_full_version >= '3.14' and sys_platform != 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
+    "python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
+    "python_full_version < '3.14' and sys_platform != 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
     "python_full_version < '3.14' and sys_platform == 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "python_full_version < '3.14' and sys_platform != 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "extra != 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
@@ -669,7 +669,7 @@ wheels = [
 
 [[package]]
 name = "checkov"
-version = "3.4.6"
+version = "3.4.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiodns" },
@@ -717,9 +717,9 @@ dependencies = [
     { name = "urllib3" },
     { name = "yarl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5e/da/fd908b2db5e0f98fb6232bfa1a3b1b7fe715761ab92f88ad7a882ad1a2a3/checkov-3.4.6.tar.gz", hash = "sha256:22c5a5bb41477e251f4ba19a2a7a412f472e6d86e76ecb1cdec94eea267259e1", size = 1019309, upload-time = "2026-11-19T08:14:51.11Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8a/47/44eb31abd56b9088446884def9d2b5662e82f8ac8723f1b5bbb36b98773c/checkov-3.4.7.tar.gz", hash = "sha256:c63c6180e6fce7ecaec9cad92f6234ae0f6224d8d4ebae798c0d531dde41ea9b", size = 1019416, upload-time = "2026-11-23T13:14:12.76Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d0/a9/9537bff495290367645dd648b6a1675c3fa345c9425c300730e929331466/checkov-3.4.6-py3-none-any.whl", hash = "sha256:bbc2a90f803ec38ecfd8ed41a12388a5ec4a9ca992e925b7bddfcbc5a0530a5e", size = 2333105, upload-time = "2026-11-19T08:14:47.908Z" },
+    { url = "https://files.pythonhosted.org/packages/a8/02/0f06d9d84c253108f6a1cbf4fa1ec84e6c73a890db3dc114081953aab8bd/checkov-3.4.7-py3-none-any.whl", hash = "sha256:89397fbdffd2243d83b455f17dc5d974a40f2f4b0da4de77d6669d4294a15b4d", size = 2333112, upload-time = "2026-11-23T13:14:10.27Z" },
 ]
 
 [[package]]
@@ -878,17 +878,18 @@ wheels = [
 
 [[package]]
 name = "cyclonedx-python-lib"
-version = "7.6.2"
+version = "11.13.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "license-expression" },
     { name = "packageurl-python" },
     { name = "py-serializable" },
     { name = "sortedcontainers" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/36/8f/a2de02ce7263312b51cb3946593b608ef996949295b69b31a9ed0e71ec92/cyclonedx_python_lib-7.6.2.tar.gz", hash = "sha256:31186c5725ac0cfcca433759a407b1424686cdc867b47cc86e6cf83691310903", size = 1124315, upload-time = "2024-10-07T13:21:28.128Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/4e/7f/a09cf54454f1ab46c3c0c37626a8cff9258b24835a6ed9054dfc22ba8e6c/cyclonedx_python_lib-11.13.0.tar.gz", hash = "sha256:f347c0499befdef9f8265fecc796907c1cbe211bd7d94f576e1596a70d040c36", size = 1468611, upload-time = "2026-11-26T11:15:50.356Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cf/27/9ec1959eb4c23bdbec690f17a64562e664746762c0b8becf3ec2e95579d7/cyclonedx_python_lib-7.6.2-py3-none-any.whl", hash = "sha256:c42fab352cc0f7418d1b30def6751d9067ebcf0e8e4be210fc14d6e742a9edcc", size = 361381, upload-time = "2024-10-07T13:21:25.718Z" },
+    { url = "https://files.pythonhosted.org/packages/8f/af/29802c29d7232c14fb5ade323054c0704dc17fcd5d1645e99fa903948f17/cyclonedx_python_lib-11.13.0-py3-none-any.whl", hash = "sha256:e0aaeb8c9c2303af93764cefb4bc7b845ab77673540e7aaa6a650e43733ad7a7", size = 539788, upload-time = "2026-11-26T11:15:48.855Z" },
 ]
 
 [[package]]
@@ -2275,14 +2276,14 @@ wheels = [
 
 [[package]]
 name = "py-serializable"
-version = "1.1.2"
+version = "2.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "defusedxml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/16/cf/6e482507764034d6c41423a19f33fdd59655052fdb2ca4358faa3b0bcfd1/py_serializable-1.1.2.tar.gz", hash = "sha256:89af30bc319047d4aa0d8708af412f6ce73835e18bacf1a080028bb9e2f42bdb", size = 55844, upload-time = "2024-10-01T15:55:43.642Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/48/8c/cad9596066de835b304be48b0eefa30dae1834afae6e670805831cc05ea2/py_serializable-2.2.0.tar.gz", hash = "sha256:8e4fa02e8de819c0488ccdb69c2d3109274adcf224c02357fd8729cb12727aab", size = 52608, upload-time = "2026-11-06T13:43:39.943Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/30/f2/3483060562245668bb07193b65277f0ea619cabf530deb351911eb0453eb/py_serializable-1.1.2-py3-none-any.whl", hash = "sha256:801be61b0a1ba64c3861f7c624f1de5cfbbabf8b458acc9cdda91e8f7e5effa1", size = 22786, upload-time = "2024-10-01T15:55:42.498Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/56/94f6a9ac81193713e6be0d41c62d6b916b53c814c05d8b3a0d90976db0d6/py_serializable-2.2.0-py3-none-any.whl", hash = "sha256:2cce775abc5aac12115f9ff572a145c7276d04a770090334bd4e51ed9c782415", size = 23101, upload-time = "2026-11-06T13:43:38.593Z" },
 ]
 
 [[package]]
