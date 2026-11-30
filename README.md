@@ -122,8 +122,8 @@ subsequent container recreations. To rotate it, export a new value and run
 
 [agsrv](https://github.com/dceoy/agsrv) provides a REST API for remote Claude,
 Codex, and optionally Muse execution. The image installs agsrv 0.6.1 from PyPI,
-pinned in `pyproject.toml` and locked in `uv.lock`, into the shared uv
-environment at `/opt/cli/.venv`.
+pinned in the `agsrv` dependency group of `pyproject.toml` and locked in
+`uv.lock`, into its own uv environment at `/opt/agsrv/.venv` on Python 3.13.
 
 Generate and retain a dedicated API key in the local, gitignored `.env` file
 (mode 0600), or export it in the shell:

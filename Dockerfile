@@ -86,7 +86,8 @@ RUN \
       groupadd --gid "${USER_GID}" "${USER_NAME}" \
       && useradd --uid "${USER_UID}" --gid "${USER_GID}" --shell /usr/bin/zsh --create-home "${USER_NAME}" \
       && install -d -m 0700 -o "${USER_UID}" -g "${USER_GID}" \
-        /workspace /workspace/repos /workspace/.agsrv-stage /workspace/.agsrv-state
+        /workspace /workspace/repos /workspace/.agsrv-stage /workspace/.agsrv-state \
+      && install -d -m 0755 -o "${USER_UID}" -g "${USER_GID}" /opt/agsrv
 
 HEALTHCHECK NONE
 
@@ -114,9 +115,7 @@ RUN \
       cp /tmp/pyproject.toml /tmp/uv.lock /opt/cli/ \
       && uv sync --project /opt/cli --locked \
       && python --version \
-      && find /opt/cli/.venv -type d -name __pycache__ -prune -exec rm -rf {} + \
-      && /opt/cli/.venv/bin/python -c 'from agsrv.main import app' \
-      && /opt/cli/.venv/bin/uvicorn --version
+      && find /opt/cli/.venv -type d -name __pycache__ -prune -exec rm -rf {} +
 
 # hadolint ignore=DL4006
 RUN \
@@ -154,6 +153,15 @@ RUN \
       && node --version \
       && npm --version \
       && npx --version
+
+# agsrv runs in its own environment so its dependencies cannot change the dev tools in /opt/cli/.venv.
+RUN \
+      --mount=type=cache,target=/opt/agent/.cache/uv,uid="${USER_UID}",gid="${USER_GID}",sharing=locked \
+      UV_PROJECT_ENVIRONMENT=/opt/agsrv/.venv uv sync --project /opt/cli --locked --no-default-groups \
+        --group agsrv --python 3.13 --no-install-project \
+      && /opt/agsrv/.venv/bin/python -c 'from agsrv.main import app' \
+      && /opt/agsrv/.venv/bin/uvicorn --version \
+      && find /opt/agsrv/.venv -type d -name __pycache__ -prune -exec rm -rf {} +
 
 RUN \
       --mount=type=cache,target=/opt/agent/.cache/uv,uid="${USER_UID}",gid="${USER_GID}",sharing=locked \
