@@ -41,8 +41,8 @@ RUN \
       apt-get -yqq update \
       && DEBIAN_FRONTEND=noninteractive apt-get -yqq -o Dpkg::Options::=--force-confold upgrade \
       && apt-get -yqq install --no-install-recommends --no-install-suggests \
-        apt-file apt-utils bats build-essential ca-certificates curl extrepo ffmpeg file git gnupg jq passwd \
-        libffi-dev ripgrep rsync tini tree unzip util-linux vim wget zsh
+        apt-file apt-utils bats bubblewrap build-essential ca-certificates curl extrepo ffmpeg file git gnupg jq passwd \
+        libffi-dev ripgrep rsync socat tini tree unzip util-linux vim wget zsh
 
 # hadolint ignore=DL3008
 RUN \
@@ -84,7 +84,10 @@ RUN \
 
 RUN \
       groupadd --gid "${USER_GID}" "${USER_NAME}" \
-      && useradd --uid "${USER_UID}" --gid "${USER_GID}" --shell /usr/bin/zsh --create-home "${USER_NAME}"
+      && useradd --uid "${USER_UID}" --gid "${USER_GID}" --shell /usr/bin/zsh --create-home "${USER_NAME}" \
+      && install -d -m 0755 -o "${USER_UID}" -g "${USER_GID}" /opt/agsrv \
+      && install -d -m 0700 -o "${USER_UID}" -g "${USER_GID}" \
+        /workspace /workspace/repos /workspace/.agsrv-stage /workspace/.agsrv-state
 
 HEALTHCHECK NONE
 
@@ -158,6 +161,15 @@ RUN \
       && env -u UV_PYTHON_PREFERENCE mise exec -- install.sh --branch "v${HERMES_VERSION}" --dir /opt/cli/hermes \
         --hermes-home /var/lib/hermes --skip-setup --skip-browser \
       && find /opt/cli/hermes -type d -name __pycache__ -prune -exec rm -rf {} +
+
+# Install agsrv in its own environment using the upstream runtime lockfile.
+RUN \
+      --mount=type=cache,target=/opt/agent/.cache/uv,uid="${USER_UID}",gid="${USER_GID}",sharing=locked \
+      git clone --depth 1 --branch v0.6.1 https://github.com/dceoy/agsrv.git /opt/agsrv \
+      && test "$(git -C /opt/agsrv rev-parse HEAD)" = '7bfa67ad38c3daee397f56ae9fa12a0adac51939' \
+      && uv sync --project /opt/agsrv --locked --no-dev --no-editable --python 3.13 \
+      && /opt/agsrv/.venv/bin/python -c 'from agsrv.main import app' \
+      && /opt/agsrv/.venv/bin/uvicorn --version
 
 # hadolint ignore=DL3002,DL3066
 USER root
