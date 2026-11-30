@@ -85,7 +85,6 @@ RUN \
 RUN \
       groupadd --gid "${USER_GID}" "${USER_NAME}" \
       && useradd --uid "${USER_UID}" --gid "${USER_GID}" --shell /usr/bin/zsh --create-home "${USER_NAME}" \
-      && install -d -m 0755 -o "${USER_UID}" -g "${USER_GID}" /opt/agsrv \
       && install -d -m 0700 -o "${USER_UID}" -g "${USER_GID}" \
         /workspace /workspace/repos /workspace/.agsrv-stage /workspace/.agsrv-state
 
@@ -115,7 +114,9 @@ RUN \
       cp /tmp/pyproject.toml /tmp/uv.lock /opt/cli/ \
       && uv sync --project /opt/cli --locked \
       && python --version \
-      && find /opt/cli/.venv -type d -name __pycache__ -prune -exec rm -rf {} +
+      && find /opt/cli/.venv -type d -name __pycache__ -prune -exec rm -rf {} + \
+      && /opt/cli/.venv/bin/python -c 'from agsrv.main import app' \
+      && /opt/cli/.venv/bin/uvicorn --version
 
 # hadolint ignore=DL4006
 RUN \
@@ -161,15 +162,6 @@ RUN \
       && env -u UV_PYTHON_PREFERENCE mise exec -- install.sh --branch "v${HERMES_VERSION}" --dir /opt/cli/hermes \
         --hermes-home /var/lib/hermes --skip-setup --skip-browser \
       && find /opt/cli/hermes -type d -name __pycache__ -prune -exec rm -rf {} +
-
-# Install agsrv in its own environment using the upstream runtime lockfile.
-RUN \
-      --mount=type=cache,target=/opt/agent/.cache/uv,uid="${USER_UID}",gid="${USER_GID}",sharing=locked \
-      git clone --depth 1 --branch v0.6.1 https://github.com/dceoy/agsrv.git /opt/agsrv \
-      && test "$(git -C /opt/agsrv rev-parse HEAD)" = '7bfa67ad38c3daee397f56ae9fa12a0adac51939' \
-      && uv sync --project /opt/agsrv --locked --no-dev --no-editable --python 3.13 \
-      && /opt/agsrv/.venv/bin/python -c 'from agsrv.main import app' \
-      && /opt/agsrv/.venv/bin/uvicorn --version
 
 # hadolint ignore=DL3002,DL3066
 USER root
