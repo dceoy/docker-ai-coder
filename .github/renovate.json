@@ -5,6 +5,8 @@
     "group:all"
   ],
   "minimumReleaseAge": "1 day",
+  "platformAutomerge": false,
+  "ignoreTests": false,
   "lockFileMaintenance": {
     "enabled": true,
     "groupName": "All dependency lockfiles",
@@ -13,6 +15,16 @@
     ]
   },
   "packageRules": [
+    {
+      "description": "Automerge non-major updates after passing CI",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "automerge": true,
+      "automergeType": "pr"
+    },
     {
       "description": "Dependabot manages GitHub Actions and container updates",
       "matchManagers": [
