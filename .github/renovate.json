@@ -16,11 +16,12 @@
   },
   "packageRules": [
     {
-      "description": "Automerge non-major updates after passing CI",
+      "description": "Automerge non-major updates and lockfile maintenance after passing CI",
       "matchUpdateTypes": [
         "minor",
         "patch",
-        "digest"
+        "digest",
+        "lockFileMaintenance"
       ],
       "automerge": true,
       "automergeType": "pr"
@@ -70,12 +71,11 @@
       "enabled": false
     },
     {
-      "description": "Review lockfile maintenance updates",
+      "description": "Lockfile cooldown is enforced by package managers",
       "matchUpdateTypes": [
         "lockFileMaintenance"
       ],
-      "minimumReleaseAge": null,
-      "automerge": false
+      "minimumReleaseAge": null
     }
   ]
 }
