@@ -106,42 +106,42 @@ checksum = "sha256:9612ee5a32a13e917fda84a0dce8028264c3fec1e8ca2738d1d43c312c675
 url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-594.0.1-windows-x86_64-bundled-python.zip"
 
 [[tools."github:NousResearch/hermes-agent"]]
-version = "0.23.5"
+version = "0.23.6"
 backend = "github:NousResearch/hermes-agent"
-specifiers = ["v0.23.5"]
+specifiers = ["v0.23.6"]
 
 [tools."github:NousResearch/hermes-agent".options]
 url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v{{ version }}.tar.gz"
 
 [tools."github:NousResearch/hermes-agent"."platforms.linux-arm64"]
-checksum = "sha256:4475ee948e831245b11a339fa08811ab471bd487ee503c7b31bc3200493820b8"
-url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.5.tar.gz"
-url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.5.tar.gz"
+checksum = "sha256:bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c"
+url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
+url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
 
 [tools."github:NousResearch/hermes-agent"."platforms.linux-arm64-musl"]
-checksum = "sha256:4475ee948e831245b11a339fa08811ab471bd487ee503c7b31bc3200493820b8"
-url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.5.tar.gz"
-url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.5.tar.gz"
+checksum = "sha256:bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c"
+url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
+url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
 
 [tools."github:NousResearch/hermes-agent"."platforms.linux-x64"]
-checksum = "sha256:4475ee948e831245b11a339fa08811ab471bd487ee503c7b31bc3200493820b8"
-url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.5.tar.gz"
-url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.5.tar.gz"
+checksum = "sha256:bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c"
+url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
+url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
 
 [tools."github:NousResearch/hermes-agent"."platforms.linux-x64-musl"]
-checksum = "sha256:4475ee948e831245b11a339fa08811ab471bd487ee503c7b31bc3200493820b8"
-url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.5.tar.gz"
-url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.5.tar.gz"
+checksum = "sha256:bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c"
+url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
+url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
 
 [tools."github:NousResearch/hermes-agent"."platforms.macos-arm64"]
-checksum = "sha256:4475ee948e831245b11a339fa08811ab471bd487ee503c7b31bc3200493820b8"
-url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.5.tar.gz"
-url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.5.tar.gz"
+checksum = "sha256:bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c"
+url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
+url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
 
 [tools."github:NousResearch/hermes-agent"."platforms.macos-x64"]
-checksum = "sha256:4475ee948e831245b11a339fa08811ab471bd487ee503c7b31bc3200493820b8"
-url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.5.tar.gz"
-url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.5.tar.gz"
+checksum = "sha256:bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c"
+url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
+url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
 
 [[tools."github:anomalyco/opencode"]]
 version = "2.4.5"
@@ -238,7 +238,7 @@ url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/8
 provenance = "github-attestations"
 
 [[tools."github:google-antigravity/antigravity-cli"]]
-version = "1.5.24"
+version = "1.5.25"
 backend = "github:google-antigravity/antigravity-cli"
 specifiers = ["latest"]
 
@@ -246,46 +246,46 @@ specifiers = ["latest"]
 matching = "agy_cli"
 
 [tools."github:google-antigravity/antigravity-cli"."platforms.linux-arm64"]
-checksum = "sha256:f52384af98841b81c8ed47748301688a3df011e47da67c5f0592c525a64f2a36"
+checksum = "sha256:b0b2245872d8d1663d62567ecb8c58138c92597aca8ebaabcdfa30b03bfb9115"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830736823"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521304"
 
 [tools."github:google-antigravity/antigravity-cli"."platforms.linux-arm64-musl"]
-checksum = "sha256:8e7544c22c1d2f48dddc4ea8a29d5ee6372d034fd65fe598c7e22960e398cd40"
+checksum = "sha256:85683f699b605ee5a1866b9e762e1f58bbe692e2cf46db9fcb5a0d7ae3397917"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_linux_arm64_musl.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830736838"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_linux_arm64_musl.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521322"
 
 [tools."github:google-antigravity/antigravity-cli"."platforms.linux-x64"]
-checksum = "sha256:65bbc9ed7e880eece4a7ff8a81c16fd7f469010384080708a531cf3f1fe1520e"
+checksum = "sha256:1b46028b579c9e14ddff352caa5d921a4e9c6bd81cdfa936ab4c48ec5c217210"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830736828"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521324"
 
 [tools."github:google-antigravity/antigravity-cli"."platforms.linux-x64-musl"]
-checksum = "sha256:bf82fad6046865369f35deefa88ab495a9dcce15ece18aa6052524a3413f1c82"
+checksum = "sha256:e8f5894f3bc78d8139da53113110761cd3426aa85362f4e68d8c1b9991df9a9f"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_linux_x64_musl.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830736827"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_linux_x64_musl.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521321"
 
 [tools."github:google-antigravity/antigravity-cli"."platforms.macos-arm64"]
-checksum = "sha256:a0b8efcf888738fb0abc9d6f011a9c105e8b301d45f9132717e712741414b0ab"
+checksum = "sha256:e9ed99d5c5fda4dd3e426382e1b4d89965f52bfedea5883f9539225cb3f408c7"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_mac_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830737297"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_mac_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521685"
 
 [tools."github:google-antigravity/antigravity-cli"."platforms.macos-x64"]
-checksum = "sha256:0ae614d6af70ae34e240d3dc28d408c8a2bada7e6f093d10062bf4334de177d0"
+checksum = "sha256:bd2b65c41a0d5790f162de3b47b5769612d2919a264ef0115aa7eada95fe4782"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_mac_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830736826"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_mac_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521315"
 
 [tools."github:google-antigravity/antigravity-cli"."platforms.windows-x64"]
-checksum = "sha256:320724849138e08ab7dbb4686f2c1a21eb0fe9607658eb668851e16e16c428b2"
+checksum = "sha256:de7196fff446bd7cc853f14b31f7cb6976fd67efec94a8fc9ee16d92f7581093"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_windows_x64.zip"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830737345"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_windows_x64.zip"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521709"
 
 [[tools.go]]
 version = "1.27.4"

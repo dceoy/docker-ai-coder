@@ -28,7 +28,7 @@ zizmor = "latest"
 "github:google-antigravity/antigravity-cli" = { version = "latest", matching = "agy_cli", rename_exe = { antigravity = "agy" } }
 
 [tools."github:NousResearch/hermes-agent"]
-version = "v0.23.5"
+version = "v0.23.6"
 lazy = true
 lazy_bins = ["install.sh"]
 os = ["linux", "macos"]
