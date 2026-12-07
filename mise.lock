@@ -508,7 +508,7 @@ url_api = "https://api.github.com/repos/mvdan/sh/releases/assets/817761857"
 [[tools.terraform]]
 version = "1.17.3"
 backend = "aqua:hashicorp/terraform"
-specifiers = ["latest"]
+specifiers = ["1.17.3"]
 
 [tools.terraform."platforms.linux-arm64"]
 checksum = "sha256:f776c79bfd8ab9c2ddef36a2a2c27b8b44f9cd0ab56f7e6ce1e39e5884a985db"
