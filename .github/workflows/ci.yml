@@ -64,11 +64,11 @@ jobs:
       )
       && (
         github.event_name == 'pull_request'
-        || (needs.docker-lint-and-scan.result == 'success' && needs.source-trivy-scan.result == 'success')
+        || (needs.docker-lint-and-scan.result == 'success' && needs.source-security-scan.result == 'success')
       )
     needs:
       - docker-lint-and-scan
-      - source-trivy-scan
+      - source-security-scan
     permissions:
       contents: write
       packages: write
