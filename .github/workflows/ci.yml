@@ -77,8 +77,7 @@ jobs:
     with:
       registry: docker.io
       login-dhi: true
-      registry-user: dceoy
-      image-name: dceoy/ai-coder
+      image-name: ${{ github.repository_owner }}/ai-coder
       context: .
       file: ./Dockerfile
       platforms: linux/arm64
