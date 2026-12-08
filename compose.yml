@@ -2,7 +2,7 @@
 services:
   herdr:
     container_name: herdr
-    image: ghcr.io/dceoy/ai-coder:latest
+    image: dceoy/ai-coder:latest
     build:
       context: .
       dockerfile: Dockerfile
