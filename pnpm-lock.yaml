@@ -33,7 +33,7 @@ importers:
         version: 0.1.25
       '@steipete/oracle':
         specifier: latest
-        version: 0.23.1(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.6)(@types/node@26.6.11)(google-auth-library@10.9.1(supports-color@11.0.0))(supports-color@11.0.0)(ws@8.23.1)
+        version: 0.25.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.6)(@types/node@26.6.11)(google-auth-library@10.9.1(supports-color@11.0.0))(supports-color@11.0.0)(ws@8.23.1)
       agent-browser:
         specifier: latest
         version: 0.45.0
@@ -51,8 +51,8 @@ importers:
         specifier: latest
         version: 0.24.2(supports-color@11.0.0)
       node:
-        specifier: runtime:26.13.1
-        version: runtime:26.13.1
+        specifier: runtime:26.14.0
+        version: runtime:26.14.0
       oxfmt:
         specifier: latest
         version: 0.81.0
@@ -1288,8 +1288,8 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@steipete/oracle@0.23.1':
-    resolution: {integrity: sha512-PP7WtvJAVmF13kFehY3U+Z8iG5+6gSAdKiZhqyK3IAjGUbZgWC1JVFE5ynAJtcT8RvDpmWKtvBjEOvfXg2gL6Q==}
+  '@steipete/oracle@0.25.0':
+    resolution: {integrity: sha512-XxhB5IlDt1h49aLtAs/+yT8/j50Gp1sFAXeE2Y1hIKRq3R3cfm+lphBeR/xlRQ6gSbkBgAPW9IkhuQwiJuDDeA==}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -2154,8 +2154,8 @@ packages:
       react-devtools-core:
         optional: true
 
-  inquirer@14.2.5:
-    resolution: {integrity: sha512-s5r4MqAyAXGau1AYf9weaQbj6wbkY/wuuqROGRwyEiR3KvE4QSJ8y5OYfOfWLYyRVhoK6zU2hNmf9vbt/k+Wag==}
+  inquirer@14.3.1:
+    resolution: {integrity: sha512-Y1EN2/2qR2kfAdNKMs0N2D4+bXexmdBqVNfJ0jHuNYuS/mv/yv4KutTrr3MQv3QA3HZhipJNVGlbWCaqGDRfcw==}
     engines: {node: '>=23.5.0 || ^22.13.0 || ^20.17.0'}
     peerDependencies:
       '@types/node': '>=18'
@@ -2548,7 +2548,7 @@ packages:
     resolution: {integrity: sha512-dRB78srN/l6gqWulah9SrxeYnxeddIG30+GOqK/9OlLVyLg3HPnr6SqOWTWOXKRwC2eGYCkZ59NNuSgvSrpgOA==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  node@runtime:26.13.1:
+  node@runtime:26.14.0:
     resolution:
       type: variations
       variants:
@@ -2556,9 +2556,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-ZeVfsT3W2dQ+JhNSbnKssb/8svPxhVmNe3bnjsI3rQM=
+            integrity: sha256-8NQvATQyemyC6UgLqm1JM41enBR+So4UAeQm/P9LbwE=
             type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-aix-ppc64.tar.gz
+            url: https://nodejs.org/download/release/v26.14.0/node-v26.14.0-aix-ppc64.tar.gz
           targets:
             - cpu: ppc64
               os: aix
@@ -2566,9 +2566,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-rsJRTqHOsrpSRV6exlmG9nSaBt11nl2ypy5oiWaMlzU=
+            integrity: sha256-HGWqp9TxqG40SPCcU26kX24j4u9HI5Du4IDpqN65of4=
             type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-darwin-arm64.tar.gz
+            url: https://nodejs.org/download/release/v26.14.0/node-v26.14.0-darwin-arm64.tar.gz
           targets:
             - cpu: arm64
               os: darwin
@@ -2576,9 +2576,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-gruWB4okylC5yaOPI3nmvm2HFx/NQA/BTIk0s7zpbi8=
+            integrity: sha256-vrg3AtorF87wOptxTs53bM3EzEJMIdZAPk9dEtmnTOg=
             type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-darwin-x64.tar.gz
+            url: https://nodejs.org/download/release/v26.14.0/node-v26.14.0-darwin-x64.tar.gz
           targets:
             - cpu: x64
               os: darwin
@@ -2586,9 +2586,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-gKMws1QVOCh43xjUGvvRBuqJv7O+AIfWYI4omhTFzH0=
+            integrity: sha256-IGEhZyMnZjuLQdc6OnK9QS9OXTNqrVXL2zq+SvBnh8c=
             type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-linux-arm64.tar.gz
+            url: https://nodejs.org/download/release/v26.14.0/node-v26.14.0-linux-arm64.tar.gz
           targets:
             - cpu: arm64
               os: linux
@@ -2596,9 +2596,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-+Vi7pelENE1N2HMF67q6Vc21vlghGiT09qEqaua9Fu4=
+            integrity: sha256-2KC3GOH+2ZXX1mxcDkaK+b7IPL+gOtZYkkKNcLN2cek=
             type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-linux-ppc64le.tar.gz
+            url: https://nodejs.org/download/release/v26.14.0/node-v26.14.0-linux-ppc64le.tar.gz
           targets:
             - cpu: ppc64le
               os: linux
@@ -2606,9 +2606,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-8rrre+iCFpfnA4RGvY0GrxZMDo3LxAQ5r+hB3Gjm2N4=
+            integrity: sha256-0VRJrq5qgF5TWZG856gz3Od7GacYovBJYm6kSrp5C3A=
             type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-linux-s390x.tar.gz
+            url: https://nodejs.org/download/release/v26.14.0/node-v26.14.0-linux-s390x.tar.gz
           targets:
             - cpu: s390x
               os: linux
@@ -2616,9 +2616,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-uqI7bs2FVYBL96TocC8WNyA5FqENKG0+4W/Oi/Vje4M=
+            integrity: sha256-qiNipwYNONaOQu7JK2BEEXpEexQ1BT0NenMlhFIPx18=
             type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-linux-x64-musl.tar.gz
+            url: https://nodejs.org/download/release/v26.14.0/node-v26.14.0-linux-x64-musl.tar.gz
           targets:
             - cpu: x64
               os: linux
@@ -2627,9 +2627,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-UYZ03itiFyil5EhvX7O30pALs8xKqXlp7apGPbmfl3g=
+            integrity: sha256-p/qSBMPyGGneDj5mWK2PvRGa3pneNz1XkcO3Kn80NBw=
             type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-linux-x64.tar.gz
+            url: https://nodejs.org/download/release/v26.14.0/node-v26.14.0-linux-x64.tar.gz
           targets:
             - cpu: x64
               os: linux
@@ -2637,10 +2637,10 @@ packages:
             archive: zip
             bin:
               node: node.exe
-            integrity: sha256-GB6+QxuQeHETqeT8gNOM6G03iIo1OgOG3kTShy5Iy5c=
-            prefix: node-v26.13.1-win-arm64
+            integrity: sha256-CsBksEH+ASyo+V7pfwIfHZU4uwG4kdBpomoYdNGhfCA=
+            prefix: node-v26.14.0-win-arm64
             type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-win-arm64.zip
+            url: https://nodejs.org/download/release/v26.14.0/node-v26.14.0-win-arm64.zip
           targets:
             - cpu: arm64
               os: win32
@@ -2648,10 +2648,10 @@ packages:
             archive: zip
             bin:
               node: node.exe
-            integrity: sha256-4u3adb+wiWVHBc9loTtYkzv9X1cUjo69qRb1iiR08fc=
-            prefix: node-v26.13.1-win-x64
+            integrity: sha256-OobiXN2/jWaSifkRMMWbprDUoPRyalodhfJupQgGkgw=
+            prefix: node-v26.14.0-win-x64
             type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-win-x64.zip
+            url: https://nodejs.org/download/release/v26.14.0/node-v26.14.0-win-x64.zip
           targets:
             - cpu: x64
               os: win32
@@ -2659,9 +2659,9 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-QmhOfxgw756q3QQGcsukG7r/lUnYNGAGmfku4e5bH7E=
+            integrity: sha256-MQLjPCOBZj/+n8pWJ9Pe0ZTju3qvKMojQmFVSRuqHWk=
             type: binary
-            url: https://unofficial-builds.nodejs.org/download/release/v26.13.1/node-v26.13.1-linux-arm64-musl.tar.gz
+            url: https://unofficial-builds.nodejs.org/download/release/v26.14.0/node-v26.14.0-linux-arm64-musl.tar.gz
           targets:
             - cpu: arm64
               os: linux
@@ -2670,14 +2670,14 @@ packages:
             archive: tarball
             bin:
               node: bin/node
-            integrity: sha256-BL+e0+MuoTnJr1L23QaHn/b4iAVVoKoRg+8tFWwOAtM=
+            integrity: sha256-/J3B/lA9AWc4QVRI6FFNFjottjK6EKlhhb/GGPQBUgw=
             type: binary
-            url: https://unofficial-builds.nodejs.org/download/release/v26.13.1/node-v26.13.1-linux-x64-musl.tar.gz
+            url: https://unofficial-builds.nodejs.org/download/release/v26.14.0/node-v26.14.0-linux-x64-musl.tar.gz
           targets:
             - cpu: x64
               os: linux
               libc: musl
-    version: 26.13.1
+    version: 26.14.0
     hasBin: true
 
   npm-run-path@4.0.1:
@@ -4926,7 +4926,7 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@steipete/oracle@0.23.1(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.6)(@types/node@26.6.11)(google-auth-library@10.9.1(supports-color@11.0.0))(supports-color@11.0.0)(ws@8.23.1)':
+  '@steipete/oracle@0.25.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.6)(@types/node@26.6.11)(google-auth-library@10.9.1(supports-color@11.0.0))(supports-color@11.0.0)(ws@8.23.1)':
     dependencies:
       '@anthropic-ai/tokenizer': 0.0.4
       '@google/genai': 2.32.0(supports-color@11.0.0)
@@ -4940,7 +4940,7 @@ snapshots:
       dotenv: 18.0.10
       fast-glob: 3.3.3
       gpt-tokenizer: 4.1.2
-      inquirer: 14.2.5(@types/node@26.6.11)
+      inquirer: 14.3.1(@types/node@26.6.11)
       json5: 2.2.3
       kleur: 4.1.5
       markdansi: 0.3.9
@@ -5823,12 +5823,12 @@ snapshots:
       wrap-ansi: 10.0.2
       yoga-layout: 3.2.1
 
-  inquirer@14.2.5(@types/node@26.6.11):
+  inquirer@14.3.1(@types/node@26.6.11):
     dependencies:
       '@inquirer/ansi': 2.1.1
       '@inquirer/core': 12.1.1(@types/node@26.6.11)
       '@inquirer/prompts': 8.8.1(@types/node@26.6.11)
-      '@inquirer/type': 4.2.1(@types/node@26.6.11)
+      '@inquirer/type': 4.3.1(@types/node@26.6.11)
       mute-stream: 3.0.0
       run-async: 4.0.6
     optionalDependencies:
@@ -6331,7 +6331,7 @@ snapshots:
       fetch-blob: 3.2.0
       formdata-polyfill: 4.0.10
 
-  node@runtime:26.13.1: {}
+  node@runtime:26.14.0: {}
 
   npm-run-path@4.0.1:
     dependencies:
