@@ -75,7 +75,7 @@ jobs:
       id-token: write
     uses: dceoy/gha-for-devops/.github/workflows/docker-build-and-push.yml@cef3c9ee2b7df60e11782b680a42bcdcc85cd7c3  # v2.3.8
     with:
-      registry: ghcr.io
+      registry: docker.io
       login-dhi: true
       registry-user: ${{ github.repository_owner }}
       image-name: ${{ github.repository_owner }}/ai-coder

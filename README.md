@@ -12,14 +12,14 @@ The image builds on Docker Hardened Images Community Debian 13 (`dhi.io/debian-b
 docker login dhi.io
 ```
 
-For GitHub Actions builds, configure the repository secret `DOCKER_TOKEN` with a Docker Hub access token. The reusable workflow logs in to DHI using that token and continues to publish to GHCR with `GITHUB_TOKEN`.
+For GitHub Actions builds, configure the repository secret `DOCKER_TOKEN` with a Docker Hub access token. The reusable workflow uses it to authenticate to both DHI (`dhi.io`) and Docker Hub (`docker.io`) before publishing the image.
 
 ## Docker image
 
-Pull the image from [GitHub Container Registry](https://github.com/dceoy/docker-ai-coder/pkgs/container/ai-coder).
+Pull the image from [Docker Hub](https://hub.docker.com/r/dceoy/ai-coder).
 
 ```sh
-docker image pull ghcr.io/dceoy/ai-coder:latest
+docker image pull dceoy/ai-coder:latest
 ```
 
 ## Hermes Agent
