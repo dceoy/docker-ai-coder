@@ -40,7 +40,7 @@ importers:
         version: 0.45.0
       command-code:
         specifier: latest
-        version: 1.95.0(supports-color@11.0.0)
+        version: 1.96.0(supports-color@11.0.0)
       npm:
         specifier: latest
         version: 12.2.3
@@ -1644,8 +1644,8 @@ packages:
   comma-separated-tokens@2.0.3:
     resolution: {integrity: sha512-Fu4hJdvzeylCfQPp9SGWidpzrMs7tTrlu6Vb8XGaRGck8QSNZJJp538Wrb60Lax4fPwR64ViY468OIUTbRlGZg==}
 
-  command-code@1.95.0:
-    resolution: {integrity: sha512-pwKlQlVcAfTaymb7Y0qxbN4SaxXTLcOnHFtO8Kt2oFAZpZXOTydwRuJBlxWk4CGwsROE/8yweWy2+v1hMHoddQ==}
+  command-code@1.96.0:
+    resolution: {integrity: sha512-Rkt0da25jsVs4qOzvtrvpaZizGzjfUEyeeRUo4AD1kHNbBjxechb/xkI3Tc0w95dTnKhRO36pKAHmA+F3xvUew==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -5282,7 +5282,7 @@ snapshots:
 
   comma-separated-tokens@2.0.3: {}
 
-  command-code@1.95.0(supports-color@11.0.0):
+  command-code@1.96.0(supports-color@11.0.0):
     dependencies:
       '@ai-sdk/anthropic': 3.0.146(zod@4.6.7)
       '@ai-sdk/openai': 3.0.147(zod@4.6.7)
