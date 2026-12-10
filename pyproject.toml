@@ -9,7 +9,7 @@ dev = [
     "semgrep",
     "yamllint",
 ]
-agsrv = ["agsrv==0.7.0"]
+agsrv = ["agsrv==0.7.2"]
 
 [tool.uv]
 package = false
