@@ -26,7 +26,7 @@ jobs:
   docker-lint-and-scan:
     permissions:
       contents: read
-    uses: dceoy/gha-for-devops/.github/workflows/docker-lint-and-scan.yml@cef3c9ee2b7df60e11782b680a42bcdcc85cd7c3  # v2.3.8
+    uses: dceoy/gha-for-devops/.github/workflows/docker-lint-and-scan.yml@cacff86857024d7895e3bddfa24d4799ffa05039  # v2.3.9
     with:
       use-trivy: false
       use-semgrep: false
@@ -34,7 +34,7 @@ jobs:
   source-security-scan:
     permissions:
       contents: read
-    uses: dceoy/gha-for-devops/.github/workflows/source-security-scan.yml@cef3c9ee2b7df60e11782b680a42bcdcc85cd7c3  # v2.3.8
+    uses: dceoy/gha-for-devops/.github/workflows/source-security-scan.yml@cacff86857024d7895e3bddfa24d4799ffa05039  # v2.3.9
     with:
       use-osv-scanner: false
       use-trivy: false
@@ -46,7 +46,7 @@ jobs:
   source-trivy-scan:
     permissions:
       contents: write
-    uses: dceoy/gha-for-devops/.github/workflows/trivy-scan.yml@cef3c9ee2b7df60e11782b680a42bcdcc85cd7c3  # v2.3.8
+    uses: dceoy/gha-for-devops/.github/workflows/trivy-scan.yml@cacff86857024d7895e3bddfa24d4799ffa05039  # v2.3.9
     with:
       scan-ref: .
       submit-dependencies: true
@@ -73,7 +73,7 @@ jobs:
       contents: write
       packages: write
       id-token: write
-    uses: dceoy/gha-for-devops/.github/workflows/docker-build-and-push.yml@cef3c9ee2b7df60e11782b680a42bcdcc85cd7c3  # v2.3.8
+    uses: dceoy/gha-for-devops/.github/workflows/docker-build-and-push.yml@cacff86857024d7895e3bddfa24d4799ffa05039  # v2.3.9
     with:
       registry: docker.io
       login-dhi: true
@@ -100,7 +100,7 @@ jobs:
       actions: read
       checks: read
       statuses: read
-    uses: dceoy/gha-for-devops/.github/workflows/dependabot-auto-merge.yml@cef3c9ee2b7df60e11782b680a42bcdcc85cd7c3  # v2.3.8
+    uses: dceoy/gha-for-devops/.github/workflows/dependabot-auto-merge.yml@cacff86857024d7895e3bddfa24d4799ffa05039  # v2.3.9
     with:
       unconditional: true
     secrets:
