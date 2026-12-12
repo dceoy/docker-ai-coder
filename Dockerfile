@@ -122,8 +122,10 @@ RUN \
       --mount=type=bind,source=mise.toml,target=/tmp/mise.toml \
       --mount=type=bind,source=mise.lock,target=/tmp/mise.lock \
       --mount=type=cache,target=/opt/cli/.mise/cache,uid="${USER_UID}",gid="${USER_GID}",sharing=locked \
+      --mount=type=secret,id=GH_TOKEN,env=MISE_GITHUB_TOKEN,required=true \
       cp /tmp/mise.toml /tmp/mise.lock /opt/cli/ \
-      && mise install --locked \
+      && mise install --locked --include-lazy \
+      && mise which install.sh > /dev/null \
       && aws --version 2>&1 | grep -q '^aws-cli/2[.]' \
       && gcloud --version > /dev/null \
       && go version \
