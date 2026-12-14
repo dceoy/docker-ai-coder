@@ -105,42 +105,42 @@ checksum = "sha256:1e01afa1a85cb6da45faa6625cd218dd6de1e2a34509e52e536c431eef144
 url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-595.0.0-windows-x86_64-bundled-python.zip"
 
 [[tools."github:NousResearch/hermes-agent"]]
-version = "0.23.6"
+version = "1.0.3"
 backend = "github:NousResearch/hermes-agent"
-specifiers = ["v0.23.6"]
+specifiers = ["v1.0.3"]
 
 [tools."github:NousResearch/hermes-agent".options]
 url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v{{ version }}.tar.gz"
 
 [tools."github:NousResearch/hermes-agent"."platforms.linux-arm64"]
-checksum = "sha256:bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c"
-url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
-url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
+checksum = "sha256:96c6c3eabdbde66f184b2af241ad77816d19cb2d634b9c90f99af95a0162986b"
+url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.3.tar.gz"
+url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.3.tar.gz"
 
 [tools."github:NousResearch/hermes-agent"."platforms.linux-arm64-musl"]
-checksum = "sha256:bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c"
-url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
-url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
+checksum = "sha256:96c6c3eabdbde66f184b2af241ad77816d19cb2d634b9c90f99af95a0162986b"
+url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.3.tar.gz"
+url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.3.tar.gz"
 
 [tools."github:NousResearch/hermes-agent"."platforms.linux-x64"]
-checksum = "sha256:bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c"
-url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
-url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
+checksum = "sha256:96c6c3eabdbde66f184b2af241ad77816d19cb2d634b9c90f99af95a0162986b"
+url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.3.tar.gz"
+url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.3.tar.gz"
 
 [tools."github:NousResearch/hermes-agent"."platforms.linux-x64-musl"]
-checksum = "sha256:bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c"
-url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
-url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
+checksum = "sha256:96c6c3eabdbde66f184b2af241ad77816d19cb2d634b9c90f99af95a0162986b"
+url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.3.tar.gz"
+url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.3.tar.gz"
 
 [tools."github:NousResearch/hermes-agent"."platforms.macos-arm64"]
-checksum = "sha256:bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c"
-url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
-url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
+checksum = "sha256:96c6c3eabdbde66f184b2af241ad77816d19cb2d634b9c90f99af95a0162986b"
+url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.3.tar.gz"
+url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.3.tar.gz"
 
 [tools."github:NousResearch/hermes-agent"."platforms.macos-x64"]
-checksum = "sha256:bca0f1f0b7a240ae11d0ccda09187701dbd2dab25df52fb8cf20b5cc815b306c"
-url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
-url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v0.23.6.tar.gz"
+checksum = "sha256:96c6c3eabdbde66f184b2af241ad77816d19cb2d634b9c90f99af95a0162986b"
+url = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.3.tar.gz"
+url_api = "https://github.com/NousResearch/hermes-agent/archive/refs/tags/v1.0.3.tar.gz"
 
 [[tools."github:anomalyco/opencode"]]
 version = "2.5.1"
