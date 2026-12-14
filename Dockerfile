@@ -179,7 +179,8 @@ USER root
 RUN \
       --mount=type=cache,target=/var/cache/apt,sharing=locked \
       --mount=type=cache,target=/var/lib/apt,sharing=locked \
-      ln -s /opt/cli/hermes/venv/bin/hermes /usr/local/bin/hermes \
+      ln -s /opt/cli/hermes/.hermes/bin/hermes /usr/local/bin/hermes \
+      && test -x /usr/local/bin/hermes \
       && playwright install-deps chromium
 
 RUN \

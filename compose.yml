@@ -52,6 +52,7 @@ services:
     restart: unless-stopped
     environment:
       HERMES_HOME: /var/lib/hermes
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       # Optional unless the Webapp is enabled; Hermes denies unauthenticated
       # non-loopback Webapp listeners when these are unset.
       HERMES_DASHBOARD_BASIC_AUTH_USERNAME: ${HERMES_UI_USER:-}
