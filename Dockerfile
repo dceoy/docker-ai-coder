@@ -247,6 +247,8 @@ RUN \
       && gh skill install getsentry/skills skills/security-review --scope user --agent universal --force \
       && gh skill install cloudflare/skills --all --scope user --agent universal --force \
       && gh skill install GoogleChrome/modern-web-guidance --all --scope user --agent universal --force \
+      && gh skill install dceoy/pr-loop --all --scope user --agent universal --force \
+      && gh skill install dceoy/ai-coding-agent-skills --all --scope user --agent universal --force \
       && mkdir -p "${HOME}/.claude" "${HOME}/.codex" "${HOME}/.playwright" \
       && ln -s ../.agents/skills "${HOME}/.claude/skills" \
       && ln -s ../.agents/skills "${HOME}/.codex/skills" \

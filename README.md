@@ -86,89 +86,11 @@ For a terminal UI, use `docker compose exec -it hermes hermes --tui`.
 The separate management Dashboard on port 9119 is not enabled here: the
 custom image uses `tini`, not the upstream image's s6 supervisor.
 
-## Codex app server
-
-Create a dedicated token for incoming WebSocket connections:
-
-```sh
-export CODEX_WS_TOKEN="$(openssl rand -hex 32)"
-```
-
-For API key authentication, set `OPENAI_API_KEY` in your environment and store
-it in the shared home volume before starting the server:
-
-```sh
-docker compose run --rm codex-app-server sh -c \
-  'printenv OPENAI_API_KEY | codex login --with-api-key'
-```
-
-Skip that login step if the shared home already contains Codex credentials.
-The API key authenticates outbound model requests and is separate from the
-inbound WebSocket token. Then start the server:
-
-```sh
-docker compose up -d codex-app-server
-```
-
-The WebSocket endpoint is available at `ws://127.0.0.1:4500` on the host.
-Compose mounts `CODEX_WS_TOKEN` as a secret file and the server requires
-capability-token authentication. Clients must send
-`Authorization: Bearer <CODEX_WS_TOKEN>` during the WebSocket handshake, replacing
-the placeholder with the token value. Keep the token securely for clients and
-subsequent container recreations. To rotate it, export a new value and run
-`docker compose up -d --force-recreate codex-app-server`.
-
-## agsrv
-
-[agsrv](https://github.com/dceoy/agsrv) provides a REST API for remote Claude,
-Codex, and optionally Muse execution. The image installs agsrv 0.6.1 from PyPI,
-pinned in the `agsrv` dependency group of `pyproject.toml` and locked in
-`uv.lock`, into its own uv environment at `/opt/agsrv/.venv` on Python 3.13.
-
-Generate and retain a dedicated API key in the local, gitignored `.env` file
-(mode 0600), or export it in the shell:
-
-```sh
-export AGSRV_API_KEY="$(openssl rand -hex 32)"
-docker compose up -d agsrv
-curl -fsS http://127.0.0.1:8000/health
-curl -fsS -H "Authorization: Bearer $AGSRV_API_KEY" http://127.0.0.1:8000/v1/agents
-```
-
-The endpoint listens only on host loopback; use an SSH tunnel or a private
-network with TLS for remote access. Without an API key, protected endpoints
-fail closed. The API key grants shell-equivalent access as the service user.
-The service reuses the shared `home-data` CLI login state; authenticate agents
-there as needed, or provide their API keys. Only enable Muse with
-`AGSRV_MUSE_ENABLED=true` after verifying that `muse --version` matches the
-upstream locked Muse SDK version (1.4.25 for this release). Codex uses the
-SDK's bundled binary.
-
-Unlike the interactive service, agsrv uses a dedicated `agsrv-data` volume
-instead of the checkout bind mount. Clone repositories under `/workspace/repos`
-inside the container. The private staging directory and durable job database
-are on the same volume, outside the workspace root. Keep a single Uvicorn
-worker and retain the volume across container recreations.
-
-```sh
-docker compose exec agsrv git clone https://github.com/dceoy/agsrv.git /workspace/repos/agsrv
-```
-
-Sandboxing remains fail-closed. The image includes bubblewrap, socat, and
-ripgrep, but Docker or host namespace restrictions may prevent agent sandboxes
-from starting. Verify sandboxed queries on the deployment host. Do not
-automatically retry with sandboxing disabled; the Compose service rejects
-explicit sandbox opt-outs by default. See the upstream
-[deployment guide](https://github.com/dceoy/agsrv/blob/v0.6.1/docs/api/deployment.md)
-for acceptance checks and security limitations.
-
 ## Runtime isolation
 
-All Compose services inherit security settings from `herdr`: they run as the
-unprivileged `agent` user, drop all Linux capabilities, and disallow
-gaining privileges with `no-new-privileges`. These controls also apply to
-`hermes`, `codex-app-server`, and `agsrv` through Compose `extends`. The agsrv
-service replaces the interactive workspace bind mount with its dedicated volume.
+`herdr` and `hermes` run as the unprivileged `agent` user, drop all Linux
+capabilities, and disallow gaining privileges with `no-new-privileges`.
+`hermes` inherits these controls from `herdr` through Compose `extends`.
 
 The optional `AI_CODER_PIDS_LIMIT` environment variable sets each service's
 PIDs cgroup limit. It defaults to `-1` (unlimited) to avoid breaking parallel
