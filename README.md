@@ -38,14 +38,11 @@ inspect it and move it aside before setup. The image launcher is
 
 Run `docker compose run --rm hermes hermes setup` and select a provider
 and a model available to your account. Hermes and Codex authenticate
-separately. Choose one of these paths:
+separately, using a ChatGPT subscription only:
 
-- **ChatGPT subscription** — select `openai-codex` in setup. To sign in to
+- Select `openai-codex` in setup. To sign in to
   Hermes again, run `docker compose run --rm hermes hermes auth add openai-codex`.
   Sign in to Codex with `docker compose run --rm hermes codex login --device-auth`.
-- **API key** — export `OPENAI_API_KEY` in your host shell before setup and
-  select `openai`. Compose passes the key to Hermes. Sign in to Codex with
-  `printenv OPENAI_API_KEY | docker compose run --rm -T hermes codex login --with-api-key`.
 
 Verify Codex login, enable the runtime and migrate Hermes MCP servers and
 plugins into the managed section of `~/.codex/config.toml`. The runtime
