@@ -25,7 +25,7 @@ importers:
         version: 1.0.125
       '@openai/codex':
         specifier: latest
-        version: 0.177.3
+        version: 0.177.4
       '@openai/codex-security':
         specifier: latest
         version: 0.13.0(@types/node@26.6.12)(graphql@17.1.0)
@@ -34,7 +34,7 @@ importers:
         version: 0.1.26
       '@steipete/oracle':
         specifier: latest
-        version: 0.26.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.6)(@types/node@26.6.12)(google-auth-library@10.9.1(supports-color@11.0.0))(supports-color@11.0.0)(ws@8.23.2)
+        version: 0.27.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.6)(@types/node@26.6.12)(google-auth-library@10.9.1(supports-color@11.0.0))(supports-color@11.0.0)(ws@8.23.2)
       agent-browser:
         specifier: latest
         version: 0.45.0
@@ -914,43 +914,43 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@openai/codex@0.177.3':
-    resolution: {integrity: sha512-BsV11FZ+jcJCSurNPJjNBellFaer9zdc9V4U5JWDnxWuwxIyk7BiC3oVY8GSk4qF0Byewn3qf55TEDUqb98LPw==}
+  '@openai/codex@0.177.4':
+    resolution: {integrity: sha512-lfogbYX9uDPAxBbIsVx1RbkYqwmi3Ir8EtY5O/yc3C2/lw0wFT91gNxh52Pv3jAymVjG67t5xByWEms3IX7rpw==}
     engines: {node: '>=16'}
     hasBin: true
 
-  '@openai/codex@0.177.3-darwin-arm64':
-    resolution: {integrity: sha512-/4rFPacshtHKmpRinmg62hWbwsz0B6Wyg9obRGdqMxrRzMMIGIgaqudqZ7mJQY2GbOa7dG251WDX8Lwq1zGEow==}
+  '@openai/codex@0.177.4-darwin-arm64':
+    resolution: {integrity: sha512-3oTLmYi96o82dAFaxdxj0k1csY1Jw4if54aIrYUB1rE5UWNPv/mLzCQW9R4HjsVkuAOn4PUltYc41IJMDBh/9Q==}
     engines: {node: '>=16'}
     cpu: [arm64]
     os: [darwin]
 
-  '@openai/codex@0.177.3-darwin-x64':
-    resolution: {integrity: sha512-ofzyeHvPpOqMtcl0W1pz3SqaC4mPsHNUe+w5agMqPE+ru1exL+w3JWpvoyxUCo5X/koE7LwvvWW0zbJPtVSR+A==}
+  '@openai/codex@0.177.4-darwin-x64':
+    resolution: {integrity: sha512-bOV0V5q7fUYrZngA2WTbhifGigA1OR4ihub5oBkiokG8uBtoeBoZm7cg4icYQPhqpcB/tuR2doKMa9xZKSFpuQ==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [darwin]
 
-  '@openai/codex@0.177.3-linux-arm64':
-    resolution: {integrity: sha512-UKpOueFYuSQzb9g004tLHgrGbTTBSQ9NVU5AOLxI+urQkaXayKKrEUj5SJtnmdmm8ADSboSICNIT3EUplwoXPA==}
+  '@openai/codex@0.177.4-linux-arm64':
+    resolution: {integrity: sha512-vjnkpPe0ZsQRgJSin3gjQ7pxkwXwjNKl6JCVna1aATurelz76ezktRGvjhkZY+T8GK/bGsjFiBgVAtOXt1nM1Q==}
     engines: {node: '>=16'}
     cpu: [arm64]
     os: [linux]
 
-  '@openai/codex@0.177.3-linux-x64':
-    resolution: {integrity: sha512-l6avzBA53njl5CfebGNa2PN/sYb7QrNMgb598P9SRgpGmemNGVrt3IeW8Ov4ZCsZdMzkoZvl897mBzR+RjzRmg==}
+  '@openai/codex@0.177.4-linux-x64':
+    resolution: {integrity: sha512-DRvCCqRt4krDATyxcEYVHHniCshGkSlDOAyZXp0APe1y9F3ZFlDnNKZSnGVtQVUPhjR/h5t4GeT8jCp/kUnfFw==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [linux]
 
-  '@openai/codex@0.177.3-win32-arm64':
-    resolution: {integrity: sha512-/0eb/Kjv35phOb7KxIETUL2rSA5loqpFgf232ZvYEcsa2z5uhT0A7UiuKmfmJyFrOMDqErzPgBCPT/u8yw4GJw==}
+  '@openai/codex@0.177.4-win32-arm64':
+    resolution: {integrity: sha512-c4edkyME8PO+dq1lz5W9KsEqjcnGG3YpOS/lHKqgw0G9N9YMiRkAxHGlXVcA8xpVyl1rO3hYeLrN4vDWHNdAhg==}
     engines: {node: '>=16'}
     cpu: [arm64]
     os: [win32]
 
-  '@openai/codex@0.177.3-win32-x64':
-    resolution: {integrity: sha512-g/Z110M+NO7JN0xbQlGmR5WnTWIDSmzReURfSeJ6T7SW96DLQfvYF4GWL8Bh6asHrnAIlUYHugz44W9AFswIfg==}
+  '@openai/codex@0.177.4-win32-x64':
+    resolution: {integrity: sha512-DYswDG//5F6E1/a5g16ymZV5lx5/zdhiY0tIMGqj2mYOD2/LO3/ymubqjP/HFdMfYv3Lx30mYrz8Fx/YscL+dg==}
     engines: {node: '>=16'}
     cpu: [x64]
     os: [win32]
@@ -1297,8 +1297,8 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@steipete/oracle@0.26.0':
-    resolution: {integrity: sha512-dVwFt2GmgMHhmuQHoPrETaeWhrPm62NmaBqKgV8RBXsu35Ku1udn5dViSwZh1Tps5wI8iUfkzDgrPizKTDgqUg==}
+  '@steipete/oracle@0.27.0':
+    resolution: {integrity: sha512-uMgyegcyWikkniMJ/i52RN8a8AfEhrkpOSfA4VbIXj6Q37x6BQ6eOpAR+dnsoLaCF8DBYdtmAAVIhB/odzA+TA==}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -2295,8 +2295,8 @@ packages:
   json-schema@0.4.0:
     resolution: {integrity: sha512-es94M3nTIfsEPisRafak+HDLfHXnKBhV3vU5eqPcS3flIWqcxJWgXHXiey3YrpaNsanY5ei1VoYEbOzijuq9BA==}
 
-  json-with-bigint@3.5.13:
-    resolution: {integrity: sha512-kNq8c0VHwiWTX8JjrEWtav+XbzVp4Du/Oiv5gYoz43fU9f42FNi8JXpNnqC+FHfu54VSxsfrJ+1ObKcQ2r5DGQ==}
+  json-with-bigint@3.5.14:
+    resolution: {integrity: sha512-YHTBLquz1HDrXAtwArbu3f7WYHrjFfvOzGUppIyOEBIK1hwku+GrCIqHMY42KYZhaJefCPvmSSRLG13/544V/w==}
 
   json5@2.2.3:
     resolution: {integrity: sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg==}
@@ -3342,8 +3342,8 @@ packages:
     resolution: {integrity: sha512-s9euYHM//T3loJtbNUYdbAzsMlvKBeRS+XCLFy+UGosMQH19Hwjap5k19i4PPAEJJBsVIpMpVTxl4fIqCuNfUg==}
     engines: {node: '>=14.16'}
 
-  tokentally@0.1.7:
-    resolution: {integrity: sha512-d2Je3JtCD51mr9dS8wXY4llAinW+Q9zmwexgUypKguDh6w5DxTIv0VmB68RPFYMWIubagpOqeSvK0w8cB4Trig==}
+  tokentally@0.2.0:
+    resolution: {integrity: sha512-x/OxYu91dBQvUk0FUTx3CJr7nrJEYoHGkkSEXLzjUzlgC/8lUerCUiuY/Odlz2AAoQieckfYadHn3N1/Kskmxw==}
     engines: {node: '>=24'}
 
   tokenx@1.6.0:
@@ -4556,7 +4556,7 @@ snapshots:
       '@octokit/request-error': 7.1.2
       '@octokit/types': 18.0.0
       content-type: 3.1.1
-      json-with-bigint: 3.5.13
+      json-with-bigint: 3.5.14
       universal-user-agent: 7.0.3
 
   '@octokit/types@18.0.0':
@@ -4629,31 +4629,31 @@ snapshots:
   '@openai/codex@0.175.0-win32-x64':
     optional: true
 
-  '@openai/codex@0.177.3':
+  '@openai/codex@0.177.4':
     optionalDependencies:
-      '@openai/codex-darwin-arm64': '@openai/codex@0.177.3-darwin-arm64'
-      '@openai/codex-darwin-x64': '@openai/codex@0.177.3-darwin-x64'
-      '@openai/codex-linux-arm64': '@openai/codex@0.177.3-linux-arm64'
-      '@openai/codex-linux-x64': '@openai/codex@0.177.3-linux-x64'
-      '@openai/codex-win32-arm64': '@openai/codex@0.177.3-win32-arm64'
-      '@openai/codex-win32-x64': '@openai/codex@0.177.3-win32-x64'
+      '@openai/codex-darwin-arm64': '@openai/codex@0.177.4-darwin-arm64'
+      '@openai/codex-darwin-x64': '@openai/codex@0.177.4-darwin-x64'
+      '@openai/codex-linux-arm64': '@openai/codex@0.177.4-linux-arm64'
+      '@openai/codex-linux-x64': '@openai/codex@0.177.4-linux-x64'
+      '@openai/codex-win32-arm64': '@openai/codex@0.177.4-win32-arm64'
+      '@openai/codex-win32-x64': '@openai/codex@0.177.4-win32-x64'
 
-  '@openai/codex@0.177.3-darwin-arm64':
+  '@openai/codex@0.177.4-darwin-arm64':
     optional: true
 
-  '@openai/codex@0.177.3-darwin-x64':
+  '@openai/codex@0.177.4-darwin-x64':
     optional: true
 
-  '@openai/codex@0.177.3-linux-arm64':
+  '@openai/codex@0.177.4-linux-arm64':
     optional: true
 
-  '@openai/codex@0.177.3-linux-x64':
+  '@openai/codex@0.177.4-linux-x64':
     optional: true
 
-  '@openai/codex@0.177.3-win32-arm64':
+  '@openai/codex@0.177.4-win32-arm64':
     optional: true
 
-  '@openai/codex@0.177.3-win32-x64':
+  '@openai/codex@0.177.4-win32-x64':
     optional: true
 
   '@opentelemetry/api-logs@0.221.0':
@@ -4940,7 +4940,7 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@steipete/oracle@0.26.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.6)(@types/node@26.6.12)(google-auth-library@10.9.1(supports-color@11.0.0))(supports-color@11.0.0)(ws@8.23.2)':
+  '@steipete/oracle@0.27.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.6)(@types/node@26.6.12)(google-auth-library@10.9.1(supports-color@11.0.0))(supports-color@11.0.0)(ws@8.23.2)':
     dependencies:
       '@anthropic-ai/tokenizer': 0.0.4
       '@google/genai': 2.32.0(supports-color@11.0.0)
@@ -4963,7 +4963,7 @@ snapshots:
       qs: 6.17.2
       shiki: 4.6.1
       toasted-notifier: 10.1.0
-      tokentally: 0.1.7
+      tokentally: 0.2.0
       undici: 7.30.5
       zod: 4.6.7
     transitivePeerDependencies:
@@ -5964,7 +5964,7 @@ snapshots:
 
   json-schema@0.4.0: {}
 
-  json-with-bigint@3.5.13: {}
+  json-with-bigint@3.5.14: {}
 
   json5@2.2.3: {}
 
@@ -6851,7 +6851,7 @@ snapshots:
       '@tokenizer/token': 0.3.0
       ieee754: 1.2.1
 
-  tokentally@0.1.7: {}
+  tokentally@0.2.0: {}
 
   tokenx@1.6.0: {}
 
