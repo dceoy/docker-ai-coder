@@ -24,19 +24,61 @@ docker image pull dceoy/ai-coder:latest
 
 ## Hermes Agent
 
-Hermes Agent is installed with its upstream installer. The release is managed
-by Mise in `mise.toml`, and its persistent state is stored in the
-`hermes-data` volume.
+Hermes Agent is installed with its upstream installer at the version in
+`mise.toml`. Hermes stores its state in `hermes-data`. Codex uses `~/.codex`
+in the shared `home-data` volume. Hermes starts `codex app-server` locally
+over stdio. No separate service or port is needed.
 
-Run the setup wizard once:
+On upgrades, check `docker compose run --rm hermes which -a hermes`.
+If an old `~/.local/bin/hermes` in `home-data` shadows the image launcher,
+inspect it and move it aside before setup. The image launcher is
+`/usr/local/bin/hermes`.
+
+### Enable the Codex App Server runtime
+
+Run `docker compose run --rm hermes hermes setup` and select a provider
+and a model available to your account. Hermes and Codex authenticate
+separately, using a ChatGPT subscription only:
+
+- Select `openai-codex` in setup. To sign in to
+  Hermes again, run `docker compose run --rm hermes hermes auth add openai-codex`.
+  Sign in to Codex with `docker compose run --rm hermes codex login --device-auth`.
+
+Verify Codex login, enable the runtime and migrate Hermes MCP servers and
+plugins into the managed section of `~/.codex/config.toml`. The runtime
+takes effect in the next session.
 
 ```sh
-docker compose run --rm hermes hermes setup
+docker compose run --rm hermes codex login status
+docker compose run --rm hermes hermes config set model.openai_runtime codex_app_server
+docker compose run --rm hermes hermes codex-runtime migrate
+docker compose run --rm hermes hermes config set terminal.cwd /workspace
 ```
 
-Then start the gateway for messaging use:
+### Verify sandbox writes and approvals
+
+Test on the deployment host with `cap_drop: ALL` and `no-new-privileges`
+unchanged. Use fresh filenames for both probes.
+
+1. Start `docker compose run --rm hermes hermes chat`. Use `/model --runtime`
+   to confirm `codex_app_server`, then ask Codex to run
+   `pwd && touch /workspace/.codex-write-test` in its sandbox. Expect
+   `/workspace`. In a second host shell in the repository, verify and clean
+   up with `test -f .codex-write-test && rm .codex-write-test`.
+2. Ask Codex to request approval to run `touch /home/agent/.codex-deny-test`
+   outside the workspace and stop if denied. Choose **Deny** at the Hermes
+   prompt. Expect a rejection and verify the file is absent with
+   `docker compose run --rm hermes test ! -e /home/agent/.codex-deny-test`.
+3. If the prompt never appears, the denial check is inconclusive. If writes
+   fail, check bind mount permissions and host support for sandboxed user
+   namespaces. Keep the sandbox and container restrictions enabled.
+
+### Start the messaging gateway
+
+Configure a messaging platform before starting the gateway:
 
 ```sh
+docker compose run --rm hermes hermes gateway setup
 docker compose up -d hermes
 ```
 
