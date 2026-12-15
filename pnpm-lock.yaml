@@ -2331,8 +2331,8 @@ packages:
     resolution: {integrity: sha512-Atocnm7Wr9nuvAn97yEPQa3pcQI5eLQGBz+m6iTb+CVw+IOzYB9MrYK7jI7BfC9ISnT4Fu0eiwhAScV//rp4Hw==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
-  linkify-it@6.1.0:
-    resolution: {integrity: sha512-wJ/TwpSDTLepCrQoYWYIExIKg5Zchex2Nn5yk2mFnB+6PtdkHtyLx742md9csRjjOnGkKIS/RrbY7l8D6gT9Vw==}
+  linkify-it@6.1.1:
+    resolution: {integrity: sha512-4B7ffcyxUpKrsCI6Ddj7Mi2t/qFEJ19jlm6NGczifhnKjEaxYdQuasT3XVUrzuL9vwP4GBP+Vjuz5iPew/ftsg==}
 
   log-symbols@7.0.1:
     resolution: {integrity: sha512-ja1E3yCr9i/0hmBVaM0bfwDjnGy8I/s6PP4DFp+yP+a+mrHO4Rm7DtmnqROTUkHIkqffC84YY7AeqX6oFk0WFg==}
@@ -6000,7 +6000,7 @@ snapshots:
     dependencies:
       type-fest: 2.19.0
 
-  linkify-it@6.1.0:
+  linkify-it@6.1.1:
     dependencies:
       uc.micro: 3.0.0
 
@@ -6034,7 +6034,7 @@ snapshots:
     dependencies:
       argparse: 3.0.4
       entities: 8.1.0
-      linkify-it: 6.1.0
+      linkify-it: 6.1.1
       mdurl: 2.1.0
       punycode.js: 2.3.1
       uc.micro: 3.0.0

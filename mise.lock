@@ -71,6 +71,10 @@ url = "https://awscli.amazonaws.com/AWSCLIV2-2.43.7.pkg"
 checksum = "sha256:1b127928d0ab5383fbeba6af3ce03adb67b43d8a8d068c4873efbe9c627a8958"
 url = "https://awscli.amazonaws.com/AWSCLIV2-2.43.7.pkg"
 
+[tools.awscli."platforms.windows-x64"]
+checksum = "sha256:09c98923814c2a00c7df4cc50642ad8e8c4f0a630fc21353e25d521f44ffd80f"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.43.7.msi"
+
 [[tools.gcloud]]
 version = "595.0.0"
 backend = "vfox:jdx/vfox-gcloud"
