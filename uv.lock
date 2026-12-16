@@ -3,19 +3,19 @@ revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
-    "python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
-    "python_full_version < '3.14' and sys_platform != 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
+    "python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
+    "python_full_version < '3.14' and sys_platform != 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
     "python_full_version < '3.14' and sys_platform == 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "python_full_version < '3.14' and sys_platform != 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "extra != 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
@@ -57,7 +57,7 @@ overrides = [
 
 [[package]]
 name = "agsrv"
-version = "0.7.2"
+version = "0.7.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -68,9 +68,9 @@ dependencies = [
     { name = "starlette" },
     { name = "uvicorn", extra = ["standard"], marker = "extra == 'group-15-docker-ai-coder-agsrv'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0d/e1/7e2cc376d3654af5ff65fa49e8889e0452e2b470e1d9dca3b7eae049f311/agsrv-0.7.2.tar.gz", hash = "sha256:449a045a6833cba9002d3d7791599da6766aa5bc551a63babb702d3b8af18af9", size = 96497, upload-time = "2026-12-03T16:21:02.212Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ce/85/0e2d773b5b539c37acda424d2e825a0417a40f4a40ae35e92dcb950e5301/agsrv-0.7.3.tar.gz", hash = "sha256:1d12bd8de30fa0af0c00d8dbc622035dc71269adf10e35ffd72880417a56e25e", size = 97609, upload-time = "2026-12-09T17:39:14.411Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/70/82/66d5ade68206c4f23a3804c7cd08f0698bc3e4e44eeac89df4e2d5291ef2/agsrv-0.7.2-py3-none-any.whl", hash = "sha256:025d91b426f5f8e8f488e2b996e156cade9e73318a7cba976e96fdc4bd8f5a8b", size = 92162, upload-time = "2026-12-03T16:21:01.18Z" },
+    { url = "https://files.pythonhosted.org/packages/5d/5c/ba37720705d1a04cf3a8c0aec8a477bdf1795a5a35ef5f2ee40a2bf39b74/agsrv-0.7.3-py3-none-any.whl", hash = "sha256:aab2286bd5d80bf3063ff8fd7d230dae743178d895d6e4aff5639b905e8d5a84", size = 93031, upload-time = "2026-12-09T17:39:12.574Z" },
 ]
 
 [[package]]
@@ -464,7 +464,7 @@ name = "cffi"
 version = "2.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser", marker = "python_full_version < '3.14' and implementation_name != 'PyPy' and extra == 'group-15-docker-ai-coder-agsrv' or implementation_name != 'PyPy' and ((platform_python_implementation != 'PyPy' and extra == 'group-15-docker-ai-coder-agsrv') or extra == 'group-15-docker-ai-coder-dev') or extra == 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'" },
+    { name = "pycparser", marker = "(python_full_version < '3.14' and implementation_name != 'PyPy' and extra == 'group-15-docker-ai-coder-agsrv') or (implementation_name != 'PyPy' and platform_python_implementation != 'PyPy' and extra == 'group-15-docker-ai-coder-agsrv') or (implementation_name != 'PyPy' and extra == 'group-15-docker-ai-coder-dev') or (extra == 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz", hash = "sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be", size = 530807, upload-time = "2026-08-03T21:21:18.939Z" }
 wheels = [
@@ -959,7 +959,7 @@ dev = [
 [package.metadata]
 
 [package.metadata.requires-dev]
-agsrv = [{ name = "agsrv", specifier = "==0.7.2" }]
+agsrv = [{ name = "agsrv", specifier = "==0.7.3" }]
 dev = [
     { name = "checkov" },
     { name = "semgrep" },
@@ -2090,9 +2090,9 @@ version = "23.2"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
@@ -2109,9 +2109,9 @@ version = "26.4"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
@@ -2417,9 +2417,9 @@ version = "2.13.5"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
@@ -2442,9 +2442,9 @@ version = "2.14.4"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
@@ -2467,9 +2467,9 @@ version = "2.46.5"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
@@ -2552,9 +2552,9 @@ version = "2.50.5"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
