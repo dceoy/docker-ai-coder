@@ -142,7 +142,7 @@ the task/thread count under representative workloads.
 
 These settings reduce privilege escalation risk, but do **not**
 isolate credentials between agents. The shared `home-data` volume may contain
-CLI login state, and `GH_TOKEN` / `ANTHROPIC_API_KEY` remain available to
+CLI login state, and `GH_TOKEN` remains available to
 the services that receive them. Do not run untrusted multi-tenant workloads
 under this configuration. Separate service homes and a credential broker would
 require a migration plan and are not implemented here.
