@@ -35,7 +35,6 @@ services:
     working_dir: /workspace
     environment:
       GH_TOKEN: ${GH_TOKEN:-}
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
     entrypoint:
       - /usr/bin/tini
       - --
