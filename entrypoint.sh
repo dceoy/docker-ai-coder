@@ -30,12 +30,36 @@ set -euo pipefail
     if [[ -n "${seed_stamp}" && "${recorded_stamp}" != "${seed_stamp}" ]]; then
       mkdir -p "${hermes_home}"
       rm -f "${hermes_marker}"
+      # The PM records explicit opt-outs as declined-extras.json and
+      # declined-packages.json under installs/, which is replaced wholesale
+      # below. Stash them (outside the deletion set, kept until the fresh
+      # runtime is restored) so a declined dependency is not reintroduced;
+      # an interrupted reseed leaves the stash for the next start to reuse.
+      declined_stash="${hermes_home}/.docker-ai-coder-declined"
+      mkdir -p "${declined_stash}"
+      for runtime_dir in installs tools; do
+        runtime_src="${hermes_home}/${runtime_dir}"
+        if [[ -d "${runtime_src}" ]]; then
+          while IFS= read -r -d '' declined_file; do
+            declined_rel="${declined_file#"${runtime_src}/"}"
+            mkdir -p "${declined_stash}/${runtime_dir}/$(dirname "${declined_rel}")"
+            cp -a "${declined_file}" "${declined_stash}/${runtime_dir}/${declined_rel}"
+          done < <(find "${runtime_src}" \
+            \( -name declined-extras.json -o -name declined-packages.json \) -print0)
+        fi
+      done
       for runtime_dir in installs tools; do
         if [[ -d "/opt/cli/hermes-home/${runtime_dir}" ]]; then
           rm -rf "${hermes_home:?}/${runtime_dir}"
           rsync -a "/opt/cli/hermes-home/${runtime_dir}/" "${hermes_home}/${runtime_dir}/"
         fi
       done
+      for runtime_dir in installs tools; do
+        if [[ -d "${declined_stash}/${runtime_dir}" ]]; then
+          rsync -aI "${declined_stash}/${runtime_dir}/" "${hermes_home}/${runtime_dir}/"
+        fi
+      done
+      rm -rf "${declined_stash}"
       rsync -rt --ignore-existing --exclude='/installs/' --exclude='/tools/' \
         /opt/cli/hermes-home/ "${hermes_home}/"
       if [[ -f "${hermes_home}/.env" ]]; then
