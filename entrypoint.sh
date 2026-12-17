@@ -33,21 +33,30 @@ set -euo pipefail
       # The PM records explicit opt-outs as declined-extras.json and
       # declined-packages.json under installs/, which is replaced wholesale
       # below. Stash them (outside the deletion set, kept until the fresh
-      # runtime is restored) so a declined dependency is not reintroduced;
-      # an interrupted reseed leaves the stash for the next start to reuse.
+      # runtime is restored) so a declined dependency is not reintroduced.
+      # The stash is built in a temporary directory and renamed into place
+      # once capture completes, so a stash at the final path is always
+      # complete; an interrupted reseed leaves it for the next start to
+      # reuse as-is instead of recapturing from the partially replaced
+      # runtime, which could overwrite the surviving user record with the
+      # image-default one at the same relative path.
       declined_stash="${hermes_home}/.docker-ai-coder-declined"
-      mkdir -p "${declined_stash}"
-      for runtime_dir in installs tools; do
-        runtime_src="${hermes_home}/${runtime_dir}"
-        if [[ -d "${runtime_src}" ]]; then
-          while IFS= read -r -d '' declined_file; do
-            declined_rel="${declined_file#"${runtime_src}/"}"
-            mkdir -p "${declined_stash}/${runtime_dir}/$(dirname "${declined_rel}")"
-            cp -a "${declined_file}" "${declined_stash}/${runtime_dir}/${declined_rel}"
-          done < <(find "${runtime_src}" \
-            \( -name declined-extras.json -o -name declined-packages.json \) -print0)
-        fi
-      done
+      if [[ ! -d "${declined_stash}" ]]; then
+        rm -rf "${hermes_home}"/.docker-ai-coder-declined.tmp.*
+        declined_stash_tmp="$(mktemp -d "${hermes_home}/.docker-ai-coder-declined.tmp.XXXXXX")"
+        for runtime_dir in installs tools; do
+          runtime_src="${hermes_home}/${runtime_dir}"
+          if [[ -d "${runtime_src}" ]]; then
+            while IFS= read -r -d '' declined_file; do
+              declined_rel="${declined_file#"${runtime_src}/"}"
+              mkdir -p "${declined_stash_tmp}/${runtime_dir}/$(dirname "${declined_rel}")"
+              cp -a "${declined_file}" "${declined_stash_tmp}/${runtime_dir}/${declined_rel}"
+            done < <(find "${runtime_src}" \
+              \( -name declined-extras.json -o -name declined-packages.json \) -print0)
+          fi
+        done
+        mv "${declined_stash_tmp}" "${declined_stash}"
+      fi
       for runtime_dir in installs tools; do
         if [[ -d "/opt/cli/hermes-home/${runtime_dir}" ]]; then
           rm -rf "${hermes_home:?}/${runtime_dir}"
