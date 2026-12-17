@@ -93,6 +93,8 @@ RUN \
         /workspace /workspace/repos /workspace/.agsrv-stage /workspace/.agsrv-state \
       && install -d -m 0755 -o "${USER_UID}" -g "${USER_GID}" /opt/agsrv
 
+USER agent
+
 HEALTHCHECK NONE
 
 
@@ -235,7 +237,7 @@ RUN \
 RUN \
       mkdir -p /opt/cli/muse/bin \
       && curl -fsSL https://dev.meta.ai/install.sh \
-        | env MUSE_INSTALL_DIR=/opt/cli/muse/bin MUSE_NO_MODIFY_PATH=1 sh \
+        | env MUSE_INSTALL_DIR=/opt/cli/muse/bin MUSE_NO_MODIFY_PATH=1 bash \
       && muse --version
 
 RUN \
@@ -318,6 +320,8 @@ WORKDIR "/home/${USER_NAME}"
 RUN \
       --mount=type=bind,source=entrypoint.sh,target=/tmp/entrypoint.sh \
       install -m 0755 /tmp/entrypoint.sh /opt/cli/entrypoint.sh
+
+USER agent
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/opt/cli/entrypoint.sh"]
 CMD ["herdr", "server"]
