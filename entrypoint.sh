@@ -42,7 +42,8 @@ set -euo pipefail
       # image-default one at the same relative path.
       declined_stash="${hermes_home}/.docker-ai-coder-declined"
       if [[ ! -d "${declined_stash}" ]]; then
-        rm -rf "${hermes_home}"/.docker-ai-coder-declined.tmp.*
+        rm -rf "${hermes_home}"/.docker-ai-coder-declined.tmp.* \
+          "${hermes_home}"/.docker-ai-coder-declined.retired.*
         declined_stash_tmp="$(mktemp -d "${hermes_home}/.docker-ai-coder-declined.tmp.XXXXXX")"
         for runtime_dir in installs tools; do
           runtime_src="${hermes_home}/${runtime_dir}"
@@ -68,7 +69,16 @@ set -euo pipefail
           rsync -aI "${declined_stash}/${runtime_dir}/" "${hermes_home}/${runtime_dir}/"
         fi
       done
-      rm -rf "${declined_stash}"
+      # Retire the restored stash by renaming it to a unique sibling
+      # before deleting its contents: an interruption during the recursive
+      # deletion then leaves only the sibling (swept with the capture
+      # orphans above), never a partial directory at the stash path that a
+      # retry could mistake for a complete stash.
+      if [[ -d "${declined_stash}" ]]; then
+        declined_retired="$(mktemp -d "${hermes_home}/.docker-ai-coder-declined.retired.XXXXXX")"
+        mv "${declined_stash}" "${declined_retired}/stash"
+        rm -rf "${declined_retired}"
+      fi
       rsync -rt --ignore-existing --exclude='/installs/' --exclude='/tools/' \
         /opt/cli/hermes-home/ "${hermes_home}/"
       if [[ -f "${hermes_home}/.env" ]]; then
