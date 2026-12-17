@@ -29,7 +29,7 @@ Because the image layers on `shell-docker`, it can be used directly as an
 seeds the sandbox home from the image on first start just as under Compose:
 
 ```sh
-sbx run -t dceoy/ai-coder:latest <workspace>
+sbx run -t dceoy/ai-coder:latest shell <workspace>
 ```
 
 ## Hermes Agent
