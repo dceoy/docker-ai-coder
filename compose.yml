@@ -10,10 +10,7 @@ services:
       secrets:
         - GH_TOKEN
       args:
-        DEBIAN_TAG: trixie-dev
         USER_NAME: agent
-        USER_UID: '1001'
-        USER_GID: '1001'
         ZSH_THEME: nicoulaj
         GIT_USER_NAME: claude
         GIT_USER_EMAIL: noreply@anthropic.com

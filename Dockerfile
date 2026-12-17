@@ -1,12 +1,16 @@
 # syntax=docker/dockerfile:1
-ARG DEBIAN_TAG=trixie-dev
-FROM dhi.io/debian-base:${DEBIAN_TAG} AS base
+FROM dhi.io/sbx-templates:shell-docker AS base
 
 ARG USER_NAME='agent'
-ARG USER_UID='1001'
-ARG USER_GID='1001'
+ARG USER_UID='1000'
+ARG USER_GID='1000'
 
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
+
+# The sbx base image runs as the non-root `agent` user by default; package
+# installation below needs root.
+# hadolint ignore=DL3002
+USER root
 
 ENV MISE_CACHE_DIR=/opt/cli/.mise/cache
 ENV MISE_CONFIG_DIR=/opt/cli/.mise/config
@@ -41,7 +45,7 @@ RUN \
       apt-get -yqq update \
       && DEBIAN_FRONTEND=noninteractive apt-get -yqq -o Dpkg::Options::=--force-confold upgrade \
       && apt-get -yqq install --no-install-recommends --no-install-suggests \
-        apt-file apt-utils bats bubblewrap build-essential ca-certificates curl extrepo ffmpeg file git gnupg jq passwd \
+        apt-file apt-utils bats bubblewrap build-essential ca-certificates curl extrepo ffmpeg file git gnupg jq \
         libffi-dev ripgrep rsync socat tini tree unzip util-linux vim wget zsh
 
 # hadolint ignore=DL3008
@@ -83,8 +87,8 @@ RUN \
       && chown -R "${USER_UID}:${USER_GID}" /opt/pnpm
 
 RUN \
-      groupadd --gid "${USER_GID}" "${USER_NAME}" \
-      && useradd --uid "${USER_UID}" --gid "${USER_GID}" --shell /usr/bin/zsh --create-home "${USER_NAME}" \
+      test "$(id -u "${USER_NAME}")" = "${USER_UID}" \
+      && test "$(id -g "${USER_NAME}")" = "${USER_GID}" \
       && install -d -m 0700 -o "${USER_UID}" -g "${USER_GID}" \
         /workspace /workspace/repos /workspace/.agsrv-stage /workspace/.agsrv-state \
       && install -d -m 0755 -o "${USER_UID}" -g "${USER_GID}" /opt/agsrv
@@ -95,8 +99,8 @@ HEALTHCHECK NONE
 FROM base AS mise-tools
 
 ARG USER_NAME='agent'
-ARG USER_UID='1001'
-ARG USER_GID='1001'
+ARG USER_UID='1000'
+ARG USER_GID='1000'
 
 # hadolint ignore=DL3066
 USER "${USER_NAME}"
@@ -138,8 +142,8 @@ RUN \
 FROM mise-tools AS dependencies
 
 ARG USER_NAME='agent'
-ARG USER_UID='1001'
-ARG USER_GID='1001'
+ARG USER_UID='1000'
+ARG USER_GID='1000'
 
 # hadolint ignore=DL3066
 USER "${USER_NAME}"
@@ -195,8 +199,8 @@ RUN \
 FROM dependencies AS cli
 
 ARG USER_NAME='agent'
-ARG USER_UID='1001'
-ARG USER_GID='1001'
+ARG USER_UID='1000'
+ARG USER_GID='1000'
 ARG ZSH_THEME='nicoulaj'
 ARG GIT_USER_NAME='claude'
 ARG GIT_USER_EMAIL='noreply@anthropic.com'

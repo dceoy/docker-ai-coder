@@ -6,7 +6,7 @@ Container configurations for AI coding agents
 
 ## Docker Hardened Images
 
-The image builds on Docker Hardened Images Community Debian 13 (`dhi.io/debian-base:trixie-dev`) to preserve the interactive shell and APT toolchain. Authenticate with Docker Hub credentials before building locally:
+The image builds on the Docker Hardened Images Sandbox template `dhi.io/sbx-templates:shell-docker` (Debian 13), so it can also be used as a Docker Sandboxes (`sbx`) template. It inherits the template's non-root `agent` user (UID/GID 1000, home `/home/agent`, passwordless sudo), APT toolchain, and Docker Engine for use inside a sandbox. Authenticate with Docker Hub credentials before building locally:
 
 ```sh
 docker login dhi.io
@@ -20,6 +20,16 @@ Pull the image from [Docker Hub](https://hub.docker.com/r/dceoy/ai-coder).
 
 ```sh
 docker image pull dceoy/ai-coder:latest
+```
+
+### Docker Sandboxes (`sbx`)
+
+Because the image layers on `shell-docker`, it can be used directly as an
+`sbx` template with the default `herdr server` command, and its entrypoint
+seeds the sandbox home from the image on first start just as under Compose:
+
+```sh
+sbx run -t dceoy/ai-coder:latest <workspace>
 ```
 
 ## Hermes Agent
