@@ -78,8 +78,8 @@ RUN \
       && chmod +x /usr/local/bin/cursor.install.sh
 
 RUN \
-      mkdir -p /opt/agent /opt/cli/.mise /opt/cli/rustup /opt/cli/cargo /var/lib/hermes /opt/pnpm /opt/uv \
-      && chown "${USER_UID}:${USER_GID}" /opt/agent /opt/cli /opt/cli/.mise /opt/cli/rustup /opt/cli/cargo /var/lib/hermes /opt/uv \
+      mkdir -p /opt/agent /opt/cli/.mise /opt/cli/rustup /opt/cli/cargo /opt/pnpm /opt/uv \
+      && chown "${USER_UID}:${USER_GID}" /opt/agent /opt/cli /opt/cli/.mise /opt/cli/rustup /opt/cli/cargo /opt/uv \
       && chown -R "${USER_UID}:${USER_GID}" /opt/pnpm
 
 RUN \
@@ -170,7 +170,7 @@ RUN \
       HERMES_VERSION="$(mise tool github:NousResearch/hermes-agent --requested)" \
       && HERMES_VERSION="${HERMES_VERSION#v}" \
       && env -u UV_PYTHON_PREFERENCE mise exec -- install.sh --branch "v${HERMES_VERSION}" --dir /opt/cli/hermes \
-        --hermes-home /var/lib/hermes --skip-setup --skip-browser \
+        --hermes-home /home/agent/.hermes --skip-setup --skip-browser \
       && find /opt/cli/hermes -type d -name __pycache__ -prune -exec rm -rf {} +
 
 # hadolint ignore=DL3002,DL3066
