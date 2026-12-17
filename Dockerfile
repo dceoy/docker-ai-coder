@@ -171,6 +171,7 @@ RUN \
       && HERMES_VERSION="${HERMES_VERSION#v}" \
       && env -u UV_PYTHON_PREFERENCE mise exec -- install.sh --branch "v${HERMES_VERSION}" --dir /opt/cli/hermes \
         --hermes-home /home/agent/.hermes --skip-setup --skip-browser \
+      && mv /home/agent/.hermes /opt/cli/hermes-home \
       && find /opt/cli/hermes -type d -name __pycache__ -prune -exec rm -rf {} +
 
 # hadolint ignore=DL3002,DL3066

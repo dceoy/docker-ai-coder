@@ -30,22 +30,6 @@ Hermes stores its state in `~/.hermes`, and Codex stores its state in `~/.codex`
 Hermes starts `codex app-server` locally over stdio. No separate service or port
 is needed.
 
-For existing deployments, stop the services and migrate Hermes state from the old
-`hermes-data` volume into `home-data` before starting the updated configuration:
-
-```sh
-docker compose down
-project="$(docker compose config --format json | jq -r .name)"
-docker run --rm --user root \
-  --volume "${project}_hermes-data:/source:ro" \
-  --volume "${project}_home-data:/target" \
-  dceoy/ai-coder:latest \
-  /bin/sh -c 'mkdir -p /target/.hermes && cp -a /source/. /target/.hermes/'
-```
-
-The old `hermes-data` volume is left untouched and can be removed after verifying
-that Hermes state is available in `home-data`.
-
 On upgrades, check `docker compose run --rm hermes which -a hermes`.
 If an old `~/.local/bin/hermes` in `home-data` shadows the image launcher,
 inspect it and move it aside before setup. The image launcher is
@@ -215,10 +199,15 @@ The CLI is fetched on first use if not already in the npm cache; the skill
 installation itself is performed during the Docker image build.
 
 At runtime, `HOME` is `/home/agent`, backed by the shared `home-data` volume.
-Hermes uses `HERMES_HOME=/home/agent/.hermes` in that same volume. On the first
+Hermes uses `HERMES_HOME=/home/agent/.hermes` in that same volume. The image
+builds the Hermes runtime (dependency environment and tool store) for that path
+and keeps a seed copy at `/opt/cli/hermes-home`. On the first
 start of a home volume, `entrypoint.sh` seeds missing files
 from `/opt/agent` before starting Herdr or Hermes and records an initialization
-marker. It uses `flock` to serialize initialization when containers share
+marker. When `~/.hermes/installs` is missing (for example, an existing volume
+initialized by Herdr before Hermes ever ran), it also seeds missing files from
+`/opt/cli/hermes-home` without overwriting existing files or state. It uses
+`flock` to serialize initialization when containers share
 `home-data`. It also registers `/workspace` as a Git safe directory without
 adding duplicate entries. Later container recreations preserve the home volume,
 including user edits and intentional deletions. Existing volumes are initialized

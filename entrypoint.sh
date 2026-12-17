@@ -12,6 +12,10 @@ set -euo pipefail
     touch "${HOME}/.docker-ai-coder-initialized"
   fi
 
+  if [[ -d /opt/cli/hermes-home && ! -e "${HOME}/.hermes/installs" ]]; then
+    rsync -a --ignore-existing /opt/cli/hermes-home/ "${HOME}/.hermes/"
+  fi
+
   if ! git config --global --get-all safe.directory | grep -Fxq -- /workspace; then
     git config --global --add safe.directory /workspace
   fi
