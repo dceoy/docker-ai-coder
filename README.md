@@ -25,9 +25,26 @@ docker image pull dceoy/ai-coder:latest
 ## Hermes Agent
 
 Hermes Agent is installed with its upstream installer at the version in
-`mise.toml`. Hermes stores its state in `hermes-data`. Codex uses `~/.codex`
-in the shared `home-data` volume. Hermes starts `codex app-server` locally
-over stdio. No separate service or port is needed.
+`mise.toml`. Herdr and Hermes share the `home-data` volume under `/home/agent`.
+Hermes stores its state in `~/.hermes`, and Codex stores its state in `~/.codex`.
+Hermes starts `codex app-server` locally over stdio. No separate service or port
+is needed.
+
+For existing deployments, stop the services and migrate Hermes state from the old
+`hermes-data` volume into `home-data` before starting the updated configuration:
+
+```sh
+docker compose down
+project="$(docker compose config --format json | jq -r .name)"
+docker run --rm --user root \
+  --volume "${project}_hermes-data:/source:ro" \
+  --volume "${project}_home-data:/target" \
+  dceoy/ai-coder:latest \
+  /bin/sh -c 'mkdir -p /target/.hermes && cp -a /source/. /target/.hermes/'
+```
+
+The old `hermes-data` volume is left untouched and can be removed after verifying
+that Hermes state is available in `home-data`.
 
 On upgrades, check `docker compose run --rm hermes which -a hermes`.
 If an old `~/.local/bin/hermes` in `home-data` shadows the image launcher,
@@ -104,7 +121,7 @@ The credentials are optional for other Compose services; if the Webapp is
 enabled without a valid sign-in provider, Hermes refuses to serve it.
 
 After running the one-time `hermes setup` command above, enable the Webapp in
-the persistent `hermes-data` volume:
+`~/.hermes` within the shared `home-data` volume:
 
 ```sh
 docker compose run --rm hermes hermes config set webapp.enabled true
@@ -197,8 +214,9 @@ npx modern-web-guidance@latest search "responsive data table"
 The CLI is fetched on first use if not already in the npm cache; the skill
 installation itself is performed during the Docker image build.
 
-At runtime, `HOME` is `/home/agent`, backed by the `home-data` volume.
-On the first start of a home volume, `entrypoint.sh` seeds missing files
+At runtime, `HOME` is `/home/agent`, backed by the shared `home-data` volume.
+Hermes uses `HERMES_HOME=/home/agent/.hermes` in that same volume. On the first
+start of a home volume, `entrypoint.sh` seeds missing files
 from `/opt/agent` before starting Herdr or Hermes and records an initialization
 marker. It uses `flock` to serialize initialization when containers share
 `home-data`. It also registers `/workspace` as a Git safe directory without
