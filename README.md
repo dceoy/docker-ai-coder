@@ -6,7 +6,7 @@ Container configurations for AI coding agents
 
 ## Docker Hardened Images
 
-The image builds on Docker Hardened Images Community Debian 13 (`dhi.io/debian-base:trixie-dev`) to preserve the interactive shell and APT toolchain. Authenticate with Docker Hub credentials before building locally:
+The image builds on the Docker Hardened Images Sandbox template `dhi.io/sbx-templates:shell-docker` (Debian 13), so it can also be used as a Docker Sandboxes (`sbx`) template. It inherits the template's non-root `agent` user (UID/GID 1000, home `/home/agent`, passwordless sudo), APT toolchain, and Docker Engine for use inside a sandbox. Authenticate with Docker Hub credentials before building locally:
 
 ```sh
 docker login dhi.io
@@ -22,12 +22,23 @@ Pull the image from [Docker Hub](https://hub.docker.com/r/dceoy/ai-coder).
 docker image pull dceoy/ai-coder:latest
 ```
 
+### Docker Sandboxes (`sbx`)
+
+Because the image layers on `shell-docker`, it can be used directly as an
+`sbx` template with the default `herdr server` command, and its entrypoint
+seeds the sandbox home from the image on first start just as under Compose:
+
+```sh
+sbx run -t dceoy/ai-coder:latest shell <workspace>
+```
+
 ## Hermes Agent
 
 Hermes Agent is installed with its upstream installer at the version in
-`mise.toml`. Hermes stores its state in `hermes-data`. Codex uses `~/.codex`
-in the shared `home-data` volume. Hermes starts `codex app-server` locally
-over stdio. No separate service or port is needed.
+`mise.toml`. Herdr and Hermes share the `home-data` volume under `/home/agent`.
+Hermes stores its state in `~/.hermes`, and Codex stores its state in `~/.codex`.
+Hermes starts `codex app-server` locally over stdio. No separate service or port
+is needed.
 
 On upgrades, check `docker compose run --rm hermes which -a hermes`.
 If an old `~/.local/bin/hermes` in `home-data` shadows the image launcher,
@@ -104,7 +115,7 @@ The credentials are optional for other Compose services; if the Webapp is
 enabled without a valid sign-in provider, Hermes refuses to serve it.
 
 After running the one-time `hermes setup` command above, enable the Webapp in
-the persistent `hermes-data` volume:
+`~/.hermes` within the shared `home-data` volume:
 
 ```sh
 docker compose run --rm hermes hermes config set webapp.enabled true
@@ -197,10 +208,16 @@ npx modern-web-guidance@latest search "responsive data table"
 The CLI is fetched on first use if not already in the npm cache; the skill
 installation itself is performed during the Docker image build.
 
-At runtime, `HOME` is `/home/agent`, backed by the `home-data` volume.
-On the first start of a home volume, `entrypoint.sh` seeds missing files
+At runtime, `HOME` is `/home/agent`, backed by the shared `home-data` volume.
+Hermes uses `HERMES_HOME=/home/agent/.hermes` in that same volume. The image
+builds the Hermes runtime (dependency environment and tool store) for that path
+and keeps a seed copy at `/opt/cli/hermes-home`. On the first
+start of a home volume, `entrypoint.sh` seeds missing files
 from `/opt/agent` before starting Herdr or Hermes and records an initialization
-marker. It uses `flock` to serialize initialization when containers share
+marker. When `~/.hermes/installs` is missing (for example, an existing volume
+initialized by Herdr before Hermes ever ran), it also seeds missing files from
+`/opt/cli/hermes-home` without overwriting existing files or state. It uses
+`flock` to serialize initialization when containers share
 `home-data`. It also registers `/workspace` as a Git safe directory without
 adding duplicate entries. Later container recreations preserve the home volume,
 including user edits and intentional deletions. Existing volumes are initialized
