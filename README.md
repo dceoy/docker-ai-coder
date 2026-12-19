@@ -22,10 +22,11 @@ Pull the image from [Docker Hub](https://hub.docker.com/r/dceoy/ai-coder).
 docker image pull dceoy/ai-coder:latest
 ```
 
-The published image is built for `linux/arm64` only. On an `amd64` host,
-build the image locally with `docker compose build` (this needs the
-`dhi.io` login above and `GH_TOKEN` set for the build secret) instead of
-pulling it; the pulled image fails there with `exec format error`.
+The published image is built for `linux/arm64` only. The Dockerfile also
+builds for `linux/amd64`, and CI checks that build on pull requests. On an
+`amd64` host, build the image locally with `docker compose build` (this
+needs the `dhi.io` login above and `GH_TOKEN` set for the build secret)
+instead of pulling it; the pulled image fails there with `exec format error`.
 
 ### Docker Sandboxes (`sbx`)
 

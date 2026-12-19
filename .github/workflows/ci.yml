@@ -91,6 +91,34 @@ jobs:
       DOCKER_TOKEN: ${{ secrets.DOCKER_TOKEN }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       BUILD_SECRETS: GH_TOKEN=${{ secrets.GITHUB_TOKEN }}
+  docker-build-amd64:
+    # The published image is arm64-only; this build-only job keeps the
+    # Dockerfile buildable for linux/amd64 hosts.
+    if: >-
+      github.event_name == 'pull_request'
+      || (github.event_name == 'workflow_dispatch' && inputs.workflow == 'build')
+    permissions:
+      contents: write
+      packages: write
+      id-token: write
+    uses: dceoy/gha-for-devops/.github/workflows/docker-build-and-push.yml@cacff86857024d7895e3bddfa24d4799ffa05039  # v2.3.9
+    with:
+      registry: docker.io
+      login-dhi: true
+      registry-user: ${{ github.repository_owner }}
+      image-name: ${{ github.repository_owner }}/ai-coder
+      context: .
+      file: ./Dockerfile
+      platforms: linux/amd64
+      push: false
+      submit-dependencies: false
+      scan-before-build: false
+      scan-after-build: false
+      runs-on: ubuntu-26.04
+    secrets:
+      DOCKER_TOKEN: ${{ secrets.DOCKER_TOKEN }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      BUILD_SECRETS: GH_TOKEN=${{ secrets.GITHUB_TOKEN }}
   dependabot-auto-merge:
     if: >
       github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
