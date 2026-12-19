@@ -45,6 +45,11 @@ Hermes Agent is installed with its upstream installer at the version in
 `mise.toml`. Herdr and Hermes share the `home-data` volume under
 `/home/agent`; Hermes keeps its state in `~/.hermes` and Codex in `~/.codex`.
 
+Before setup, and after each upgrade, check
+`docker compose run --rm hermes which -a hermes`. The image launcher is
+`/usr/local/bin/hermes`; if an old `~/.local/bin/hermes` in `home-data`
+shadows it (it comes first on `PATH`), inspect it and move it aside.
+
 ### Use the Codex App Server as the engine
 
 Hermes can hand each turn to `codex app-server`, which it starts locally over
@@ -139,12 +144,6 @@ ssh -L 9120:127.0.0.1:9120 user@remote-host
 For a terminal UI, use `docker compose exec -it hermes hermes --tui`. The
 management Dashboard (port 9119) is not enabled: the image uses `tini`, not
 the upstream image's s6 supervisor.
-
-### Upgrades
-
-Check `docker compose run --rm hermes which -a hermes`. The image launcher is
-`/usr/local/bin/hermes`; if an old `~/.local/bin/hermes` in `home-data`
-shadows it, inspect it and move it aside.
 
 ## Runtime isolation
 
