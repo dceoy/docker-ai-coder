@@ -53,24 +53,35 @@ inspect it and move it aside before setup. The image launcher is
 
 ### Enable the Codex App Server runtime
 
-Run `docker compose run --rm hermes hermes setup` and select a provider
-and a model available to your account. Hermes and Codex authenticate
-separately, using a ChatGPT subscription only:
+Hermes can use the Codex App Server as its engine. In this mode only Codex
+signs in (with a ChatGPT subscription): Hermes sends each turn to
+`codex app-server` and uses no Nous account and no OpenAI login of its own.
 
-- Select `openai-codex` in setup. To sign in to
-  Hermes again, run `docker compose run --rm hermes hermes auth add openai-codex`.
-  Sign in to Codex with `docker compose run --rm hermes codex login --device-auth`.
-
-Verify Codex login, enable the runtime and migrate Hermes MCP servers and
-plugins into the managed section of `~/.codex/config.toml`. The runtime
-takes effect in the next session.
+Sign in to Codex and check the login:
 
 ```sh
+docker compose run --rm hermes codex login --device-auth
 docker compose run --rm hermes codex login status
+```
+
+Select the `openai` provider and a model available to your account, enable
+the runtime, and migrate Hermes MCP servers and plugins into the managed
+section of `~/.codex/config.toml`. The runtime takes effect in the next
+session.
+
+```sh
+docker compose run --rm hermes hermes config set model.provider openai
+docker compose run --rm hermes hermes config set model.default <model>
 docker compose run --rm hermes hermes config set model.openai_runtime codex_app_server
 docker compose run --rm hermes hermes codex-runtime migrate
 docker compose run --rm hermes hermes config set terminal.cwd /workspace
 ```
+
+Use `openai`, not `openai-codex`: with `openai-codex`, Hermes also requires
+its own ChatGPT login (`hermes auth add openai-codex`) before it hands the
+turn to Codex. Without a Hermes login, Hermes's auxiliary model tasks (side
+calls outside the Codex turn) are unavailable; chat turns still run through
+Codex.
 
 ### Verify sandbox writes and approvals
 
@@ -122,7 +133,7 @@ Protect the file with `chmod 600 .env`. Do not commit the credentials.
 The credentials are optional for other Compose services; if the Webapp is
 enabled without a valid sign-in provider, Hermes refuses to serve it.
 
-After running the one-time `hermes setup` command above, enable the Webapp in
+After enabling the Codex App Server runtime above, enable the Webapp in
 `~/.hermes` within the shared `home-data` volume:
 
 ```sh
