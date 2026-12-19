@@ -79,9 +79,9 @@ docker compose run --rm hermes hermes config set terminal.cwd /workspace
 
 Use `openai`, not `openai-codex`: with `openai-codex`, Hermes also requires
 its own ChatGPT login (`hermes auth add openai-codex`) before it hands the
-turn to Codex. Without a Hermes login, Hermes's auxiliary model tasks (side
-calls outside the Codex turn) are unavailable; chat turns still run through
-Codex.
+turn to Codex. Chat turns run through Codex, but Hermes's auxiliary model
+tasks (side calls outside the Codex turn) go to the OpenAI API, so they need
+`OPENAI_API_KEY` or an `auxiliary.<task>.provider` setting.
 
 ### Verify sandbox writes and approvals
 
