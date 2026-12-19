@@ -22,6 +22,11 @@ Pull the image from [Docker Hub](https://hub.docker.com/r/dceoy/ai-coder).
 docker image pull dceoy/ai-coder:latest
 ```
 
+The published image is built for `linux/arm64` only. On an `amd64` host,
+build the image locally with `docker compose build` (this needs the
+`dhi.io` login above and `GH_TOKEN` set for the build secret) instead of
+pulling it; the pulled image fails there with `exec format error`.
+
 ### Docker Sandboxes (`sbx`)
 
 Because the image layers on `shell-docker`, it can be used directly as an
@@ -96,6 +101,8 @@ docker compose up -d hermes
 ### Browser UI (Webapp)
 
 The Hermes gateway can serve the Desktop-style Webapp without another service.
+The image builds the Webapp bundle at build time
+(`/opt/cli/hermes/apps/desktop/dist-webapp`), so no runtime build is needed.
 The Compose port is bound to the host's loopback interface at
 `http://127.0.0.1:9120`, not exposed to the LAN or internet. The Webapp
 requires a sign-in provider because it listens on `0.0.0.0` *inside* Docker.
