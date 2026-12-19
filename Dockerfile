@@ -177,6 +177,13 @@ RUN \
       && HERMES_VERSION="${HERMES_VERSION#v}" \
       && env -u UV_PYTHON_PREFERENCE mise exec -- install.sh --branch "v${HERMES_VERSION}" --dir /opt/cli/hermes \
         --hermes-home /home/agent/.hermes --skip-setup --skip-browser \
+      && env -u UV_PYTHON_PREFERENCE HERMES_HOME=/home/agent/.hermes \
+        /opt/cli/hermes/.hermes/bin/hermes webapp --build-only \
+      && test -f /opt/cli/hermes/apps/desktop/dist-webapp/index.html \
+      && rm -rf /opt/cli/hermes/.build \
+      && hermes_pnpm=(/home/agent/.hermes/tools/pnpm-*/pnpm) \
+      && test "${#hermes_pnpm[@]}" -eq 1 \
+      && "${hermes_pnpm[0]}" store prune --store-dir /home/agent/.hermes/cache/pnpm/store \
       && mv /home/agent/.hermes /opt/cli/hermes-home \
       && printf '%s\n' "${HERMES_VERSION}" > /opt/cli/hermes-runtime-stamp \
       && find /opt/cli/hermes -type d -name __pycache__ -prune -exec rm -rf {} +
