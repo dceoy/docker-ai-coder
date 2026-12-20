@@ -54,6 +54,16 @@ jobs:
       report-format: sarif
       trivy-report-artifact-name: trivy-report
       runs-on: ubuntu-slim
+  shell-lint:
+    if: >
+      github.event_name == 'push'
+      || github.event_name == 'pull_request'
+      || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: read
+    uses: dceoy/gha-for-devops/.github/workflows/shell-lint.yml@cacff86857024d7895e3bddfa24d4799ffa05039  # v2.3.9
+    with:
+      search-path: .
   docker-build-and-push:
     if: >-
       always()
