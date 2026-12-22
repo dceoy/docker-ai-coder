@@ -26,7 +26,7 @@ jobs:
       contents: read
       actions: read
       security-events: write
-    uses: dceoy/gha-for-devops/.github/workflows/github-codeql-analysis.yml@cacff86857024d7895e3bddfa24d4799ffa05039  # v2.3.9
+    uses: dceoy/gha-for-devops/.github/workflows/github-codeql-analysis.yml@b04ae3b1d4822a582bd57fff0d62d413f82cef22  # v2.5.0
     with:
       language: >
         ["actions"]
