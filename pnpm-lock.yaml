@@ -22,7 +22,7 @@ importers:
         version: 1.10.0(@smithy/signature-v4@5.7.6)(google-auth-library@10.9.1(supports-color@11.0.0))(supports-color@11.0.0)(ws@8.23.2)(zod@4.6.7)
       '@github/copilot':
         specifier: latest
-        version: 1.0.126
+        version: 1.0.127
       '@openai/codex':
         specifier: latest
         version: 0.177.4
@@ -37,7 +37,7 @@ importers:
         version: 0.27.0(@aws-sdk/credential-provider-node@3.972.82)(@smithy/signature-v4@5.7.6)(@types/node@26.6.12)(google-auth-library@10.9.1(supports-color@11.0.0))(supports-color@11.0.0)(ws@8.23.2)
       agent-browser:
         specifier: latest
-        version: 0.45.0
+        version: 0.45.1
       command-code:
         specifier: latest
         version: 1.96.2(supports-color@11.0.0)
@@ -60,42 +60,42 @@ importers:
 
 packages:
 
-  '@agent-browser/cli-darwin-arm64@0.45.0':
-    resolution: {integrity: sha512-5oXJso0waXDJ4JhRlf0HMFWPfzCVGCDsAmQKrN05cDluqCCUj55ImWK0XEtiFkjwdJDpHJIJV3f6OOJD+K85Bg==}
+  '@agent-browser/cli-darwin-arm64@0.45.1':
+    resolution: {integrity: sha512-aXZ6WQx0vTf+vnxytm1B7ycprkcJ82NA8PzCXj9XisvhTeD0OqlJGMeKxgXXtEdZWY1/CI0oEUbMotcX4p2mfg==}
     cpu: [arm64]
     os: [darwin]
 
-  '@agent-browser/cli-darwin-x64@0.45.0':
-    resolution: {integrity: sha512-ILY9co+hxsupMFvKsh+qi3+5I2QiDM44eEgf/3S8scKpP4rVX/vXEk6gScJQ9fw4qQyg37A58JLqbVSZbKUsbw==}
+  '@agent-browser/cli-darwin-x64@0.45.1':
+    resolution: {integrity: sha512-p8oXKsVm0upt1GrE0tWNouL4PtrBpW3GI0vfhzACjF8hDodB8kvEdDLj22OrolLUy+Gl0SskbbtAaKQ/hAWYJg==}
     cpu: [x64]
     os: [darwin]
 
-  '@agent-browser/cli-linux-arm64-gnu@0.45.0':
-    resolution: {integrity: sha512-CpYFt3QaKtnKoytgXHt/pdQjN5ZSC179YrXXhLATEGxNhyJgfuSyHGPrAtfSJ1EKDEWwhcf7Lm1yn7UKBiT8XQ==}
+  '@agent-browser/cli-linux-arm64-gnu@0.45.1':
+    resolution: {integrity: sha512-9vX0bkQ/HbkJ5fkt/i2Yie2wM8uKZLE2jMn8PhhQwh/J8hTdSJu6yCmmmha2KJFHbefGtAfTu/AYk+8eN4T56A==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@agent-browser/cli-linux-arm64-musl@0.45.0':
-    resolution: {integrity: sha512-LN9wXyxic18Lotfdm0K3KN/Q5dHkYJgXL+ppx4PyGMe2p0mGdOmvQsrNLF+e2iyk9+KLWWN8Y7DnJ9kejrGs3w==}
+  '@agent-browser/cli-linux-arm64-musl@0.45.1':
+    resolution: {integrity: sha512-5nwemF2F+afFQLzGoK4q+M0KeyU/tbgA9eTWkOizjWPVDj8V8WWLygJHGeBY8t6ewsn9xqnVIy3UoDdZnzaiaQ==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@agent-browser/cli-linux-x64-gnu@0.45.0':
-    resolution: {integrity: sha512-3Ep+BDxFHLEqPElw/68w1OWJNs+/ucQ9RvJ47O2weqsXCLvjiDF2pmVhteXcMgbH0hUI3QK6+LG3/2ZIuC2jBQ==}
+  '@agent-browser/cli-linux-x64-gnu@0.45.1':
+    resolution: {integrity: sha512-Qx8QtvN/t893L5IlOCPhM5N36k0687ER++Ha+z/80i7k9WiFbEwYM/uPbBuJIRntuoc6mHI5TSxeBNFm4RaQvA==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@agent-browser/cli-linux-x64-musl@0.45.0':
-    resolution: {integrity: sha512-Tv3kZpTPFUZ7HFJj4yv5RX7ZkYaopnV9ARanKqpNI2H+hyHpV1Nb9icVLyshZdUCMRyU5rem6+YD5ZIXjv2HOg==}
+  '@agent-browser/cli-linux-x64-musl@0.45.1':
+    resolution: {integrity: sha512-pNTzP0ISDf6u1jhoyqTM9ISfeFp/nE29fx3paYp52kugjG4TiB6dbPAkwX/Dk33rotxGBuUw4+4cp7p+hBDB3A==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@agent-browser/cli-win32-x64-msvc@0.45.0':
-    resolution: {integrity: sha512-rxOyErhSwNpEh9o+fJke8NCGrVRJ0j3BtdsX7HV5qpHq2OE0UDPgkIZFPaz+bzjRLCmqTNXLh20NAFqWDYXoRQ==}
+  '@agent-browser/cli-win32-x64-msvc@0.45.1':
+    resolution: {integrity: sha512-9sarQzsBXqY5RqMi1ub+8IdPe6vHQMH9WaLEr3LQt2hnddsIV81EKLtXkhriAH9NbA36OWk4kb7VgTu9zs2Ydw==}
     cpu: [x64, arm64]
     os: [win32]
 
@@ -345,60 +345,60 @@ packages:
     resolution: {integrity: sha512-EGXnXCExtIJ8Zl0VjSyeFz64rJ7Zu4Myheknr53R2AsfcPOrnoKbC1NlrNFK5H92B8S9SInXbOQVCMOWcsPIdg==}
     engines: {node: '>=22.19.0'}
 
-  '@github/copilot-darwin-arm64@1.0.126':
-    resolution: {integrity: sha512-EOpI3gyFXakf8auHJTBBEGcu6ZOcfX1ya/MdYmj8aFU3zM0lVBlnzuWQVAVvewnkBVJEyugE13kRTvkANPyZNA==}
+  '@github/copilot-darwin-arm64@1.0.127':
+    resolution: {integrity: sha512-ABySqoC1HRduzzaY411oCVr1Xbl601VBuTAnenMiVfHqeh6ekupnmqamblrNDfj7nnqqEsS7wQpx+wCV9eSS2A==}
     cpu: [arm64]
     os: [darwin]
     hasBin: true
 
-  '@github/copilot-darwin-x64@1.0.126':
-    resolution: {integrity: sha512-cwL/gHDOr6RVoBgxiiAYqwwq6BbUuBJPBdjubiQF+4/rZ+6igOMjkOwihH6kAXdDXm/2mJyCy81KIJI9bUWjdg==}
+  '@github/copilot-darwin-x64@1.0.127':
+    resolution: {integrity: sha512-1N4Nm3SFAgBxDufGknmkMKdp0lsciCtulFLrfF3h8/TSiavzjSwIta13cafgNTndaZUXCITTshIv+8F0VQ6hwg==}
     cpu: [x64]
     os: [darwin]
     hasBin: true
 
-  '@github/copilot-linux-arm64@1.0.126':
-    resolution: {integrity: sha512-9fvmmIrl9eij+COvdJDZ/BvIQDlf8re9ckjyP6IoISSlXetwCtrBUXlaQJXRx5f0b/2FECzl9xQleislDdXDmQ==}
+  '@github/copilot-linux-arm64@1.0.127':
+    resolution: {integrity: sha512-HA69eK5xR9Zxupl2MvvjfIxt7ioYMgOSx+LGARHgZHjmVrxhL0A5JD3xkS+dHcsqTToM4BesNwsIpy2gQAnzYQ==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
     hasBin: true
 
-  '@github/copilot-linux-x64@1.0.126':
-    resolution: {integrity: sha512-POhFRcOXddyUWCKEYsdSbMwijIA8nzvXNZ86iLdM//YB3O/ES3eNtsEf/UG9rRE3aMsQt94kDt/ILFD+IF8hFQ==}
+  '@github/copilot-linux-x64@1.0.127':
+    resolution: {integrity: sha512-tIVn57nZ4k86heU3rcAVV6aB0ze8cPKzhgdBnmQy0VpFQkKxpSoyih/xA2krK7y8c65n3C9i2U8lGVZw1VAuhA==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
     hasBin: true
 
-  '@github/copilot-linuxmusl-arm64@1.0.126':
-    resolution: {integrity: sha512-X6qYFWot7+Viyz3eEYMq9s3dFVKh3ucyS1va+1gFE1k+zc6HfxSwq8jo4o3zFUuKYrdlrWNX1pUnnRduJmmStg==}
+  '@github/copilot-linuxmusl-arm64@1.0.127':
+    resolution: {integrity: sha512-JskzgzlRBUkn0F/4Fcg2JZRspHH/vk4ivUjliBp9xkK/wybqomjAn1TmFIR3iSkklx60mUqyt8UJlWS8/4E1Fg==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
     hasBin: true
 
-  '@github/copilot-linuxmusl-x64@1.0.126':
-    resolution: {integrity: sha512-VBJyiYrYsZwc27lpO2PjHRY29THhjLx6TrYm+RFezqRckA6UwYcXYEWffcL93HUw/Xdrqw/8o3G95ASm+0bJ/g==}
+  '@github/copilot-linuxmusl-x64@1.0.127':
+    resolution: {integrity: sha512-orjB+Wvu2qdEpBJXv4r/5SVZuQ0a8i6PSFv3oEgt+pJFLB9lPGsuld62jXLFwSpMG8Flj6mWqNKNikaZIJjoTg==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
     hasBin: true
 
-  '@github/copilot-win32-arm64@1.0.126':
-    resolution: {integrity: sha512-7TfBT/vZPiYuDnV7clLmWH+6VHXvbxed333CElPyjecFdem3OZaBT/BhnztZ60XiQpXcJNFZchSwYpoLXbXKZw==}
+  '@github/copilot-win32-arm64@1.0.127':
+    resolution: {integrity: sha512-UmPT3q2wcChFpSGxpGXn+Gg0AyjfA+H+l9H6Ix2gSKdQv5fUE5zxrCeeSlFPWCC2JyOaZjXF9QGZBkw7YjWIRg==}
     cpu: [arm64]
     os: [win32]
     hasBin: true
 
-  '@github/copilot-win32-x64@1.0.126':
-    resolution: {integrity: sha512-YLdiL9oe0nTj1S0I0O50ZHn6C4YwFvLjkGjZYS3RLHJBNt4dIZyMNxhfVjsa3CEE7YPzUanhnt+doKDqKRgIGg==}
+  '@github/copilot-win32-x64@1.0.127':
+    resolution: {integrity: sha512-a9AsiqU+qrP99jpmaHydlnyGzob7UEMkU+kR6g+TOMsRJjsBstyWHyjudndc93zjpr1LYKyO7KMFDwdgoofTtQ==}
     cpu: [x64]
     os: [win32]
     hasBin: true
 
-  '@github/copilot@1.0.126':
-    resolution: {integrity: sha512-DFjEmasraSdo2iufXfUDD1ZqYbMBmFAWBrHn2lc96VBhEqiXKgOZXFInWnxX1ZEo2PaBX56Tk5BfjuHjexfPwA==}
+  '@github/copilot@1.0.127':
+    resolution: {integrity: sha512-TL+f3h2BGVbQIJM2X4QmcgwFuIHGoqdYjOmEjCZdF7seaYXuphbbq2GwzDLuj/nKf2xrwNUsXOSWt8L7cFsRMw==}
     hasBin: true
 
   '@google/genai@2.32.0':
@@ -1433,8 +1433,8 @@ packages:
     resolution: {integrity: sha512-TQf59BsZnytt8GdJKLPfUZ54g/iaUL2OWDSFCCvMOhsHduDQxO8xC4PNeyIkVcA5KwL2phPSv0douC0fgWzmnA==}
     engines: {node: '>= 20'}
 
-  agent-browser@0.45.0:
-    resolution: {integrity: sha512-lzdtbRwTthLy/2FyxYBWpiI7rg6CGojoVjym1UP59hWwdTYDGSO13XwzQiEvYaInvDstHmNC5UBW7rXp6vMXMA==}
+  agent-browser@0.45.1:
+    resolution: {integrity: sha512-Uqhols+f/lDzeUCIfbqlAFuDg2i0BoPRLruFN+hoXJVsGENUVfB77Cgs0MI5WgtqIw3Jp+dWFqsgsI+MyaM/6Q==}
     engines: {node: '>=22.0.0'}
     hasBin: true
 
@@ -3561,25 +3561,25 @@ packages:
 
 snapshots:
 
-  '@agent-browser/cli-darwin-arm64@0.45.0':
+  '@agent-browser/cli-darwin-arm64@0.45.1':
     optional: true
 
-  '@agent-browser/cli-darwin-x64@0.45.0':
+  '@agent-browser/cli-darwin-x64@0.45.1':
     optional: true
 
-  '@agent-browser/cli-linux-arm64-gnu@0.45.0':
+  '@agent-browser/cli-linux-arm64-gnu@0.45.1':
     optional: true
 
-  '@agent-browser/cli-linux-arm64-musl@0.45.0':
+  '@agent-browser/cli-linux-arm64-musl@0.45.1':
     optional: true
 
-  '@agent-browser/cli-linux-x64-gnu@0.45.0':
+  '@agent-browser/cli-linux-x64-gnu@0.45.1':
     optional: true
 
-  '@agent-browser/cli-linux-x64-musl@0.45.0':
+  '@agent-browser/cli-linux-x64-musl@0.45.1':
     optional: true
 
-  '@agent-browser/cli-win32-x64-msvc@0.45.0':
+  '@agent-browser/cli-win32-x64-msvc@0.45.1':
     optional: true
 
   '@ai-sdk/anthropic@3.0.148(zod@4.6.7)':
@@ -3985,42 +3985,42 @@ snapshots:
       marked: 18.0.11
       marked-cjk-friendly: 0.1.2(marked@18.0.11)
 
-  '@github/copilot-darwin-arm64@1.0.126':
+  '@github/copilot-darwin-arm64@1.0.127':
     optional: true
 
-  '@github/copilot-darwin-x64@1.0.126':
+  '@github/copilot-darwin-x64@1.0.127':
     optional: true
 
-  '@github/copilot-linux-arm64@1.0.126':
+  '@github/copilot-linux-arm64@1.0.127':
     optional: true
 
-  '@github/copilot-linux-x64@1.0.126':
+  '@github/copilot-linux-x64@1.0.127':
     optional: true
 
-  '@github/copilot-linuxmusl-arm64@1.0.126':
+  '@github/copilot-linuxmusl-arm64@1.0.127':
     optional: true
 
-  '@github/copilot-linuxmusl-x64@1.0.126':
+  '@github/copilot-linuxmusl-x64@1.0.127':
     optional: true
 
-  '@github/copilot-win32-arm64@1.0.126':
+  '@github/copilot-win32-arm64@1.0.127':
     optional: true
 
-  '@github/copilot-win32-x64@1.0.126':
+  '@github/copilot-win32-x64@1.0.127':
     optional: true
 
-  '@github/copilot@1.0.126':
+  '@github/copilot@1.0.127':
     dependencies:
       detect-libc: 2.1.2
     optionalDependencies:
-      '@github/copilot-darwin-arm64': 1.0.126
-      '@github/copilot-darwin-x64': 1.0.126
-      '@github/copilot-linux-arm64': 1.0.126
-      '@github/copilot-linux-x64': 1.0.126
-      '@github/copilot-linuxmusl-arm64': 1.0.126
-      '@github/copilot-linuxmusl-x64': 1.0.126
-      '@github/copilot-win32-arm64': 1.0.126
-      '@github/copilot-win32-x64': 1.0.126
+      '@github/copilot-darwin-arm64': 1.0.127
+      '@github/copilot-darwin-x64': 1.0.127
+      '@github/copilot-linux-arm64': 1.0.127
+      '@github/copilot-linux-x64': 1.0.127
+      '@github/copilot-linuxmusl-arm64': 1.0.127
+      '@github/copilot-linuxmusl-x64': 1.0.127
+      '@github/copilot-win32-arm64': 1.0.127
+      '@github/copilot-win32-x64': 1.0.127
 
   '@google/genai@2.32.0(supports-color@11.0.0)':
     dependencies:
@@ -5092,15 +5092,15 @@ snapshots:
 
   agent-base@9.0.0: {}
 
-  agent-browser@0.45.0:
+  agent-browser@0.45.1:
     optionalDependencies:
-      '@agent-browser/cli-darwin-arm64': 0.45.0
-      '@agent-browser/cli-darwin-x64': 0.45.0
-      '@agent-browser/cli-linux-arm64-gnu': 0.45.0
-      '@agent-browser/cli-linux-arm64-musl': 0.45.0
-      '@agent-browser/cli-linux-x64-gnu': 0.45.0
-      '@agent-browser/cli-linux-x64-musl': 0.45.0
-      '@agent-browser/cli-win32-x64-msvc': 0.45.0
+      '@agent-browser/cli-darwin-arm64': 0.45.1
+      '@agent-browser/cli-darwin-x64': 0.45.1
+      '@agent-browser/cli-linux-arm64-gnu': 0.45.1
+      '@agent-browser/cli-linux-arm64-musl': 0.45.1
+      '@agent-browser/cli-linux-x64-gnu': 0.45.1
+      '@agent-browser/cli-linux-x64-musl': 0.45.1
+      '@agent-browser/cli-win32-x64-msvc': 0.45.1
 
   ai@6.0.347(zod@4.6.7):
     dependencies:
