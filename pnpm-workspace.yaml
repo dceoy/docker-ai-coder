@@ -7,6 +7,7 @@ overrides:
   fast-uri: 3.1.9
   i18next: 26.3.4
   zod@<4.6.6: 4.6.7
+  semver: 7.8.6
 allowBuilds:
   '@google/genai': true
   agent-browser: true
