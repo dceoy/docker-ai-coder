@@ -57,7 +57,7 @@ overrides = [
 
 [[package]]
 name = "agsrv"
-version = "0.8.3"
+version = "0.8.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -69,9 +69,9 @@ dependencies = [
     { name = "typer" },
     { name = "uvicorn", extra = ["standard"], marker = "extra == 'group-15-docker-ai-coder-agsrv'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/2f/c5/1136ff5aef3aa7afb83f4a8c695a48dd34b3866e9a06f12342c19bbce4ee/agsrv-0.8.3.tar.gz", hash = "sha256:ecaec523953e31f4acb933019b88b676b6d5a38738a839a13bd7abcf4ce5af9c", size = 115734, upload-time = "2026-12-15T11:24:43.912Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ce/ed/42b56dcc3402bd038a881a8a83453882569329466dbc7438b1743280feaf/agsrv-0.8.4.tar.gz", hash = "sha256:9e1a99134fc9493a95ede7fd1cd8d1037ea06d5a3fb242f44a18da072e8eeeb3", size = 115151, upload-time = "2026-12-16T00:31:37.081Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/75/c8/fdd2f7582d29c63a6175d39665e5702970abd3209f4c41b2b02d4ba376f4/agsrv-0.8.3-py3-none-any.whl", hash = "sha256:3d3f58686db177582803c710a7483b8a4877c6c40499cf92b3cdf28bc0ac80e6", size = 111362, upload-time = "2026-12-15T11:24:42.558Z" },
+    { url = "https://files.pythonhosted.org/packages/d1/7b/053136dbdb4f9874cd2cae96c77f64544a02689740edac9308efa066f325/agsrv-0.8.4-py3-none-any.whl", hash = "sha256:f6e70e494a71a82f4233970e6c25f932e65be94183612b313cb2d9236a48a3b8", size = 110760, upload-time = "2026-12-16T00:31:35.562Z" },
 ]
 
 [[package]]
@@ -960,7 +960,7 @@ dev = [
 [package.metadata]
 
 [package.metadata.requires-dev]
-agsrv = [{ name = "agsrv", specifier = "==0.8.3" }]
+agsrv = [{ name = "agsrv", specifier = "==0.8.4" }]
 dev = [
     { name = "checkov" },
     { name = "semgrep" },
