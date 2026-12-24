@@ -1718,24 +1718,24 @@ wheels = [
 
 [[package]]
 name = "muse-code-msp"
-version = "1.5.4"
+version = "1.5.5"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/dc/70/622e21996da6a04a37b4a6e821ac83e859ffda6f507c68b66d423b7fdb6b/muse_code_msp-1.5.4.tar.gz", hash = "sha256:f841145c3bef482ae08984932a61d26c4e91a8ce5dcc45df60a4998263d3e603", size = 453337, upload-time = "2026-12-23T00:07:11.115Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a6/96/ff5d10c947ed83805e29765b905c9cdf320925f3c813b3e358f3950ef942/muse_code_msp-1.5.5.tar.gz", hash = "sha256:5a91b72b250f5d68a08090933a8fafa5c3fa9b4c1bb4ad10f70aa38cf40d82f7", size = 454650, upload-time = "2026-12-23T20:34:54.404Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f3/c5/de66f3c8d68c03b11ae1e6d4c69b739464acaf433fb782b4569946ebb539/muse_code_msp-1.5.4-py3-none-any.whl", hash = "sha256:11a92c83ab88c1320a5b0abaf9607ff5f31d6323d03a1da0604d099daf55c338", size = 458039, upload-time = "2026-12-23T00:07:09.356Z" },
+    { url = "https://files.pythonhosted.org/packages/24/27/54c79298b543630dac3d4eb4f2a593506c12bd3caad634756bbd1d8d30ca/muse_code_msp-1.5.5-py3-none-any.whl", hash = "sha256:ece04be9c8e39cbbd25651c51bbc91277c3949dd77ff4c3b39c598793bcb859c", size = 459431, upload-time = "2026-12-23T20:34:52.743Z" },
 ]
 
 [[package]]
 name = "muse-code-sdk"
-version = "1.5.4"
+version = "1.5.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "muse-code-msp" },
     { name = "pydantic", version = "2.13.5", source = { registry = "https://pypi.org/simple" } },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/6d/e1/bf2c942ff693cb0511fd3fc1d34cee487fa6c493429682c1e252e0565a46/muse_code_sdk-1.5.4.tar.gz", hash = "sha256:ba5f26bbf3d059df1404ad9cfd6407978e86ae3d2f42588baf109e7e3dd39494", size = 406045, upload-time = "2026-12-23T00:07:55.277Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a5/16/7577158b8f2baa75142ce9b0e29f20cfca60f53b2d4b45763e1b71090d8d/muse_code_sdk-1.5.5.tar.gz", hash = "sha256:88ee57ccf28d6e6c1f685897536ea184cb6baf552b27d78723dd9caacb1e9299", size = 406053, upload-time = "2026-12-23T20:35:37.737Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0d/4f/8b6f4ab421eccf470fbeb6c5c0765c17d2a2da34985b2ee6fc445ca4daf1/muse_code_sdk-1.5.4-py3-none-any.whl", hash = "sha256:b250ae444b435c43e16c72f2ace6aec1a52f7da6ef5b35140846ef122206cea5", size = 166917, upload-time = "2026-12-23T00:07:54.188Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/bc/f6b44fb7a5ef43609346519448e9558d3d2ec04ce6f7249ed871fabf863e/muse_code_sdk-1.5.5-py3-none-any.whl", hash = "sha256:e1ad672d5ec81fe89e2410e76be601036bdb16732ede1085d1bba2e6bd81463f", size = 166915, upload-time = "2026-12-23T20:35:36.317Z" },
 ]
 
 [[package]]
