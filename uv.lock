@@ -3,19 +3,19 @@ revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
-    "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
-    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
-    "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "python_full_version < '3.14' and sys_platform == 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
     "python_full_version < '3.14' and sys_platform != 'win32' and extra != 'group-15-docker-ai-coder-agsrv' and extra == 'group-15-docker-ai-coder-dev'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
+    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
+    "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
+    "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
+    "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "python_full_version < '3.14' and sys_platform == 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "python_full_version < '3.14' and sys_platform != 'win32' and extra == 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
     "extra != 'group-15-docker-ai-coder-agsrv' and extra != 'group-15-docker-ai-coder-dev'",
@@ -733,7 +733,7 @@ wheels = [
 
 [[package]]
 name = "claude-agent-sdk"
-version = "0.2.201"
+version = "0.2.203"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -741,13 +741,13 @@ dependencies = [
     { name = "mcp" },
     { name = "sniffio" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/38/94/599a2d34213a8a894ab5a70ad98aa11a8780f69f278affd2763ae8eebb30/claude_agent_sdk-0.2.201.tar.gz", hash = "sha256:eee3a27687488bdb16ca7389dd6a0b0d7e8210b82da621275869ebd784bc40bc", size = 459037, upload-time = "2026-12-21T20:18:13.214Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/93/aa/8e073367d8832a33ab44011aa06a6ffbf0b5fd9929ad1a85918adc4f5b1b/claude_agent_sdk-0.2.203.tar.gz", hash = "sha256:22c9f038fb3bd1f14afba44986686b9d7f88cfeb4b486a444a99d035efc4bbcc", size = 463982, upload-time = "2026-12-22T19:27:55.268Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/bd/1c/bacd8cac327efdb790be013f59bb9687ddc323acff2422d4742100a4cf40/claude_agent_sdk-0.2.201-py3-none-macosx_11_0_arm64.whl", hash = "sha256:2660d959973ae0fcaaee6dfbe37a8e204097c36bd18c5b8420edfa7ac5786f70", size = 151434971, upload-time = "2026-12-21T20:18:20.641Z" },
-    { url = "https://files.pythonhosted.org/packages/8a/25/095a2395c34bb6055b13a4d0b841c3b05cd1fea80162909b862558d71aba/claude_agent_sdk-0.2.201-py3-none-macosx_11_0_x86_64.whl", hash = "sha256:641b807215fa4023b636ff1292f6d122a081af212d371e2d6b2cf7030213e869", size = 152669875, upload-time = "2026-12-21T20:18:27.186Z" },
-    { url = "https://files.pythonhosted.org/packages/87/be/dd3e3cd8c4373ec3ffbc98afeace16bca9a8ca9bb308c9adecf05a7e1dca/claude_agent_sdk-0.2.201-py3-none-manylinux_2_17_aarch64.whl", hash = "sha256:cc565049ec23edb4ed5320fb82f456310ff02242b4b380b50ae0191d59249a32", size = 160536291, upload-time = "2026-12-21T20:18:34.764Z" },
-    { url = "https://files.pythonhosted.org/packages/45/b2/fbc8098bb298fcb5aba1151fd7fa989a7cf1de2c1af81ae9e1e39fac6d4c/claude_agent_sdk-0.2.201-py3-none-manylinux_2_17_x86_64.whl", hash = "sha256:38567255395cc1dff92cb2e82a2f804a892e650ba34984e47b4861159c100239", size = 158334927, upload-time = "2026-12-21T20:18:41.829Z" },
-    { url = "https://files.pythonhosted.org/packages/e3/5a/b1e21b92c9153293f24e00b04eef8dc40d162ff4e16208f439d0db75b233/claude_agent_sdk-0.2.201-py3-none-win_amd64.whl", hash = "sha256:ab5bb9e7eb920cf832a5db84bc933d4778f094662ab3cb8e38aea7c9a92afa64", size = 161036603, upload-time = "2026-12-21T20:18:49.324Z" },
+    { url = "https://files.pythonhosted.org/packages/84/25/76382f950775b7eb5a2e7db0fc3527df68e450a8fb7474cf22b60a9bcdf3/claude_agent_sdk-0.2.203-py3-none-macosx_11_0_arm64.whl", hash = "sha256:00ce087e206e55fbe3d225aa7d8c1fb54f99c51fcee8dc87e55f5e9f488487ac", size = 151454736, upload-time = "2026-12-22T19:28:01.908Z" },
+    { url = "https://files.pythonhosted.org/packages/41/ee/29fdd2ae47449c525ca8bb8b1a4d12ba0483b4f0992d610a63561efb0e31/claude_agent_sdk-0.2.203-py3-none-macosx_11_0_x86_64.whl", hash = "sha256:031056fc449c73d180d9ac3f3cc8e41342045236eccc62be3463282abc0c1b6e", size = 152691667, upload-time = "2026-12-22T19:28:08.236Z" },
+    { url = "https://files.pythonhosted.org/packages/f6/d0/24373c16eec755cce2b92588ea18530aba2fb58037407df3d8c2e7129d0b/claude_agent_sdk-0.2.203-py3-none-manylinux_2_17_aarch64.whl", hash = "sha256:b6ecae1c288398aac9e4b437813e38c26442efee7b8710b24a2f98f0dbb356b8", size = 160548091, upload-time = "2026-12-22T19:28:16.179Z" },
+    { url = "https://files.pythonhosted.org/packages/e2/28/021123221c58ba3a0c0b2e143de27fb431905dc28fc3fe8f1d4db5d61adc/claude_agent_sdk-0.2.203-py3-none-manylinux_2_17_x86_64.whl", hash = "sha256:a9c21f974bfd61e07c8cc18e8e866772b7dd280760a4ec10500c9862d1367303", size = 158351804, upload-time = "2026-12-22T19:28:24.464Z" },
+    { url = "https://files.pythonhosted.org/packages/f2/08/e4d1119de9a1151c8bf779f77ba58b9446f5d9ae8521f4a54070708ae293/claude_agent_sdk-0.2.203-py3-none-win_amd64.whl", hash = "sha256:f63cb7550c40b4197452c5d8fb32a671b9fed38c22b7aacf0cc2cbe64de02ec7", size = 161047303, upload-time = "2026-12-22T19:28:32.957Z" },
 ]
 
 [[package]]
@@ -1718,24 +1718,24 @@ wheels = [
 
 [[package]]
 name = "muse-code-msp"
-version = "1.5.1"
+version = "1.5.4"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ef/e4/b0ef2a8f0039e6fdbd0fb4d0c56588aa77016e6a9608e61c025e465245db/muse_code_msp-1.5.1.tar.gz", hash = "sha256:62989e17593458769eb41979de6de31a35e02436431fd47cb0a5eb4c8bb25841", size = 443112, upload-time = "2026-12-18T18:47:47.454Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/dc/70/622e21996da6a04a37b4a6e821ac83e859ffda6f507c68b66d423b7fdb6b/muse_code_msp-1.5.4.tar.gz", hash = "sha256:f841145c3bef482ae08984932a61d26c4e91a8ce5dcc45df60a4998263d3e603", size = 453337, upload-time = "2026-12-23T00:07:11.115Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d1/95/e81f412fe58adc27a6778cbf1f8e63abe6e7becfee343d53bf98c16f3956/muse_code_msp-1.5.1-py3-none-any.whl", hash = "sha256:3de028c96ec3fcf1c9b52282b6d1a7aed8536411911dfcf6414ce0e503db6102", size = 447637, upload-time = "2026-12-18T18:47:45.641Z" },
+    { url = "https://files.pythonhosted.org/packages/f3/c5/de66f3c8d68c03b11ae1e6d4c69b739464acaf433fb782b4569946ebb539/muse_code_msp-1.5.4-py3-none-any.whl", hash = "sha256:11a92c83ab88c1320a5b0abaf9607ff5f31d6323d03a1da0604d099daf55c338", size = 458039, upload-time = "2026-12-23T00:07:09.356Z" },
 ]
 
 [[package]]
 name = "muse-code-sdk"
-version = "1.5.1"
+version = "1.5.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "muse-code-msp" },
     { name = "pydantic", version = "2.13.5", source = { registry = "https://pypi.org/simple" } },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/07/b1/8c7b1295269887c1871b1b4f803e2a72f249ffe048c0d02a5b7d87ae39be/muse_code_sdk-1.5.1.tar.gz", hash = "sha256:ba0e37ec0a228a7ce8649a99eeac39915d8dd64dab53762a32f7e9bc5317e521", size = 379455, upload-time = "2026-12-18T18:48:30.505Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6d/e1/bf2c942ff693cb0511fd3fc1d34cee487fa6c493429682c1e252e0565a46/muse_code_sdk-1.5.4.tar.gz", hash = "sha256:ba5f26bbf3d059df1404ad9cfd6407978e86ae3d2f42588baf109e7e3dd39494", size = 406045, upload-time = "2026-12-23T00:07:55.277Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/34/09/9bb96f54f50295749b31399be93114b9786705357b033b67166959421827/muse_code_sdk-1.5.1-py3-none-any.whl", hash = "sha256:347f6fa171551db774f0f2372c5e03c24de16889a72d9fe05ac5ceb3e61d0f96", size = 164350, upload-time = "2026-12-18T18:48:29.29Z" },
+    { url = "https://files.pythonhosted.org/packages/0d/4f/8b6f4ab421eccf470fbeb6c5c0765c17d2a2da34985b2ee6fc445ca4daf1/muse_code_sdk-1.5.4-py3-none-any.whl", hash = "sha256:b250ae444b435c43e16c72f2ace6aec1a52f7da6ef5b35140846ef122206cea5", size = 166917, upload-time = "2026-12-23T00:07:54.188Z" },
 ]
 
 [[package]]
@@ -1822,31 +1822,31 @@ wheels = [
 
 [[package]]
 name = "openai-codex"
-version = "0.179.0"
+version = "0.180.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "openai-codex-cli-bin" },
     { name = "packaging", version = "26.4", source = { registry = "https://pypi.org/simple" } },
     { name = "pydantic", version = "2.13.5", source = { registry = "https://pypi.org/simple" } },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/32/d7/57d477f6c3b98c77c936087e51cb2637faf3bc7509a472283bfa6b2d1709/openai_codex-0.179.0.tar.gz", hash = "sha256:e9996e2a99bd3f406d6e29af793a195a9c7f81818cc4668516261dd920b50170", size = 104599, upload-time = "2026-12-17T23:07:11.526Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/49/56/0a92dd5c46f5601f648417dc498d18083d6b7273eea0a32fe554130adf51/openai_codex-0.180.0.tar.gz", hash = "sha256:4673286584f232b243d89c62a43af0047bebbdfa4a20bc04552fdc45951bacaf", size = 105616, upload-time = "2026-12-23T01:59:07.492Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4c/28/5698bd33bb7e8efcff51bb4c73fca16d85968af36eea768c4391e9d08e47/openai_codex-0.179.0-py3-none-any.whl", hash = "sha256:484171bdb5110e9ddf2d4df6ed1c7ea56722e03abacf56cadf8b802d3c73af43", size = 111124, upload-time = "2026-12-17T23:07:10.096Z" },
+    { url = "https://files.pythonhosted.org/packages/96/23/3202e30a73040844f7c06fc7e0449d69f086abdea87482b9f7ea379fc05c/openai_codex-0.180.0-py3-none-any.whl", hash = "sha256:df0e2134390305689a99fc3abbfbe7a1692510612f070a9cf2a95a70ace90aa4", size = 112118, upload-time = "2026-12-23T01:59:06.137Z" },
 ]
 
 [[package]]
 name = "openai-codex-cli-bin"
-version = "0.179.0"
+version = "0.180.0"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e1/27/def6e30ac9247fb53cac989f0e92a56a86a56b29fe6163fb764416a3e2d4/openai_codex_cli_bin-0.179.0-py3-none-macosx_10_9_x86_64.whl", hash = "sha256:46e524d6aa8aa33c366754a296f07dc911cecc9f0ccd09edffa33e6c69176d56", size = 181588612, upload-time = "2026-12-17T23:05:15.414Z" },
-    { url = "https://files.pythonhosted.org/packages/5c/04/4154eb3e21ca78ccdd2d0d2bb344c24947df1178d3c0ca6beec8f5da04b8/openai_codex_cli_bin-0.179.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:140bdf312b8f597159ccb7a4ebadb7029d8d69392d8d400585b4efbce2a5dc2a", size = 167580030, upload-time = "2026-12-17T23:05:23.592Z" },
-    { url = "https://files.pythonhosted.org/packages/10/88/2e28d51079610773d13c98455fca089ca1fee0d1c6dca683abc8188f5ed4/openai_codex_cli_bin-0.179.0-py3-none-manylinux_2_17_aarch64.whl", hash = "sha256:d3a3b900c05c1cdfe9c0f2f09d17b1efc74d49c5c661c8776866170da7c5d84d", size = 182649463, upload-time = "2026-12-17T23:05:32.665Z" },
-    { url = "https://files.pythonhosted.org/packages/16/a6/6251a2f0e00f5c2cd94f5999ac6bcbd6bb1b76c91bd63913832ab92501ee/openai_codex_cli_bin-0.179.0-py3-none-manylinux_2_17_x86_64.whl", hash = "sha256:b368bd8bed3c6d687ecdf40169d458d4a04e9ba6be01e9bdd3618c569e7ed053", size = 180683562, upload-time = "2026-12-17T23:05:41.887Z" },
-    { url = "https://files.pythonhosted.org/packages/6c/5f/181602b4289ddde41ba3ce9d777e0b720334d3016df0eee7b3100e194fb3/openai_codex_cli_bin-0.179.0-py3-none-musllinux_1_1_aarch64.whl", hash = "sha256:2cde568d510dd24e68b8a1cfbfca365ba0d45861676d4db71dc1174d7d079c2c", size = 199808451, upload-time = "2026-12-17T23:05:51.161Z" },
-    { url = "https://files.pythonhosted.org/packages/0d/d6/4df1c459575e9e638144d142fec913aa2b1cd7ce73cc21de4a212abc7127/openai_codex_cli_bin-0.179.0-py3-none-musllinux_1_1_x86_64.whl", hash = "sha256:77736fb218d495aea1edc22d396a30a54dc4dbc0fe190a46d338b40dbdfecb09", size = 197941762, upload-time = "2026-12-17T23:05:59.335Z" },
-    { url = "https://files.pythonhosted.org/packages/c2/f2/7115d64d9cd4493cb615c19cc0a60725b13619e6f6d03ea71bcf2fe68a24/openai_codex_cli_bin-0.179.0-py3-none-win_amd64.whl", hash = "sha256:0e7144fdfbdfc5581248655bb1010e22da40f93e5b11e545c0bbc33d187fe96f", size = 199101174, upload-time = "2026-12-17T23:06:07.882Z" },
-    { url = "https://files.pythonhosted.org/packages/15/82/3cfcc8029ae85066bd0224f0d4b3759e9dbeabff3b18cd7e7d8015901197/openai_codex_cli_bin-0.179.0-py3-none-win_arm64.whl", hash = "sha256:2f45efa1eca55479b274fc55ee78e9c2f1c450b4fb654ecf54c54ea78680fe69", size = 183800354, upload-time = "2026-12-17T23:06:16.529Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/d7/040cf85fad13d91b6c0e089f29b86592de5c2023f7380c47a5fe64840a0c/openai_codex_cli_bin-0.180.0-py3-none-macosx_10_9_x86_64.whl", hash = "sha256:9a46972f8aa87454636521336e2a23d5f1012035fd534be995c2a2e926c82e8a", size = 183642002, upload-time = "2026-12-23T01:57:40.198Z" },
+    { url = "https://files.pythonhosted.org/packages/21/5f/e76dd4c0232c7cd296deb2cf5dd9ad497d7fe34d7159327da76c673e3fc3/openai_codex_cli_bin-0.180.0-py3-none-macosx_11_0_arm64.whl", hash = "sha256:8a07672312cd1a2c40a4f77238c6c8770af463bfcfabd32fe713512ed5be0ed6", size = 169622877, upload-time = "2026-12-23T01:57:46.357Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/80/c86934540af307590317e35a8b28ed6b86a6051f0fb261edff83a81bf466/openai_codex_cli_bin-0.180.0-py3-none-manylinux_2_17_aarch64.whl", hash = "sha256:6ebc7de7e09467a14a0ea6191f1799864062be1e7bd2d7affba08a752c660971", size = 184308294, upload-time = "2026-12-23T01:57:52.744Z" },
+    { url = "https://files.pythonhosted.org/packages/d1/85/e6121a14cbb78f558ac5c781b1f13763ce98f721e300a3107fb876694771/openai_codex_cli_bin-0.180.0-py3-none-manylinux_2_17_x86_64.whl", hash = "sha256:18b8cf470131c06674590130d6d90f21991e65ebdc04c55b70a6e184e769c11d", size = 182415297, upload-time = "2026-12-23T01:57:58.899Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/93/652279e3edf809002d0c02f3508967adc1b8cadb3fa3e40b965dd679e6c9/openai_codex_cli_bin-0.180.0-py3-none-musllinux_1_1_aarch64.whl", hash = "sha256:4ef366ceafb87fba60cbbe1e4e73a40e9d5e49a4bc858a8bad006be0455d5937", size = 201469766, upload-time = "2026-12-23T01:58:05.959Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/4f/79d599304082b8c0bcb195e5335bcd78b428bcaac2897d70aac12a73203c/openai_codex_cli_bin-0.180.0-py3-none-musllinux_1_1_x86_64.whl", hash = "sha256:f8ad7a861aa4d7b0a2eac39a4df13635e5b599df30c098eae0acd3a0e42605c9", size = 199674823, upload-time = "2026-12-23T01:58:12.781Z" },
+    { url = "https://files.pythonhosted.org/packages/a6/95/63c16da86a998939176eb8a0f7419eae5f8130561f5f7b9b2c696eefb04e/openai_codex_cli_bin-0.180.0-py3-none-win_amd64.whl", hash = "sha256:616c8bea1a722e940fcedd0b53306fe2c11874a7bc0a2f2cfed407281616a27f", size = 201058088, upload-time = "2026-12-23T01:58:19.592Z" },
+    { url = "https://files.pythonhosted.org/packages/a4/f6/15bcdab941585553161fd8ac79a92d6ac99d48b8a7b3e3a7fb9f0b256606/openai_codex_cli_bin-0.180.0-py3-none-win_arm64.whl", hash = "sha256:ca548881caad484da12bbaf5079dee092dc206c139fc28f9904f47e013da6b1f", size = 185712690, upload-time = "2026-12-23T01:58:26.117Z" },
 ]
 
 [[package]]
@@ -2091,9 +2091,9 @@ version = "23.2"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
@@ -2110,9 +2110,9 @@ version = "26.4"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
@@ -2418,9 +2418,9 @@ version = "2.13.5"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
@@ -2443,9 +2443,9 @@ version = "2.14.4"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
@@ -2468,9 +2468,9 @@ version = "2.46.5"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
@@ -2553,9 +2553,9 @@ version = "2.50.5"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform == 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform == 'win32'",
+    "python_full_version >= '3.15' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version == '3.14.*' and platform_python_implementation != 'PyPy' and sys_platform != 'win32'",
     "python_full_version >= '3.14' and platform_python_implementation == 'PyPy' and sys_platform != 'win32'",
     "python_full_version < '3.14' and sys_platform == 'win32'",
@@ -2684,11 +2684,11 @@ wheels = [
 
 [[package]]
 name = "pygments"
-version = "2.21.0"
+version = "2.21.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/49/2e/ced460408999b33da6b31b0021b0f37d329e202d4169aeb164493778f25b/pygments-2.21.0.tar.gz", hash = "sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c", size = 5005329, upload-time = "2026-08-17T08:02:48.824Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2ba0e1e10cdb1de6ee77a266065dc893645412aeb82bc/pygments-2.21.1.tar.gz", hash = "sha256:53c6f74de0141a082ac434e208b3f467b4698804b75b40e5e1570f331b04243d", size = 5025033, upload-time = "2026-12-22T15:22:01.358Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl", hash = "sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9", size = 1250147, upload-time = "2026-08-17T08:02:44.912Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/69/7571ad1e4f4bc84a53d917d18e4cf0b75c2c71b2ee5baeb44637a91c47f6/pygments-2.21.1-py3-none-any.whl", hash = "sha256:25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6", size = 1256096, upload-time = "2026-12-22T15:21:59.604Z" },
 ]
 
 [[package]]
