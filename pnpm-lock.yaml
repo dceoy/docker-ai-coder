@@ -41,7 +41,7 @@ importers:
         version: 0.45.1
       command-code:
         specifier: latest
-        version: 1.100.2(supports-color@11.0.0)
+        version: 1.100.3(supports-color@11.0.0)
       npm:
         specifier: latest
         version: 12.2.3
@@ -237,8 +237,8 @@ packages:
   '@borewit/text-codec@0.2.3':
     resolution: {integrity: sha512-49CycTz1aAZmvFcwkeFyhud1HUmRIB5Tabf7ALV+VA4Iu85MTfz2cUwzPagMFAdVBvrWdkCxG67I30tUwwpKsw==}
 
-  '@cfworker/json-schema@4.1.9':
-    resolution: {integrity: sha512-H7IlKgkw7PsiKYpvVEPPZgQAv7kEKuobC4LWVdOW3REgcedGVx214jIwIOWlLSIrKl7497rUlr8upIZG5YqPRQ==}
+  '@cfworker/json-schema@4.2.0':
+    resolution: {integrity: sha512-k6JlpjyFdPKZt9C1FjL2DXIh8ntcPIaPOjlhjv/XvqF5usnJAFaHw3yXB8WOTO9OIjaw40S6Uzfhx7E0ILHzsw==}
 
   '@clack/core@0.4.1':
     resolution: {integrity: sha512-Pxhij4UXg8KSr7rPek6Zowm+5M22rbd2g1nfojHJkxp5YkFqiZ2+YLEM/XGVIzvGOcM0nqjIFxrpDwWRZYWYjA==}
@@ -1609,8 +1609,8 @@ packages:
   comma-separated-tokens@2.0.3:
     resolution: {integrity: sha512-Fu4hJdvzeylCfQPp9SGWidpzrMs7tTrlu6Vb8XGaRGck8QSNZJJp538Wrb60Lax4fPwR64ViY468OIUTbRlGZg==}
 
-  command-code@1.100.2:
-    resolution: {integrity: sha512-MQg3dzXHEO5k8C8JDdBILhbdJQKdBXeZLiyoEAjPUyeKrOa7/0jL/jSyahBPMi+Pv03l2765BtzfwIHgmu0gZg==}
+  command-code@1.100.3:
+    resolution: {integrity: sha512-sJZItFELrDN4isxc4R6wEaCx7guXzyLWwkJsg+NEsKD6A5jjIirNIBuv8QzQ9vK1lGB3HeZFp5C0Ek0xhQbWDQ==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -3724,7 +3724,7 @@ snapshots:
 
   '@borewit/text-codec@0.2.3': {}
 
-  '@cfworker/json-schema@4.1.9': {}
+  '@cfworker/json-schema@4.2.0': {}
 
   '@clack/core@0.4.1':
     dependencies:
@@ -5173,7 +5173,7 @@ snapshots:
 
   comma-separated-tokens@2.0.3: {}
 
-  command-code@1.100.2(supports-color@11.0.0):
+  command-code@1.100.3(supports-color@11.0.0):
     dependencies:
       '@ai-sdk/anthropic': 3.0.150(zod@4.6.7)
       '@ai-sdk/openai': 3.0.151(zod@4.6.7)
@@ -5599,7 +5599,7 @@ snapshots:
 
   incur@0.12.1:
     dependencies:
-      '@cfworker/json-schema': 4.1.9
+      '@cfworker/json-schema': 4.2.0
       '@modelcontextprotocol/server': 2.4.0
       '@scalar/openapi-types': 0.8.0
       '@toon-format/toon': 2.3.1
