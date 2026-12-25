@@ -76,37 +76,37 @@ checksum = "sha256:ae095b9a9e465fc890e0b5b4aa877a7c420e329058008065b66f6b2d897f7
 url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.8.msi"
 
 [[tools.gcloud]]
-version = "596.0.1"
+version = "596.0.2"
 backend = "vfox:jdx/vfox-gcloud"
 specifiers = ["latest"]
 
 [tools.gcloud."platforms.linux-arm64"]
-checksum = "sha256:88c6022ec6c3e7275a025ddb9c2a6c8e8d74e0f5f45bc87edf8dbd89312d9aa5"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.1-linux-arm.tar.gz"
+checksum = "sha256:c72b2e92bf9ecdc27fe575aabc8e0a16c21a5e5bbcc6963015b7f65c0fe934c1"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.2-linux-arm.tar.gz"
 
 [tools.gcloud."platforms.linux-arm64-musl"]
-checksum = "sha256:88c6022ec6c3e7275a025ddb9c2a6c8e8d74e0f5f45bc87edf8dbd89312d9aa5"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.1-linux-arm.tar.gz"
+checksum = "sha256:c72b2e92bf9ecdc27fe575aabc8e0a16c21a5e5bbcc6963015b7f65c0fe934c1"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.2-linux-arm.tar.gz"
 
 [tools.gcloud."platforms.linux-x64"]
-checksum = "sha256:ad9949a7c7827207134d8a1b9da1505e4dd9d2924bf36cf44d1acd44c0e1e1a7"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.1-linux-x86_64.tar.gz"
+checksum = "sha256:6bcec95729b083f8f2246748837ce25b99bcc43d4bf4ae88e5ff7f24a9c9b26c"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.2-linux-x86_64.tar.gz"
 
 [tools.gcloud."platforms.linux-x64-musl"]
-checksum = "sha256:ad9949a7c7827207134d8a1b9da1505e4dd9d2924bf36cf44d1acd44c0e1e1a7"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.1-linux-x86_64.tar.gz"
+checksum = "sha256:6bcec95729b083f8f2246748837ce25b99bcc43d4bf4ae88e5ff7f24a9c9b26c"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.2-linux-x86_64.tar.gz"
 
 [tools.gcloud."platforms.macos-arm64"]
-checksum = "sha256:e7651d279b7b29770d186c95e920f20c90b2211619f2fb583c8c39bfe3da6e60"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.1-darwin-arm.tar.gz"
+checksum = "sha256:1c10df44ed632a8fabbcd2c29e1bfea8afa3b4554aa89e1a816a659e1b3eef72"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.2-darwin-arm.tar.gz"
 
 [tools.gcloud."platforms.macos-x64"]
-checksum = "sha256:8e133e6787470808f6262fb4ae4c17dda5560f04c457bfc9605701dcd453921d"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.1-darwin-x86_64.tar.gz"
+checksum = "sha256:9929af02ef88f18d01edcd9a18c6151ccbce65540d0ae394611ebd7b76f07062"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.2-darwin-x86_64.tar.gz"
 
 [tools.gcloud."platforms.windows-x64"]
-checksum = "sha256:8be90bd934a9b0f896f18ac287bddbbd57ff67ba8a0017ba851968d09aac027f"
-url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.1-windows-x86_64-bundled-python.zip"
+checksum = "sha256:5be7c23d6554e82eb2544e19760243b1805edfcadbbd878bda958c0a571b1e1c"
+url = "https://storage.googleapis.com/cloud-sdk-release/google-cloud-sdk-596.0.2-windows-x86_64-bundled-python.zip"
 
 [[tools."github:NousResearch/hermes-agent"]]
 version = "1.0.4"
