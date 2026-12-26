@@ -176,6 +176,10 @@ under this configuration.
   under `/opt/pnpm`, uv under `/usr/local/bin`, and uv-managed Python under
   `/opt/uv/python`. The pnpm and uv project environments live in `/opt/cli`,
   outside the home volume. Playwright Chromium is in `/opt/cli/ms-playwright`.
+- **Shell:** `~/.zshrc` is this repository's `zshrc` plus the
+  [litmus](https://github.com/dceoy/litmus-zsh-theme) prompt, without Oh My
+  Zsh. An existing volume keeps its old `~/.zshrc`; to switch, run
+  `cp /opt/agent/.zshrc ~/.zshrc` in the container and start a new shell.
 - **Agent config and skills:** installed into `/opt/agent` at build time.
   Skills are stored once in `~/.agents/skills` and linked into the Claude Code
   and Codex skill directories. They include
