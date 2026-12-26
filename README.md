@@ -176,7 +176,8 @@ under this configuration.
   under `/opt/pnpm`, uv under `/usr/local/bin`, and uv-managed Python under
   `/opt/uv/python`. The pnpm and uv project environments live in `/opt/cli`,
   outside the home volume. Playwright Chromium is in `/opt/cli/ms-playwright`.
-- **Shell:** `~/.zshrc` is this repository's `zshrc` plus the
+- **Shell:** At build time, the Dockerfile downloads `zshrc` from
+  [dceoy/ansible-dev-server](https://github.com/dceoy/ansible-dev-server) and appends the
   [litmus](https://github.com/dceoy/litmus-zsh-theme) prompt, without Oh My
   Zsh. An existing volume keeps its old `~/.zshrc`; to switch, run
   `cp /opt/agent/.zshrc ~/.zshrc` in the container and start a new shell.

@@ -270,15 +270,16 @@ RUN \
         > "${HOME}/.playwright/cli.config.json"
 
 RUN \
-      --mount=type=bind,source=zshrc,target=/tmp/zshrc \
-      curl -fsSL -o /tmp/litmus.zsh \
+      curl -fsSL -o /tmp/zshrc \
+        https://raw.githubusercontent.com/dceoy/ansible-dev-server/master/roles/cli/files/zshrc \
+      && curl -fsSL -o /tmp/litmus.zsh \
         https://raw.githubusercontent.com/dceoy/litmus-zsh-theme/main/litmus.zsh \
       && { \
         cat /tmp/zshrc; \
         printf '\n# litmus-zsh-theme\n'; \
         sed '1{/^#!/d;}' /tmp/litmus.zsh; \
       } > "${HOME}/.zshrc" \
-      && rm -f /tmp/litmus.zsh \
+      && rm -f /tmp/zshrc /tmp/litmus.zsh \
       && zsh -n "${HOME}/.zshrc" \
       && { \
         echo 'alias l="ls"'; \
