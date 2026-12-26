@@ -74,10 +74,6 @@ RUN \
       && chmod +x /usr/local/bin/print-github-tags
 
 RUN \
-      curl -fsSL -o /usr/local/bin/install.ohmyz.sh https://install.ohmyz.sh \
-      && chmod +x /usr/local/bin/install.ohmyz.sh
-
-RUN \
       curl -fsSL -o /usr/local/bin/cursor.install.sh https://cursor.com/install \
       && chmod +x /usr/local/bin/cursor.install.sh
 
@@ -210,7 +206,6 @@ FROM dependencies AS cli
 ARG USER_NAME='agent'
 ARG USER_UID='1000'
 ARG USER_GID='1000'
-ARG ZSH_THEME='nicoulaj'
 ARG GIT_USER_NAME='claude'
 ARG GIT_USER_EMAIL='noreply@anthropic.com'
 
@@ -274,11 +269,18 @@ RUN \
       && jq -n '{browser: {browserName: "chromium", launchOptions: {chromiumSandbox: false}}}' \
         > "${HOME}/.playwright/cli.config.json"
 
-# hadolint ignore=SC2016
 RUN \
-      /usr/local/bin/install.ohmyz.sh --unattended \
-      && sed -ie "s/^ZSH_THEME=.*/ZSH_THEME='${ZSH_THEME}'/g" "${HOME}/.zshrc" \
-      && rm -f "${HOME}/.zshrce" \
+      curl -fsSL -o /tmp/zshrc \
+        https://raw.githubusercontent.com/dceoy/ansible-dev-server/master/roles/cli/files/zshrc \
+      && curl -fsSL -o /tmp/litmus.zsh \
+        https://raw.githubusercontent.com/dceoy/litmus-zsh-theme/main/litmus.zsh \
+      && { \
+        cat /tmp/zshrc; \
+        printf '\n# litmus-zsh-theme\n'; \
+        sed '1{/^#!/d;}' /tmp/litmus.zsh; \
+      } > "${HOME}/.zshrc" \
+      && rm -f /tmp/zshrc /tmp/litmus.zsh \
+      && zsh -n "${HOME}/.zshrc" \
       && { \
         echo 'alias l="ls"'; \
         echo 'alias g="git"'; \
