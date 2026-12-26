@@ -45,7 +45,7 @@ RUN \
       apt-get -yqq update \
       && DEBIAN_FRONTEND=noninteractive apt-get -yqq -o Dpkg::Options::=--force-confold upgrade \
       && apt-get -yqq install --no-install-recommends --no-install-suggests \
-        apt-file apt-utils bats bubblewrap build-essential ca-certificates curl extrepo ffmpeg file git gnupg jq \
+        apt-file apt-utils bats bubblewrap build-essential ca-certificates curl extrepo ffmpeg file git gnupg jq less \
         libffi-dev ripgrep rsync socat tini tree unzip util-linux vim wget zsh
 
 # hadolint ignore=DL3008
@@ -269,12 +269,15 @@ RUN \
       && jq -n '{browser: {browserName: "chromium", launchOptions: {chromiumSandbox: false}}}' \
         > "${HOME}/.playwright/cli.config.json"
 
+# ADD, unlike curl in RUN, rebuilds these layers when the remote files change.
+# checkov:skip=CKV_DOCKER_4:COPY cannot fetch remote files
+ADD --chown="${USER_UID}:${USER_GID}" \
+  https://raw.githubusercontent.com/dceoy/ansible-dev-server/master/roles/cli/files/zshrc /tmp/zshrc
+ADD --chown="${USER_UID}:${USER_GID}" \
+  https://raw.githubusercontent.com/dceoy/litmus-zsh-theme/main/litmus.zsh /tmp/litmus.zsh
+
 RUN \
-      curl -fsSL -o /tmp/zshrc \
-        https://raw.githubusercontent.com/dceoy/ansible-dev-server/master/roles/cli/files/zshrc \
-      && curl -fsSL -o /tmp/litmus.zsh \
-        https://raw.githubusercontent.com/dceoy/litmus-zsh-theme/main/litmus.zsh \
-      && { \
+      { \
         cat /tmp/zshrc; \
         printf '\n# litmus-zsh-theme\n'; \
         sed '1{/^#!/d;}' /tmp/litmus.zsh; \
