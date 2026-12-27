@@ -26,27 +26,16 @@ jobs:
   docker-lint-and-scan:
     permissions:
       contents: read
-    uses: dceoy/gha-for-devops/.github/workflows/docker-lint-and-scan.yml@b04ae3b1d4822a582bd57fff0d62d413f82cef22  # v2.5.0
+      pull-requests: write
+      security-events: write
+    uses: dceoy/gha-for-devops/.github/workflows/docker-lint-and-scan.yml@b7aa6e193a9e8f7661ca480b42a72466cebe94c3  # v2.6.0
     with:
       use-trivy: false
-      use-semgrep: false
       runs-on: ubuntu-26.04-arm
-  source-security-scan:
-    permissions:
-      contents: read
-    uses: dceoy/gha-for-devops/.github/workflows/source-security-scan.yml@b04ae3b1d4822a582bd57fff0d62d413f82cef22  # v2.5.0
-    with:
-      use-osv-scanner: false
-      use-trivy: false
-      use-semgrep: true
-      semgrep-includes: |
-        Dockerfile*
-        *.dockerfile
-      runs-on: ubuntu-slim
   source-trivy-scan:
     permissions:
       contents: write
-    uses: dceoy/gha-for-devops/.github/workflows/trivy.yml@b04ae3b1d4822a582bd57fff0d62d413f82cef22  # v2.5.0
+    uses: dceoy/gha-for-devops/.github/workflows/trivy.yml@b7aa6e193a9e8f7661ca480b42a72466cebe94c3  # v2.6.0
     with:
       scan-ref: .
       submit-dependencies: true
@@ -61,7 +50,9 @@ jobs:
       || github.event_name == 'workflow_dispatch'
     permissions:
       contents: read
-    uses: dceoy/gha-for-devops/.github/workflows/shell-lint.yml@b04ae3b1d4822a582bd57fff0d62d413f82cef22  # v2.5.0
+      pull-requests: write
+      security-events: write
+    uses: dceoy/gha-for-devops/.github/workflows/shell-lint.yml@b7aa6e193a9e8f7661ca480b42a72466cebe94c3  # v2.6.0
     with:
       search-path: .
   docker-build-and-push:
@@ -74,16 +65,17 @@ jobs:
       )
       && (
         github.event_name == 'pull_request'
-        || (needs.docker-lint-and-scan.result == 'success' && needs.source-security-scan.result == 'success')
+        || needs.docker-lint-and-scan.result == 'success'
       )
     needs:
       - docker-lint-and-scan
-      - source-security-scan
     permissions:
       contents: write
+      pull-requests: write
+      security-events: write
       packages: write
       id-token: write
-    uses: dceoy/gha-for-devops/.github/workflows/docker-build-and-push.yml@b04ae3b1d4822a582bd57fff0d62d413f82cef22  # v2.5.0
+    uses: dceoy/gha-for-devops/.github/workflows/docker-build-and-push.yml@b7aa6e193a9e8f7661ca480b42a72466cebe94c3  # v2.6.0
     with:
       registry: docker.io
       login-dhi: true
@@ -109,9 +101,11 @@ jobs:
       || (github.event_name == 'workflow_dispatch' && inputs.workflow == 'build')
     permissions:
       contents: write
+      pull-requests: write
+      security-events: write
       packages: write
       id-token: write
-    uses: dceoy/gha-for-devops/.github/workflows/docker-build-and-push.yml@b04ae3b1d4822a582bd57fff0d62d413f82cef22  # v2.5.0
+    uses: dceoy/gha-for-devops/.github/workflows/docker-build-and-push.yml@b7aa6e193a9e8f7661ca480b42a72466cebe94c3  # v2.6.0
     with:
       registry: docker.io
       login-dhi: true
@@ -138,7 +132,7 @@ jobs:
       actions: read
       checks: read
       statuses: read
-    uses: dceoy/gha-for-devops/.github/workflows/dependabot-auto-merge.yml@b04ae3b1d4822a582bd57fff0d62d413f82cef22  # v2.5.0
+    uses: dceoy/gha-for-devops/.github/workflows/dependabot-auto-merge.yml@b7aa6e193a9e8f7661ca480b42a72466cebe94c3  # v2.6.0
     with:
       unconditional: true
     secrets:
