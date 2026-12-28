@@ -60,7 +60,11 @@ docker compose run --rm hermes hermes config set model.default <model>
 
 On existing `home-data` volumes, after Hermes upgrades (the `hermes-tools`
 entry pins paths that upgrades replace), or after changing MCP servers or Codex
-plugins, apply the settings and regenerate `~/.codex/config.toml`:
+plugins, apply the settings and regenerate `~/.codex/config.toml`. Back up that
+file first: `migrate` can reduce `[plugins.*]` tables to their `enabled` flag,
+even outside the managed block. Before starting Codex again, restore plugin
+restrictions such as `disabled_tools` from the backup, without repeating a table
+header that `migrate` wrote.
 
 ```sh
 docker compose run --rm hermes hermes config set model.provider openai
@@ -74,12 +78,16 @@ docker compose run --rm hermes hermes codex-runtime migrate
   `hermes auth add openai-codex`).
 - `codex-runtime migrate` updates only the `# managed by hermes-agent` block
   (`default_permissions = ":workspace"`, `hermes-tools` MCP callback, MCP
-  servers, plugins) and preserves edits outside it. Do not add a second
-  `default_permissions` outside the block; duplicate keys are invalid TOML.
-  Runtime changes take effect next session.
+  servers, plugins) and preserves edits outside it, except `[plugins.*]` tables.
+  Do not add a second `default_permissions` outside the block; duplicate keys
+  are invalid TOML. Runtime changes take effect next session.
 - Codex can save its own settings (e.g. the default model or `codex mcp add`
   servers) inside that block, and rerunning `migrate` drops them. Move them out
-  first: root keys above the block, `[mcp_servers.*]` tables below it.
+  first: root keys above the block, complete `[mcp_servers.<name>]` tables of
+  servers you added with Codex below it. Do not move tables of servers that
+  `migrate` generates (`hermes-tools` and Hermes MCP servers), including saved
+  tool approvals (`[mcp_servers.<name>.tools.*]`): Codex then rejects the file.
+  Approve those tools again after `migrate`.
 - Auxiliary tasks outside Codex turns use the OpenAI API; set `OPENAI_API_KEY`
   (`hermes config set OPENAI_API_KEY <key>`) or `auxiliary.<task>.provider`.
 
