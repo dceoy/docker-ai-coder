@@ -77,6 +77,9 @@ docker compose run --rm hermes hermes codex-runtime migrate
   servers, plugins) and preserves edits outside it. Do not add a second
   `default_permissions` outside the block; duplicate keys are invalid TOML.
   Runtime changes take effect next session.
+- Codex can save its own settings (e.g. the default model or `codex mcp add`
+  servers) inside that block, and rerunning `migrate` drops them. Move them out
+  first: root keys above the block, `[mcp_servers.*]` tables below it.
 - Auxiliary tasks outside Codex turns use the OpenAI API; set `OPENAI_API_KEY`
   (`hermes config set OPENAI_API_KEY <key>`) or `auxiliary.<task>.provider`.
 
