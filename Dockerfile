@@ -176,6 +176,19 @@ RUN \
       && env -u UV_PYTHON_PREFERENCE HERMES_HOME=/home/agent/.hermes \
         /opt/cli/hermes/.hermes/bin/hermes webapp --build-only \
       && test -f /opt/cli/hermes/apps/desktop/dist-webapp/index.html \
+      && env -u UV_PYTHON_PREFERENCE HERMES_HOME=/home/agent/.hermes \
+        /opt/cli/hermes/.hermes/bin/hermes config set model.provider openai \
+      && env -u UV_PYTHON_PREFERENCE HERMES_HOME=/home/agent/.hermes \
+        /opt/cli/hermes/.hermes/bin/hermes config set model.openai_runtime codex_app_server \
+      && env -u UV_PYTHON_PREFERENCE HERMES_HOME=/home/agent/.hermes \
+        /opt/cli/hermes/.hermes/bin/hermes config set model.codex_bin /opt/cli/node_modules/.bin/codex \
+      && env -u UV_PYTHON_PREFERENCE HERMES_HOME=/home/agent/.hermes \
+        /opt/cli/hermes/.hermes/bin/hermes config set terminal.cwd /workspace \
+      && codex_tmp="$(mktemp -d /tmp/codex-migrate.XXXXXX)" \
+      && env -u UV_PYTHON_PREFERENCE HERMES_HOME=/home/agent/.hermes CODEX_HOME="${codex_tmp}" \
+        /opt/cli/hermes/.hermes/bin/hermes codex-runtime migrate \
+      && install -D -m 0600 "${codex_tmp}/config.toml" /opt/agent/.codex/config.toml \
+      && rm -rf "${codex_tmp}" \
       && rm -rf /opt/cli/hermes/.build \
       && hermes_pnpm=(/home/agent/.hermes/tools/pnpm-*/pnpm) \
       && test "${#hermes_pnpm[@]}" -eq 1 \
