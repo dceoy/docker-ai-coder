@@ -97,7 +97,7 @@ jobs:
         type=sha,format=long,suffix=-${{ matrix.arch }}
       image-artifact-name: docker-image-${{ matrix.arch }}
       snapshot-artifact-prefix: docker-image-${{ matrix.arch }}
-      submit-dependencies: true
+      submit-dependencies: ${{ matrix.arch == 'arm64' }}
       scan-before-build: false
       scan-after-build: ${{ github.event_name != 'pull_request' }}
       runs-on: ${{ matrix.runs-on }}
