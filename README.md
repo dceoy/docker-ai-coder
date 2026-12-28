@@ -58,7 +58,8 @@ docker compose run --rm hermes codex login status
 docker compose run --rm hermes hermes config set model.default <model>
 ```
 
-On existing `home-data` volumes, or after changing MCP servers or Codex
+On existing `home-data` volumes, after Hermes upgrades (the `hermes-tools`
+entry pins paths that upgrades replace), or after changing MCP servers or Codex
 plugins, apply the settings and regenerate `~/.codex/config.toml`:
 
 ```sh
