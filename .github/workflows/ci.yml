@@ -75,6 +75,14 @@ jobs:
       security-events: write
       packages: write
       id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runs-on: ubuntu-26.04
+          - arch: arm64
+            runs-on: ubuntu-26.04-arm
     uses: dceoy/gha-for-devops/.github/workflows/docker-build-and-push.yml@b7aa6e193a9e8f7661ca480b42a72466cebe94c3  # v2.6.0
     with:
       registry: docker.io
@@ -83,46 +91,49 @@ jobs:
       image-name: ${{ github.repository_owner }}/ai-coder
       context: .
       file: ./Dockerfile
-      platforms: linux/arm64
+      platforms: linux/${{ matrix.arch }}
       push: ${{ github.event_name != 'pull_request' }}
-      submit-dependencies: true
+      docker-metadata-action-tags: |
+        type=sha,format=long,suffix=-${{ matrix.arch }}
+      image-artifact-name: docker-image-${{ matrix.arch }}
+      snapshot-artifact-prefix: docker-image-${{ matrix.arch }}
+      submit-dependencies: ${{ matrix.arch == 'arm64' }}
       scan-before-build: false
       scan-after-build: ${{ github.event_name != 'pull_request' }}
-      runs-on: ubuntu-26.04-arm
+      runs-on: ${{ matrix.runs-on }}
     secrets:
       DOCKER_TOKEN: ${{ secrets.DOCKER_TOKEN }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       BUILD_SECRETS: GH_TOKEN=${{ secrets.GITHUB_TOKEN }}
-  docker-build-amd64:
-    # The published image is arm64-only; this build-only job keeps the
-    # Dockerfile buildable for linux/amd64 hosts.
+  docker-manifest:
     if: >-
-      github.event_name == 'pull_request'
-      || (github.event_name == 'workflow_dispatch' && inputs.workflow == 'build')
+      always()
+      && github.event_name != 'pull_request'
+      && needs.docker-build-and-push.result == 'success'
+    needs:
+      - docker-build-and-push
     permissions:
-      contents: write
-      pull-requests: write
-      security-events: write
+      contents: read
       packages: write
       id-token: write
-    uses: dceoy/gha-for-devops/.github/workflows/docker-build-and-push.yml@b7aa6e193a9e8f7661ca480b42a72466cebe94c3  # v2.6.0
+    uses: dceoy/gha-for-devops/.github/workflows/docker-manifest-merge.yml@b7aa6e193a9e8f7661ca480b42a72466cebe94c3  # v2.6.0
     with:
       registry: docker.io
-      login-dhi: true
       registry-user: ${{ github.repository_owner }}
       image-name: ${{ github.repository_owner }}/ai-coder
-      context: .
-      file: ./Dockerfile
-      platforms: linux/amd64
-      push: false
-      submit-dependencies: false
-      scan-before-build: false
-      scan-after-build: false
-      runs-on: ubuntu-26.04
+      source-refs: |
+        :sha-${{ github.sha }}-amd64
+        :sha-${{ github.sha }}-arm64
+      docker-metadata-action-tags: |
+        type=sha
+        type=sha,format=long
+        type=ref,event=branch
+        type=ref,event=tag
+        type=raw,value=latest,enable={{is_default_branch}}
+      cosign: false
     secrets:
       DOCKER_TOKEN: ${{ secrets.DOCKER_TOKEN }}
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      BUILD_SECRETS: GH_TOKEN=${{ secrets.GITHUB_TOKEN }}
   dependabot-auto-merge:
     if: >
       github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
