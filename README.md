@@ -9,16 +9,16 @@ Container configurations for AI coding agents
 Built on `dhi.io/sbx-templates:shell-docker` (Debian 13; non-root `agent`
 UID/GID 1000, `/home/agent`, passwordless sudo, Docker Engine).
 
-Pull the `linux/arm64` image from
+Pull the multi-arch (`linux/amd64` and `linux/arm64`) image from
 [Docker Hub](https://hub.docker.com/r/dceoy/ai-coder):
 
 ```sh
 docker image pull dceoy/ai-coder:latest
 ```
 
-On `linux/amd64` hosts, build locally instead (requires a `dhi.io` login and
+To build the image yourself instead (requires a `dhi.io` login and
 `GH_TOKEN`; GitHub Actions uses `DOCKER_TOKEN` for both `dhi.io` and
-`docker.io`, and checks `linux/amd64` builds on PRs):
+`docker.io`):
 
 ```sh
 docker login dhi.io
