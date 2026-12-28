@@ -42,40 +42,60 @@ sbx run -t dceoy/ai-coder:latest shell <workspace>
 ## Hermes Agent
 
 Hermes Agent is installed with its upstream installer at the version in
-`mise.toml`. Herdr and Hermes share the `home-data` volume under
-`/home/agent`; Hermes keeps its state in `~/.hermes` and Codex in `~/.codex`.
+`mise.toml`. The `hermes` service uses the `hermes` Compose profile and shares
+the `home-data` volume under `/home/agent` with `herdr`; Hermes stores its
+state in `~/.hermes` (`HERMES_HOME`) and Codex in `~/.codex` (`CODEX_HOME`).
 
 Before setup, and after each upgrade, check
 `docker compose run --rm hermes which -a hermes`. The image launcher is
 `/usr/local/bin/hermes`; if an old `~/.local/bin/hermes` in `home-data`
 shadows it (it comes first on `PATH`), inspect it and move it aside.
 
-### Use the Codex App Server as the engine
+### Codex App Server setup
 
-Hermes can hand each turn to `codex app-server`, which it starts locally over
+Hermes hands each turn to `codex app-server`, which it starts locally over
 stdio (no extra service or port). Only Codex signs in, with a ChatGPT
 subscription; Hermes needs no Nous account and no OpenAI login of its own.
+
+On a fresh `home-data` volume, the image seeds the required Codex App Server
+defaults (`model.provider=openai`, `model.openai_runtime=codex_app_server`,
+`model.codex_bin=/opt/cli/node_modules/.bin/codex`, `terminal.cwd=/workspace`,
+and the Hermes-managed block in `~/.codex/config.toml`). Sign in to Codex and
+select a model your ChatGPT plan allows:
 
 ```sh
 docker compose run --rm hermes codex login --device-auth
 docker compose run --rm hermes codex login status
-docker compose run --rm hermes hermes config set model.provider openai
 docker compose run --rm hermes hermes config set model.default <model>
+```
+
+On an existing `home-data` volume (where seeded defaults do not overwrite your
+files), or after changing Hermes MCP servers or installing Codex plugins,
+apply the settings and regenerate the managed block in `~/.codex/config.toml`:
+
+```sh
+docker compose run --rm hermes hermes config set model.provider openai
 docker compose run --rm hermes hermes config set model.openai_runtime codex_app_server
-docker compose run --rm hermes hermes codex-runtime migrate
+docker compose run --rm hermes hermes config set model.codex_bin /opt/cli/node_modules/.bin/codex
 docker compose run --rm hermes hermes config set terminal.cwd /workspace
+docker compose run --rm hermes hermes codex-runtime migrate
 ```
 
 - `<model>` must be a model your ChatGPT plan allows in Codex (for example
   `gpt-6-luna`). Codex rejects other models for ChatGPT sign-in.
 - Use `openai`, not `openai-codex`: with `openai-codex`, Hermes also requires
   its own ChatGPT login (`hermes auth add openai-codex`).
-- `codex-runtime migrate` copies Hermes MCP servers and plugins into the
-  managed section of `~/.codex/config.toml`. The runtime takes effect in the
+- `codex-runtime migrate` writes `default_permissions = ":workspace"`, the
+  `hermes-tools` MCP callback, Hermes MCP servers, and installed Codex plugins
+  into the `# managed by hermes-agent` block of `~/.codex/config.toml`,
+  preserving edits outside that block (such as overriding
+  `default_permissions = ":read-only"`). Runtime changes take effect in the
   next session.
 - Chat turns run through Codex. Hermes's auxiliary model tasks (side calls
   outside the Codex turn) go to the OpenAI API, so they need `OPENAI_API_KEY`
-  or an `auxiliary.<task>.provider` setting.
+  (stored in `~/.hermes/.env` with
+  `hermes config set OPENAI_API_KEY <key>`) or an `auxiliary.<task>.provider`
+  setting.
 
 ### Verify sandbox writes and approvals
 
@@ -95,6 +115,20 @@ unchanged. Use fresh filenames for both probes.
    fail, check bind mount permissions and host support for sandboxed user
    namespaces. Keep the sandbox and container restrictions enabled.
 
+### Interactive CLI and TUI
+
+Start an interactive chat session directly against `/workspace`:
+
+```sh
+docker compose run --rm hermes hermes chat
+```
+
+To attach a terminal UI to a running gateway container:
+
+```sh
+docker compose exec -it hermes hermes --tui
+```
+
 ### Messaging gateway
 
 Configure a messaging platform, then start the gateway:
@@ -106,11 +140,11 @@ docker compose up -d hermes
 
 ### Browser UI (Webapp)
 
-The gateway also serves the Desktop-style Webapp. The image builds its bundle
-at build time (`/opt/cli/hermes/apps/desktop/dist-webapp`). Compose binds the
-port to the host's loopback interface (`http://127.0.0.1:9120`). Because the
-Webapp listens on `0.0.0.0` inside Docker, Hermes serves it only with a
-sign-in provider.
+The gateway also serves the Desktop-style Webapp built into the image
+(`/opt/cli/hermes/apps/desktop/dist-webapp`). Compose binds port `9120` to the
+host's loopback interface (`http://127.0.0.1:9120`). Because the Webapp
+listens on `0.0.0.0` inside Docker, Hermes serves it only with a sign-in
+provider.
 
 Add credentials to your local `.env` (gitignored; protect it with
 `chmod 600 .env` and never commit it). Generate the password with
@@ -141,9 +175,8 @@ Docker host, keep the port private and forward it over SSH:
 ssh -L 9120:127.0.0.1:9120 user@remote-host
 ```
 
-For a terminal UI, use `docker compose exec -it hermes hermes --tui`. The
-management Dashboard (port 9119) is not enabled: the image uses `tini`, not
-the upstream image's s6 supervisor.
+The management Dashboard (port 9119) is not enabled: the image uses `tini`,
+not the upstream image's s6 supervisor.
 
 ## Runtime isolation
 
@@ -162,13 +195,15 @@ under this configuration.
 
 ## Image layout
 
-- **Home:** at runtime, `HOME` is `/home/agent` on the `home-data` volume and
-  `HERMES_HOME` is `/home/agent/.hermes`. On a volume's first start,
-  `entrypoint.sh` seeds missing files from `/opt/agent`. When the image's
-  Hermes version changes, it replaces `~/.hermes/installs` and `~/.hermes/tools`
-  from `/opt/cli/hermes-home` (keeping declined-dependency records) and adds
-  missing files without overwriting your config or state. It serializes this
-  with `flock` and registers `/workspace` as a Git safe directory. Do not use
+- **Home:** at runtime, `HOME` is `/home/agent` on the `home-data` volume,
+  `HERMES_HOME` is `/home/agent/.hermes`, and `CODEX_HOME` is
+  `/home/agent/.codex`. On a volume's first start, `entrypoint.sh` seeds
+  missing files from `/opt/agent` (including `~/.codex/config.toml`). When the
+  image's Hermes version changes, it replaces `~/.hermes/installs` and
+  `~/.hermes/tools` from `/opt/cli/hermes-home` (keeping declined-dependency
+  records) and adds missing files (including the default `~/.hermes/config.yaml`)
+  without overwriting your config or state. It serializes this with `flock`
+  and registers `/workspace` as a Git safe directory. Do not use
   `docker compose down -v` if you want to keep your configuration.
 - **Tools:** Mise manages Go, Rust, and standalone CLIs (including AWS CLI v2
   and Google Cloud CLI) under `/opt/cli/.mise`; Rust uses
