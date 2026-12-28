@@ -74,9 +74,9 @@ docker compose run --rm hermes hermes codex-runtime migrate
   `hermes auth add openai-codex`).
 - `codex-runtime migrate` updates only the `# managed by hermes-agent` block
   (`default_permissions = ":workspace"`, `hermes-tools` MCP callback, MCP
-  servers, plugins) and preserves edits outside it (e.g.
-  `default_permissions = ":read-only"`). Runtime changes take effect next
-  session.
+  servers, plugins) and preserves edits outside it. Do not add a second
+  `default_permissions` outside the block; duplicate keys are invalid TOML.
+  Runtime changes take effect next session.
 - Auxiliary tasks outside Codex turns use the OpenAI API; set `OPENAI_API_KEY`
   (`hermes config set OPENAI_API_KEY <key>`) or `auxiliary.<task>.provider`.
 
@@ -143,7 +143,8 @@ docker compose exec hermes hermes webapp --status
 
 - **Home:** `HOME=/home/agent` (`home-data`), `HERMES_HOME=~/.hermes`,
   `CODEX_HOME=~/.codex`. `entrypoint.sh` (serialized via `flock`) seeds
-  missing files from `/opt/agent` (including `~/.codex/config.toml`), refreshes
+  missing files from `/opt/agent` (including `~/.codex/config.toml`) on a
+  volume's first start, refreshes
   `~/.hermes/{installs,tools}` from `/opt/cli/hermes-home` on Hermes upgrades
   without overwriting user state (keeping declined-dependency records), and
   registers `/workspace` as a Git safe directory. Avoid `docker compose down -v`
