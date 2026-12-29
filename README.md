@@ -33,32 +33,114 @@ sbx run -t dceoy/ai-coder:latest shell <workspace>
 
 ## Hermes Agent
 
-The `hermes` Compose profile shares the `home-data` volume (`/home/agent`) with
-`herdr`. Remove `~/.local/bin/hermes` from the volume if it is an older
-installation that shadows `/usr/local/bin/hermes`.
+Hermes answers through a local Codex App Server on your ChatGPT subscription (no
+Nous account needed). Its Webapp runs on port `9120`.
 
-### Codex App Server setup
+### Quick start
 
-Hermes runs turns via local `codex app-server` over stdio using a ChatGPT
-subscription (no Nous account or OpenAI login on Hermes). Fresh `home-data`
-volumes are already configured for it. Sign in and choose a model allowed by
-your plan (e.g. `gpt-6-luna`):
+1. Get the Compose file:
+
+   ```sh
+   git clone https://github.com/dceoy/docker-ai-coder.git
+   cd docker-ai-coder
+   ```
+
+2. Sign in to Codex with the link and code it prints:
+
+   ```sh
+   docker compose run --rm hermes codex login --device-auth
+   ```
+
+3. Set the Webapp password for the user `admin`:
+
+   ```sh
+   docker compose run --rm hermes hermes webapp password
+   ```
+
+4. Choose a model that your plan allows:
+
+   ```sh
+   docker compose run --rm hermes hermes config set model.default gpt-6-luna
+   ```
+
+5. Start Hermes, then sign in at <http://localhost:9120>, or at
+   `http://<host-ip>:9120` from another machine on your LAN:
+
+   ```sh
+   docker compose up -d hermes
+   ```
+
+The Webapp stays off until a password is set. To change the password, repeat step
+3 and run `docker compose restart hermes`. If the page does not open, look for
+`Webapp unavailable` in `docker compose logs hermes`.
+
+> [!WARNING]
+> Port `9120` is open to the network over plain HTTP. Use a long password and a
+> trusted LAN only. On a public server, publish `127.0.0.1:9120:9120` in
+> `compose.yml` instead.
+
+### Optional
+
+- **Terminal:** `docker compose exec hermes hermes --tui`.
+- **Desktop app:** add a **Remote machine** with the URL `http://localhost:9120`
+  ([guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/multi-connection-desktop.md)).
+- **Mobile app:** needs an HTTPS tunnel to port `9120`, never a plain port
+  forward
+  ([guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/mobile.md)).
+- **Auxiliary tasks** outside Codex turns use the OpenAI API: set
+  `hermes config set OPENAI_API_KEY <key>` or `auxiliary.<task>.provider`.
+
+### Sharing with Nous Research
+
+New volumes turn off usage metrics, the guest account, hosted connectors, update
+checks, and the online model catalog. To turn them off in an existing volume:
 
 ```sh
-docker compose run --rm hermes codex login --device-auth
-docker compose run --rm hermes codex login status
-docker compose run --rm hermes hermes config set model.default <model>
+docker compose pull hermes
+docker compose run --rm hermes bash -c '
+  for key in telemetry.shared_metrics.enabled telemetry.shared_metrics.send \
+    nous.guest tools.connectors.enabled updates.check model_catalog.enabled; do
+    hermes config set "$key" false
+  done
+  hermes config set telemetry.shared_metrics.offer_version 2'
+docker compose up -d --force-recreate hermes
 ```
 
-On existing volumes, apply the settings and regenerate `~/.codex/config.toml`.
-Repeat `migrate` after Hermes upgrades (the `hermes-tools` entry pins paths that
-upgrades replace) and after changing MCP servers or Codex plugins:
+Hermes still downloads its plugin catalog from Nous. To stop that, set both
+`plugins.auto_update_check_hours` to `0` and `security.allow_lazy_installs` to
+`false`. Hermes then no longer updates plugins or installs default plugins and
+optional packages by itself.
+
+### Existing volumes and upgrades
+
+Remove `~/.local/bin/hermes` from the volume if it is an older installation that
+shadows `/usr/local/bin/hermes`. Volumes that were not set up for Codex need these
+settings once; use `openai`, not `openai-codex`:
 
 ```sh
 docker compose run --rm hermes hermes config set model.provider openai
 docker compose run --rm hermes hermes config set model.openai_runtime codex_app_server
 docker compose run --rm hermes hermes config set model.codex_bin /opt/cli/node_modules/.bin/codex
 docker compose run --rm hermes hermes config set terminal.cwd /workspace
+```
+
+If you set up the Webapp from an earlier README:
+
+- Remove `HERMES_UI_*` from `.env`; these values override the stored password.
+- Clear `webapp.public_url`, or chat fails from other machines.
+
+Then repeat step 3 of the quick start and recreate the container:
+
+```sh
+docker compose run --rm hermes hermes config set webapp.public_url ""
+docker compose up -d --force-recreate hermes
+```
+
+Regenerate `~/.codex/config.toml` after changing the Codex settings, after Hermes
+upgrades (the `hermes-tools` entry pins paths that upgrades replace), and after
+changing MCP servers or Codex plugins:
+
+```sh
 docker compose run --rm hermes hermes codex-runtime migrate
 ```
 
@@ -74,58 +156,19 @@ docker compose run --rm hermes hermes codex-runtime migrate
   `disabled_tools` from the backup without repeating a table header, and do not
   add a second `default_permissions`; duplicate keys are invalid TOML. Approve
   the generated servers' tools again. Changes take effect in the next session.
-- Use `openai`, not `openai-codex` (which also requires
-  `hermes auth add openai-codex`).
-- Auxiliary tasks outside Codex turns use the OpenAI API; set `OPENAI_API_KEY`
-  (`hermes config set OPENAI_API_KEY <key>`) or `auxiliary.<task>.provider`.
 
 ### Sandbox check
 
 Verify on the deployment host:
 
-1. In `docker compose run --rm hermes hermes chat`, check that `/model --runtime`
-   reports `codex_app_server`, ask Codex to run
-   `touch /workspace/.codex-write-test`, and run
+1. In a Hermes chat, check that `/model --runtime` reports `codex_app_server`, ask
+   Codex to run `touch /workspace/.codex-write-test`, and run
    `test -f .codex-write-test && rm .codex-write-test` on the host.
 2. Ask Codex to request approval for `touch /home/agent/.codex-deny-test`,
    choose **Deny**, and verify absence with
    `docker compose run --rm hermes test ! -e /home/agent/.codex-deny-test`.
 3. If writes fail, check bind-mount permissions and host user-namespace
    support; if no prompt appears, the denial check is inconclusive.
-
-### Usage
-
-```sh
-docker compose run --rm hermes hermes chat           # interactive CLI
-docker compose run --rm hermes hermes gateway setup  # configure messaging platform
-docker compose up -d hermes                          # start gateway (and Webapp)
-docker compose exec -it hermes hermes --tui          # attach TUI to running gateway
-```
-
-### Browser UI (Webapp)
-
-The gateway serves the Webapp on `127.0.0.1:9120` (the port `9119` Dashboard is
-disabled). It listens on `0.0.0.0` in the container, so configure Basic Auth in
-a gitignored `.env` (`chmod 600 .env`; generate with `openssl rand -hex 24` and
-`openssl rand -hex 32`):
-
-```dotenv
-HERMES_UI_USER=admin
-HERMES_UI_PASSWORD=<generated-password>
-HERMES_UI_SECRET=<generated-session-secret>
-```
-
-Enable the Webapp and recreate the gateway (on a remote host, forward with
-`ssh -L 9120:127.0.0.1:9120 user@remote-host`):
-
-```sh
-docker compose run --rm hermes hermes config set webapp.enabled true
-docker compose run --rm hermes hermes config set webapp.host 0.0.0.0
-docker compose run --rm hermes hermes config set webapp.port 9120
-docker compose run --rm hermes hermes config set webapp.public_url http://localhost:9120
-docker compose up -d --force-recreate hermes
-docker compose exec hermes hermes webapp --status
-```
 
 ## Runtime notes
 
