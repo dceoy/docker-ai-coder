@@ -5,7 +5,8 @@ ARG USER_NAME='agent'
 
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 
-ENV HOME="/home/${USER_NAME}"
+# /opt/agent is the home that entrypoint.sh copies into the home-data volume.
+ENV HOME=/opt/agent
 ENV MISE_CACHE_DIR=/opt/cli/.mise/cache
 ENV MISE_CONFIG_DIR=/opt/cli/.mise/config
 ENV MISE_DATA_DIR=/opt/cli/.mise/data
@@ -57,11 +58,12 @@ RUN \
       && curl -fsSL -o /usr/local/bin/cursor.install.sh https://cursor.com/install \
       && chmod +x /usr/local/bin/print-github-tags /usr/local/bin/cursor.install.sh \
       && install -d -o "${USER_NAME}" -g "${USER_NAME}" \
-        /opt/agsrv /opt/cli /opt/cli/.mise /opt/pnpm /opt/uv \
+        /opt/agent /opt/agsrv /opt/cli /opt/cli/.mise /opt/pnpm /opt/uv \
       && install -d -m 0700 -o "${USER_NAME}" -g "${USER_NAME}" \
         /workspace /workspace/repos /workspace/.agsrv-stage /workspace/.agsrv-state
 
 USER agent
+WORKDIR /opt/agent
 
 RUN \
       curl -fsSL https://get.pnpm.io/install.sh | env SHELL=/bin/bash sh -
@@ -75,7 +77,7 @@ FROM base AS mise-tools
 RUN \
       --mount=type=bind,source=pyproject.toml,target=/tmp/pyproject.toml \
       --mount=type=bind,source=uv.lock,target=/tmp/uv.lock \
-      --mount=type=cache,target=/home/agent/.cache/uv,uid=1000,gid=1000,sharing=locked \
+      --mount=type=cache,target=/opt/agent/.cache/uv,uid=1000,gid=1000,sharing=locked \
       cp /tmp/pyproject.toml /tmp/uv.lock /opt/cli/ \
       && uv sync --project /opt/cli --locked \
       && find /opt/cli/.venv -type d -name __pycache__ -prune -exec rm -rf {} +
@@ -106,19 +108,21 @@ RUN \
 
 # agsrv runs in its own environment so its dependencies cannot change the dev tools in /opt/cli/.venv.
 RUN \
-      --mount=type=cache,target=/home/agent/.cache/uv,uid=1000,gid=1000,sharing=locked \
+      --mount=type=cache,target=/opt/agent/.cache/uv,uid=1000,gid=1000,sharing=locked \
       UV_PROJECT_ENVIRONMENT=/opt/agsrv/.venv uv sync --project /opt/cli --locked --no-default-groups \
         --group agsrv --python 3.13 --no-install-project \
       && /opt/agsrv/.venv/bin/python -c 'from agsrv.main import app' \
       && find /opt/agsrv/.venv -type d -name __pycache__ -prune -exec rm -rf {} +
 
-# entrypoint.sh copies the runtime in /opt/cli/hermes-runtime into the home-data volume.
+# Hermes pins absolute paths, so install it in the final home, then move it to the staged one.
 RUN \
-      --mount=type=cache,target=/home/agent/.cache/uv,uid=1000,gid=1000,sharing=locked \
+      --mount=type=cache,target=/opt/agent/.cache/uv,uid=1000,gid=1000,sharing=locked \
       unset UV_PYTHON_PREFERENCE \
+      && export HERMES_HOME="/home/${USER_NAME}/.hermes" \
       && hermes=/opt/cli/hermes/.hermes/bin/hermes \
       && version="$(mise tool github:NousResearch/hermes-agent --requested)" \
-      && mise exec -- install.sh --branch "v${version#v}" --dir /opt/cli/hermes --skip-setup --skip-browser \
+      && mise exec -- install.sh --branch "v${version#v}" --dir /opt/cli/hermes \
+        --hermes-home "${HERMES_HOME}" --skip-setup --skip-browser \
       && "${hermes}" webapp --build-only \
       && test -f /opt/cli/hermes/apps/desktop/dist-webapp/index.html \
       && "${hermes}" config set model.provider openai \
@@ -133,11 +137,12 @@ RUN \
       && mkdir -p "${HOME}/.codex" \
       && "${hermes}" codex-runtime migrate \
       && chmod 0600 "${HOME}/.codex/config.toml" \
-      && env "${HOME}"/.hermes/tools/pnpm-*/pnpm store prune --store-dir "${HOME}/.hermes/cache/pnpm/store" \
-      && mkdir /opt/cli/hermes-runtime \
-      && mv "${HOME}"/.hermes/{installs,tools} /opt/cli/hermes-runtime/ \
-      && echo "${version#v}" > /opt/cli/hermes-runtime/version \
       && rm -rf /opt/cli/hermes/.build \
+      && env "${HERMES_HOME}"/tools/pnpm-*/pnpm store prune --store-dir "${HERMES_HOME}/cache/pnpm/store" \
+      && mkdir /opt/cli/hermes-runtime \
+      && mv "${HERMES_HOME}"/{installs,tools} /opt/cli/hermes-runtime/ \
+      && mv "${HERMES_HOME}" "${HOME}/.hermes" \
+      && echo "${version#v}" > /opt/cli/hermes-runtime/version \
       && find /opt/cli/hermes -type d -name __pycache__ -prune -exec rm -rf {} +
 
 USER root
@@ -153,16 +158,19 @@ USER agent
 
 FROM dependencies AS cli
 
-WORKDIR "${HOME}"
+WORKDIR /opt/agent
 
 RUN \
-      --mount=type=cache,target=/home/agent/.cache,uid=1000,gid=1000,sharing=locked \
+      --mount=type=cache,target=/opt/agent/.cache,uid=1000,gid=1000,sharing=locked \
       playwright-cli install-browser chromium \
       && test -d "${PLAYWRIGHT_BROWSERS_PATH}"
 
 RUN \
-      --mount=type=cache,target=/home/agent/.cache,uid=1000,gid=1000,sharing=locked \
-      cursor.install.sh
+      --mount=type=cache,target=/opt/agent/.cache,uid=1000,gid=1000,sharing=locked \
+      cursor.install.sh \
+      && for link in "${HOME}/.local/bin/agent" "${HOME}/.local/bin/cursor-agent"; do \
+        ln -sfnr "$(readlink -f "${link}")" "${link}"; \
+      done
 
 # hadolint ignore=DL4006
 RUN \
@@ -172,7 +180,7 @@ RUN \
       && muse --version
 
 RUN \
-      --mount=type=cache,target=/home/agent/.cache,uid=1000,gid=1000,sharing=locked \
+      --mount=type=cache,target=/opt/agent/.cache,uid=1000,gid=1000,sharing=locked \
       --mount=type=secret,id=GH_TOKEN,env=GH_TOKEN,required=true \
       gh skill install microsoft/playwright-cli skills/playwright-cli --scope user --agent universal --force \
       && gh skill install vercel-labs/agent-browser skills/agent-browser --scope user --agent universal --force \
@@ -190,14 +198,17 @@ RUN \
         > "${HOME}/.playwright/cli.config.json"
 
 RUN \
-      --mount=type=cache,target=/home/agent/.cache,uid=1000,gid=1000,sharing=locked \
+      --mount=type=cache,target=/opt/agent/.cache,uid=1000,gid=1000,sharing=locked \
       export CLAUDE_CONFIG_DIR="${HOME}/.claude" \
       && claude plugin marketplace add --scope=user anthropics/claude-plugins-official \
       && claude plugin install --scope=user claude-security@claude-plugins-official \
       && claude plugin install --scope=user security-guidance@claude-plugins-official \
       && claude plugin marketplace add --scope=user anthropics/knowledge-work-plugins \
       && claude plugin marketplace add --scope=user openai/codex-plugin-cc \
-      && claude plugin install --scope=user codex@openai-codex
+      && claude plugin install --scope=user codex@openai-codex \
+      && sed -i "s|${HOME}/|/home/${USER_NAME}/|g" \
+        "${CLAUDE_CONFIG_DIR}/plugins/installed_plugins.json" \
+        "${CLAUDE_CONFIG_DIR}/plugins/known_marketplaces.json"
 
 ARG GIT_USER_NAME='claude'
 ARG GIT_USER_EMAIL='noreply@anthropic.com'
@@ -215,7 +226,7 @@ RUN \
       && printf '[terminal]\nshell_mode = "login"\n' > "${HOME}/.config/herdr/config.toml" \
       && echo '.DS_Store' > "${HOME}/.gitignore" \
       && git config --global color.ui auto \
-      && git config --global core.excludesfile "${HOME}/.gitignore" \
+      && git config --global core.excludesfile "/home/${USER_NAME}/.gitignore" \
       && git config --global core.pager '' \
       && git config --global core.quotepath false \
       && git config --global core.precomposeunicode false \
@@ -229,9 +240,11 @@ RUN \
 RUN \
       --mount=type=bind,source=entrypoint.sh,target=/tmp/entrypoint.sh \
       install -m 0755 /tmp/entrypoint.sh /opt/cli/entrypoint.sh \
-      && ! find "${HOME}" ! -user "${USER_NAME}" | grep .
+      && ! find "/home/${USER_NAME}" ! -user "${USER_NAME}" | grep .
 
+ENV HOME="/home/${USER_NAME}"
 ENV SHELL=/usr/bin/zsh
+WORKDIR "/home/${USER_NAME}"
 
 ENTRYPOINT ["/usr/bin/tini", "--", "/opt/cli/entrypoint.sh"]
 CMD ["herdr", "server"]

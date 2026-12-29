@@ -92,7 +92,7 @@ The Webapp stays off until a password is set. To change the password, repeat ste
 
 ### Sharing with Nous Research
 
-The image turns off usage metrics, the guest account, hosted connectors, update
+New volumes turn off usage metrics, the guest account, hosted connectors, update
 checks, and the online model catalog. Hermes still downloads its plugin catalog
 from Nous. To stop that, set both `plugins.auto_update_check_hours` to `0` and
 `security.allow_lazy_installs` to `false`. Hermes then no longer updates plugins
@@ -135,10 +135,10 @@ Verify on the deployment host:
   run untrusted multi-tenant workloads.
 - `AI_CODER_PIDS_LIMIT` defaults to `-1` (unlimited); tighten it (e.g.
   `AI_CODER_PIDS_LIMIT=2048`) after measuring workloads.
-- Docker fills `home-data` from the image only when it creates the volume. Newer
-  images update the tools and the Hermes runtime but not your files. To start over,
-  run `docker compose --profile hermes down -v`, which deletes your sign-ins,
-  chats, and settings.
+- `home-data` is seeded from `/opt/agent` only on its first start. Newer images
+  refresh `~/.hermes/{installs,tools}` and leave your other files alone. To take
+  over a newer file, copy it, e.g. `cp /opt/agent/.zshrc ~/.zshrc`. Avoid
+  `docker compose down -v`, which deletes the volume.
 - Tools shared by all users live in `/opt` and `/usr/local`; agent skills are in
   `~/.agents/skills`, linked into `~/.claude/skills` and `~/.codex/skills`.
 
