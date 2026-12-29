@@ -102,6 +102,7 @@ RUN \
       --mount=type=bind,source=package.json,target=/tmp/package.json \
       --mount=type=bind,source=pnpm-lock.yaml,target=/tmp/pnpm-lock.yaml \
       --mount=type=bind,source=pnpm-workspace.yaml,target=/tmp/pnpm-workspace.yaml \
+      --mount=type=cache,target=/opt/agent/.cache,uid=1000,gid=1000,sharing=locked \
       cp /tmp/package.json /tmp/pnpm-lock.yaml /tmp/pnpm-workspace.yaml /opt/cli/ \
       && pnpm install --frozen-lockfile --store-dir /opt/pnpm/store \
       && node --version && npm --version && npx --version
