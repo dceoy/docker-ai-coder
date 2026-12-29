@@ -96,13 +96,15 @@ RUN \
 
 FROM mise-tools AS dependencies
 
+WORKDIR /opt/cli
+
 # Keep the pnpm store in the image: the managed Node runtime links into it.
 RUN \
       --mount=type=bind,source=package.json,target=/tmp/package.json \
       --mount=type=bind,source=pnpm-lock.yaml,target=/tmp/pnpm-lock.yaml \
       --mount=type=bind,source=pnpm-workspace.yaml,target=/tmp/pnpm-workspace.yaml \
       cp /tmp/package.json /tmp/pnpm-lock.yaml /tmp/pnpm-workspace.yaml /opt/cli/ \
-      && pnpm --dir /opt/cli install --frozen-lockfile --store-dir /opt/pnpm/store \
+      && pnpm install --frozen-lockfile --store-dir /opt/pnpm/store \
       && node --version && npm --version && npx --version
 
 # agsrv runs in its own environment so its dependencies cannot change the dev tools in /opt/cli/.venv.
@@ -153,6 +155,8 @@ USER agent
 
 
 FROM dependencies AS cli
+
+WORKDIR /opt/agent
 
 RUN \
       --mount=type=cache,target=/opt/agent/.cache,uid=1000,gid=1000,sharing=locked \
