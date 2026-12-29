@@ -5,24 +5,13 @@ services:
     image: dceoy/ai-coder:latest
     build:
       context: .
-      dockerfile: Dockerfile
-      target: cli
       secrets:
         - GH_TOKEN
-      args:
-        USER_NAME: agent
-        GIT_USER_NAME: claude
-        GIT_USER_EMAIL: noreply@anthropic.com
-      cache_from:
-        - type=gha
-      cache_to:
-        - type=gha,mode=max
     tty: true
     stdin_open: true
     volumes:
       - .:/workspace
       - home-data:/home/agent
-    user: agent
     cap_drop:
       - ALL
     security_opt:
@@ -31,13 +20,6 @@ services:
     working_dir: /workspace
     environment:
       GH_TOKEN: ${GH_TOKEN:-}
-    entrypoint:
-      - /usr/bin/tini
-      - --
-      - /opt/cli/entrypoint.sh
-    command:
-      - herdr
-      - server
   hermes:
     extends:
       service: herdr
@@ -46,10 +28,6 @@ services:
     container_name: hermes
     restart: unless-stopped
     environment:
-      HERMES_HOME: /home/agent/.hermes
-      CODEX_HOME: /home/agent/.codex
-      # Optional unless the Webapp is enabled; Hermes denies unauthenticated
-      # non-loopback Webapp listeners when these are unset.
       HERMES_DASHBOARD_BASIC_AUTH_USERNAME: ${HERMES_UI_USER:-}
       HERMES_DASHBOARD_BASIC_AUTH_PASSWORD: ${HERMES_UI_PASSWORD:-}
       HERMES_DASHBOARD_BASIC_AUTH_SECRET: ${HERMES_UI_SECRET:-}
