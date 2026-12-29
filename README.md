@@ -160,6 +160,15 @@ docker compose exec hermes hermes webapp --status
   without overwriting user state (keeping declined-dependency records), and
   registers `/workspace` as a Git safe directory. Avoid `docker compose down -v`
   to preserve state.
+  If startup fails with `rsync: ... Operation not permitted`, the volume was
+  created from an image with root-owned files in `/home/agent`; repair it once
+  (keeps existing data):
+
+  ```sh
+  docker compose run --rm --user root --cap-add CHOWN --cap-add DAC_READ_SEARCH \
+    --entrypoint chown herdr -R agent:agent /home/agent
+  ```
+
 - **Tools:** Mise (`/opt/cli/.mise`), Rust (`/opt/cli/{rustup,cargo}`), pnpm
   (`/opt/pnpm`), uv (`/usr/local/bin`, Python in `/opt/uv/python`), project
   envs (`/opt/cli`), Playwright Chromium (`/opt/cli/ms-playwright`).

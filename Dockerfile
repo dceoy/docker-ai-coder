@@ -62,8 +62,11 @@ RUN \
       && apt-get -yqq install --no-install-recommends --no-install-suggests gh mise \
       && gh skill --help > /dev/null
 
+# The base image sets HOME=/home/agent. Use root's home here so the installers
+# leave no root-owned files there; they would break first-start volume seeding.
 RUN \
-      curl -fsSL https://astral.sh/uv/install.sh \
+      export HOME=/root \
+      && curl -fsSL https://astral.sh/uv/install.sh \
         | env UV_INSTALL_DIR=/usr/local/bin UV_NO_MODIFY_PATH=1 sh \
       && curl -fsSL https://get.pnpm.io/install.sh \
         | env SHELL=/bin/bash sh -
@@ -341,7 +344,8 @@ WORKDIR "/home/${USER_NAME}"
 
 RUN \
       --mount=type=bind,source=entrypoint.sh,target=/tmp/entrypoint.sh \
-      install -m 0755 /tmp/entrypoint.sh /opt/cli/entrypoint.sh
+      install -m 0755 /tmp/entrypoint.sh /opt/cli/entrypoint.sh \
+      && ! find "/home/${USER_NAME}" ! -user "${USER_NAME}" | grep .
 
 USER agent
 
