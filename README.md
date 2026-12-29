@@ -92,70 +92,28 @@ The Webapp stays off until a password is set. To change the password, repeat ste
 
 ### Sharing with Nous Research
 
-New volumes turn off usage metrics, the guest account, hosted connectors, update
-checks, and the online model catalog. To turn them off in an existing volume:
+The image turns off usage metrics, the guest account, hosted connectors, update
+checks, and the online model catalog. Hermes still downloads its plugin catalog
+from Nous. To stop that, set both `plugins.auto_update_check_hours` to `0` and
+`security.allow_lazy_installs` to `false`. Hermes then no longer updates plugins
+or installs default plugins and optional packages by itself.
 
-```sh
-docker compose pull hermes
-docker compose run --rm hermes bash -c '
-  for key in telemetry.shared_metrics.enabled telemetry.shared_metrics.send \
-    nous.guest tools.connectors.enabled updates.check model_catalog.enabled; do
-    hermes config set "$key" false
-  done
-  hermes config set telemetry.shared_metrics.offer_version 2'
-docker compose up -d --force-recreate hermes
-```
+### Codex configuration
 
-Hermes still downloads its plugin catalog from Nous. To stop that, set both
-`plugins.auto_update_check_hours` to `0` and `security.allow_lazy_installs` to
-`false`. Hermes then no longer updates plugins or installs default plugins and
-optional packages by itself.
-
-### Existing volumes and upgrades
-
-Remove `~/.local/bin/hermes` from the volume if it is an older installation that
-shadows `/usr/local/bin/hermes`. Volumes that were not set up for Codex need these
-settings once; use `openai`, not `openai-codex`:
-
-```sh
-docker compose run --rm hermes hermes config set model.provider openai
-docker compose run --rm hermes hermes config set model.openai_runtime codex_app_server
-docker compose run --rm hermes hermes config set model.codex_bin /opt/cli/node_modules/.bin/codex
-docker compose run --rm hermes hermes config set terminal.cwd /workspace
-```
-
-If you set up the Webapp from an earlier README:
-
-- Remove `HERMES_UI_*` from `.env`; these values override the stored password.
-- Clear `webapp.public_url`, or chat fails from other machines.
-
-Then repeat step 3 of the quick start and recreate the container:
-
-```sh
-docker compose run --rm hermes hermes config set webapp.public_url ""
-docker compose up -d --force-recreate hermes
-```
-
-Regenerate `~/.codex/config.toml` after changing the Codex settings, after Hermes
-upgrades (the `hermes-tools` entry pins paths that upgrades replace), and after
-changing MCP servers or Codex plugins:
+Regenerate `~/.codex/config.toml` after a Hermes upgrade, because it pins paths
+that change, and after changing MCP servers or Codex plugins:
 
 ```sh
 docker compose run --rm hermes hermes codex-runtime migrate
 ```
 
-- **Before `migrate`:** back up `~/.codex/config.toml`. `migrate` rewrites the
-  `# managed by hermes-agent` block and can reduce `[plugins.*]` tables anywhere
-  in the file to their `enabled` flag. Codex may have saved its own settings in
-  that block; move them out first: root keys above it, complete
-  `[mcp_servers.<name>]` tables of servers you added with Codex below it. Leave
-  the tables that `migrate` generates (`hermes-tools` and Hermes MCP servers) in
-  place, including saved approvals (`[mcp_servers.<name>.tools.*]`), or Codex
-  rejects the file.
-- **After `migrate`:** before starting Codex, restore plugin restrictions such as
-  `disabled_tools` from the backup without repeating a table header, and do not
-  add a second `default_permissions`; duplicate keys are invalid TOML. Approve
-  the generated servers' tools again. Changes take effect in the next session.
+- **Before:** back up the file. `migrate` rewrites the `# managed by hermes-agent`
+  block and can reduce `[plugins.*]` tables to their `enabled` flag. Move your own
+  settings out of that block: root keys above it, whole `[mcp_servers.<name>]`
+  tables below it. Leave the tables that `migrate` generated in place.
+- **After:** restore plugin restrictions such as `disabled_tools` from the backup
+  without repeating a table header, and approve the generated servers' tools
+  again.
 
 ### Sandbox check
 
@@ -177,10 +135,10 @@ Verify on the deployment host:
   run untrusted multi-tenant workloads.
 - `AI_CODER_PIDS_LIMIT` defaults to `-1` (unlimited); tighten it (e.g.
   `AI_CODER_PIDS_LIMIT=2048`) after measuring workloads.
-- `home-data` is seeded from `/opt/agent` only on its first start. Hermes upgrades
-  refresh `~/.hermes/{installs,tools}` and keep user state. To take over another
-  newer file, copy it, e.g. `cp /opt/agent/.zshrc ~/.zshrc`. Avoid
-  `docker compose down -v`, which deletes the volume.
+- Docker fills `home-data` from the image only when it creates the volume. Newer
+  images update the tools and the Hermes runtime but not your files. To start over,
+  run `docker compose --profile hermes down -v`, which deletes your sign-ins,
+  chats, and settings.
 - Tools shared by all users live in `/opt` and `/usr/local`; agent skills are in
   `~/.agents/skills`, linked into `~/.claude/skills` and `~/.codex/skills`.
 
