@@ -5,13 +5,24 @@ services:
     image: dceoy/ai-coder:latest
     build:
       context: .
+      dockerfile: Dockerfile
+      target: cli
       secrets:
         - GH_TOKEN
+      args:
+        USER_NAME: agent
+        GIT_USER_NAME: claude
+        GIT_USER_EMAIL: noreply@anthropic.com
+      cache_from:
+        - type=gha
+      cache_to:
+        - type=gha,mode=max
     tty: true
     stdin_open: true
     volumes:
       - .:/workspace
       - home-data:/home/agent
+    user: agent
     cap_drop:
       - ALL
     security_opt:
@@ -20,6 +31,13 @@ services:
     working_dir: /workspace
     environment:
       GH_TOKEN: ${GH_TOKEN:-}
+    entrypoint:
+      - /usr/bin/tini
+      - --
+      - /opt/cli/entrypoint.sh
+    command:
+      - herdr
+      - server
   hermes:
     extends:
       service: herdr

@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM dhi.io/sbx-templates:shell-docker
+FROM dhi.io/sbx-templates:shell-docker AS cli
 
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 
