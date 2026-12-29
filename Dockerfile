@@ -101,6 +101,7 @@ RUN \
         --group agsrv --python 3.13 --no-install-project \
       && /opt/agsrv/.venv/bin/python -c 'from agsrv.main import app'
 
+# entrypoint.sh relies on the paths listed by `ls`.
 RUN \
       --mount=type=cache,target=/opt/agent/.cache/uv,uid=1000,gid=1000,sharing=locked \
       unset UV_PYTHON_PREFERENCE \
@@ -120,6 +121,7 @@ RUN \
       && install -D -m 0600 /tmp/codex/config.toml /opt/agent/.codex/config.toml \
       && rm -rf /tmp/codex /opt/cli/hermes/.build \
       && env "${HERMES_HOME}"/tools/pnpm-*/pnpm store prune --store-dir "${HERMES_HOME}/cache/pnpm/store" \
+      && ls -d "${HERMES_HOME}"/{.env,installs,tools} \
       && mv "${HERMES_HOME}" /opt/cli/hermes-home \
       && echo "${version#v}" > /opt/cli/hermes-runtime-stamp
 
