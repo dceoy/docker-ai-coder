@@ -135,10 +135,10 @@ RUN \
         "${hermes}" config set "${key}" false || exit 1; \
       done \
       && "${hermes}" config set telemetry.shared_metrics.offer_version 2 \
-      && mkdir -p "${HOME}/.codex" \
-      && "${hermes}" codex-runtime migrate \
-      && chmod 0600 "${HOME}/.codex/config.toml" \
-      && rm -rf /opt/cli/hermes/.build \
+      && mkdir /tmp/codex \
+      && CODEX_HOME=/tmp/codex "${hermes}" codex-runtime migrate \
+      && install -D -m 0600 /tmp/codex/config.toml /opt/agent/.codex/config.toml \
+      && rm -rf /tmp/codex /opt/cli/hermes/.build \
       && env "${HERMES_HOME}"/tools/pnpm-*/pnpm store prune --store-dir "${HERMES_HOME}/cache/pnpm/store" \
       && mkdir /opt/cli/hermes-runtime \
       && mv "${HERMES_HOME}"/{installs,tools} /opt/cli/hermes-runtime/ \
