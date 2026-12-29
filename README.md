@@ -34,7 +34,7 @@ sbx run -t dceoy/ai-coder:latest shell <workspace>
 ## Hermes Agent
 
 Hermes answers through a local Codex App Server on your ChatGPT subscription (no
-Nous account needed). Its Webapp runs at <http://localhost:9120>.
+Nous account needed). Its Webapp runs on port `9120`.
 
 ### Quick start
 
@@ -63,22 +63,24 @@ Nous account needed). Its Webapp runs at <http://localhost:9120>.
    docker compose run --rm hermes hermes config set model.default gpt-6-luna
    ```
 
-5. Start Hermes, then sign in at <http://localhost:9120>:
+5. Start Hermes, then sign in at <http://localhost:9120>, or at
+   `http://<host-ip>:9120` from another machine on your LAN:
 
    ```sh
    docker compose up -d hermes
    ```
 
 The Webapp stays off until a password is set. To change the password, repeat step
-3 and run `docker compose restart hermes`. Values of `HERMES_UI_USER`,
-`HERMES_UI_PASSWORD`, and `HERMES_UI_SECRET` in a gitignored `.env`
-(`chmod 600 .env`) take precedence over it.
+3 and run `docker compose restart hermes`. If the page does not open, look for
+`Webapp unavailable` in `docker compose logs hermes`.
+
+> [!WARNING]
+> Port `9120` is open to the network over plain HTTP. Use a long password and a
+> trusted LAN only. On a public server, publish `127.0.0.1:9120:9120` in
+> `compose.yml` instead.
 
 ### Optional
 
-- **Remote host:** forward the port with
-  `ssh -L 9120:127.0.0.1:9120 user@remote-host`; it is published on `127.0.0.1`
-  only.
 - **Terminal:** `docker compose exec hermes hermes --tui`.
 - **Desktop app:** add a **Remote machine** with the URL `http://localhost:9120`
   ([guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/multi-connection-desktop.md)).
@@ -87,6 +89,24 @@ The Webapp stays off until a password is set. To change the password, repeat ste
   ([guide](https://github.com/NousResearch/hermes-agent/blob/main/apps/docs/content/en/user-guide/mobile.md)).
 - **Auxiliary tasks** outside Codex turns use the OpenAI API: set
   `hermes config set OPENAI_API_KEY <key>` or `auxiliary.<task>.provider`.
+
+### Sharing with Nous Research
+
+New volumes turn off usage metrics, the guest account, hosted connectors, update
+checks, and the online model catalog. Turn them off in an existing volume with:
+
+```sh
+docker compose run --rm hermes bash -c '
+  for key in telemetry.shared_metrics.enabled telemetry.shared_metrics.send \
+    nous.guest tools.connectors.enabled updates.check model_catalog.enabled; do
+    hermes config set "$key" false
+  done
+  hermes config set telemetry.shared_metrics.offer_version 2'
+docker compose restart hermes
+```
+
+Hermes still downloads its plugin catalog from Nous to update plugins. To stop
+that and the automatic updates, set `plugins.auto_update_check_hours` to `0`.
 
 ### Existing volumes and upgrades
 
@@ -101,9 +121,16 @@ docker compose run --rm hermes hermes config set model.codex_bin /opt/cli/node_m
 docker compose run --rm hermes hermes config set terminal.cwd /workspace
 ```
 
-Regenerate `~/.codex/config.toml` after that, after Hermes upgrades (the
-`hermes-tools` entry pins paths that upgrades replace), and after changing MCP
-servers or Codex plugins:
+An earlier setup may have set `webapp.public_url` to `http://localhost:9120`.
+Clear it, or chat fails from other machines, then restart Hermes:
+
+```sh
+docker compose run --rm hermes hermes config set webapp.public_url ""
+```
+
+Regenerate `~/.codex/config.toml` after changing the Codex settings, after Hermes
+upgrades (the `hermes-tools` entry pins paths that upgrades replace), and after
+changing MCP servers or Codex plugins:
 
 ```sh
 docker compose run --rm hermes hermes codex-runtime migrate

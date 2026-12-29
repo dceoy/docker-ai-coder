@@ -18,7 +18,6 @@ ENV TRIVY_DISABLE_TELEMETRY=true
 ENV TRIVY_SKIP_VERSION_CHECK=true
 ENV PI_TELEMETRY=0
 ENV PI_SKIP_VERSION_CHECK=1
-ENV HERMES_SKIP_UPDATE_CHECK=1
 ENV MUSE_CONTRIBUTOR_MODE=0
 ENV OTEL_SDK_DISABLED=true
 ENV PLAYWRIGHT_BROWSERS_PATH=/opt/cli/ms-playwright
@@ -130,6 +129,11 @@ RUN \
       && "${hermes}" config set model.openai_runtime codex_app_server \
       && "${hermes}" config set model.codex_bin /opt/cli/node_modules/.bin/codex \
       && "${hermes}" config set terminal.cwd /workspace \
+      && for key in telemetry.shared_metrics.enabled telemetry.shared_metrics.send nous.guest \
+        tools.connectors.enabled updates.check model_catalog.enabled; do \
+        "${hermes}" config set "${key}" false || exit 1; \
+      done \
+      && "${hermes}" config set telemetry.shared_metrics.offer_version 2 \
       && mkdir /tmp/codex \
       && CODEX_HOME=/tmp/codex "${hermes}" codex-runtime migrate \
       && install -D -m 0600 /tmp/codex/config.toml /opt/agent/.codex/config.toml \
@@ -146,9 +150,6 @@ RUN \
       --mount=type=cache,target=/var/cache/apt,sharing=locked \
       --mount=type=cache,target=/var/lib/apt,sharing=locked \
       ln -s /opt/cli/hermes/.hermes/bin/hermes /usr/local/bin/hermes \
-      && mkdir /etc/hermes \
-      && printf 'telemetry:\n  shared_metrics:\n    enabled: false\n    send: false\n' \
-        > /etc/hermes/config.yaml \
       && playwright install-deps chromium
 
 USER agent

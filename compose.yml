@@ -51,7 +51,7 @@ services:
       HERMES_DASHBOARD_BASIC_AUTH_PASSWORD: ${HERMES_UI_PASSWORD:-}
       HERMES_DASHBOARD_BASIC_AUTH_SECRET: ${HERMES_UI_SECRET:-}
     ports:
-      - '127.0.0.1:9120:9120'
+      - '9120:9120'
     command:
       - hermes
       - gateway
