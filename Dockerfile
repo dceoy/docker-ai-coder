@@ -102,6 +102,7 @@ RUN \
       --mount=type=bind,source=package.json,target=/tmp/package.json \
       --mount=type=bind,source=pnpm-lock.yaml,target=/tmp/pnpm-lock.yaml \
       --mount=type=bind,source=pnpm-workspace.yaml,target=/tmp/pnpm-workspace.yaml \
+      --mount=type=cache,target=/opt/agent/.cache,uid=1000,gid=1000,sharing=locked \
       cp /tmp/package.json /tmp/pnpm-lock.yaml /tmp/pnpm-workspace.yaml /opt/cli/ \
       && pnpm install --frozen-lockfile --store-dir /opt/pnpm/store \
       && node --version && npm --version && npx --version
@@ -114,7 +115,7 @@ RUN \
       && /opt/agsrv/.venv/bin/python -c 'from agsrv.main import app' \
       && find /opt/agsrv/.venv -type d -name __pycache__ -prune -exec rm -rf {} +
 
-# entrypoint.sh relies on the paths listed by `ls`.
+# Hermes pins absolute paths, so install it in the final home, then move it to the staged one.
 RUN \
       --mount=type=cache,target=/opt/agent/.cache/uv,uid=1000,gid=1000,sharing=locked \
       unset UV_PYTHON_PREFERENCE \
@@ -139,9 +140,10 @@ RUN \
       && install -D -m 0600 /tmp/codex/config.toml /opt/agent/.codex/config.toml \
       && rm -rf /tmp/codex /opt/cli/hermes/.build \
       && env "${HERMES_HOME}"/tools/pnpm-*/pnpm store prune --store-dir "${HERMES_HOME}/cache/pnpm/store" \
-      && ls -d "${HERMES_HOME}"/{.env,installs,tools} \
-      && mv "${HERMES_HOME}" /opt/cli/hermes-home \
-      && echo "${version#v}" > /opt/cli/hermes-runtime-stamp \
+      && mkdir /opt/cli/hermes-runtime \
+      && mv "${HERMES_HOME}"/{installs,tools} /opt/cli/hermes-runtime/ \
+      && mv "${HERMES_HOME}" "${HOME}/.hermes" \
+      && echo "${version#v}" > /opt/cli/hermes-runtime/version \
       && find /opt/cli/hermes -type d -name __pycache__ -prune -exec rm -rf {} +
 
 USER root
