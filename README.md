@@ -33,24 +33,16 @@ sbx run -t dceoy/ai-coder:latest shell <workspace>
 
 ## Hermes Agent
 
-Installed at the `mise.toml` version under the `hermes` Compose profile,
-sharing `home-data` (`/home/agent`) with `herdr` (`HERMES_HOME=~/.hermes`,
-`CODEX_HOME=~/.codex`).
-
-Before setup and after upgrades, check
-`docker compose run --rm hermes which -a hermes`: `/usr/local/bin/hermes`
-must not be shadowed by an older `~/.local/bin/hermes` in `home-data`.
+The `hermes` Compose profile shares the `home-data` volume (`/home/agent`) with
+`herdr`. Remove `~/.local/bin/hermes` from the volume if it is an older
+installation that shadows `/usr/local/bin/hermes`.
 
 ### Codex App Server setup
 
 Hermes runs turns via local `codex app-server` over stdio using a ChatGPT
-subscription (no Nous account or OpenAI login on Hermes).
-
-Fresh `home-data` volumes seed `model.provider=openai`,
-`model.openai_runtime=codex_app_server`,
-`model.codex_bin=/opt/cli/node_modules/.bin/codex`, `terminal.cwd=/workspace`,
-and `~/.codex/config.toml`. Sign in and choose a model allowed by your plan
-(e.g. `gpt-6-luna`):
+subscription (no Nous account or OpenAI login on Hermes). Fresh `home-data`
+volumes are already configured for it. Sign in and choose a model allowed by
+your plan (e.g. `gpt-6-luna`):
 
 ```sh
 docker compose run --rm hermes codex login --device-auth
@@ -58,13 +50,9 @@ docker compose run --rm hermes codex login status
 docker compose run --rm hermes hermes config set model.default <model>
 ```
 
-On existing `home-data` volumes, after Hermes upgrades (the `hermes-tools`
-entry pins paths that upgrades replace), or after changing MCP servers or Codex
-plugins, apply the settings and regenerate `~/.codex/config.toml`. Back up that
-file first: `migrate` can reduce `[plugins.*]` tables to their `enabled` flag,
-even outside the managed block. Before starting Codex again, restore plugin
-restrictions such as `disabled_tools` from the backup, without repeating a table
-header that `migrate` wrote.
+On existing volumes, apply the settings and regenerate `~/.codex/config.toml`.
+Repeat `migrate` after Hermes upgrades (the `hermes-tools` entry pins paths that
+upgrades replace) and after changing MCP servers or Codex plugins:
 
 ```sh
 docker compose run --rm hermes hermes config set model.provider openai
@@ -74,32 +62,31 @@ docker compose run --rm hermes hermes config set terminal.cwd /workspace
 docker compose run --rm hermes hermes codex-runtime migrate
 ```
 
+- **Before `migrate`:** back up `~/.codex/config.toml`. `migrate` rewrites the
+  `# managed by hermes-agent` block and can reduce `[plugins.*]` tables anywhere
+  in the file to their `enabled` flag. Codex may have saved its own settings in
+  that block; move them out first: root keys above it, complete
+  `[mcp_servers.<name>]` tables of servers you added with Codex below it. Leave
+  the tables that `migrate` generates (`hermes-tools` and Hermes MCP servers) in
+  place, including saved approvals (`[mcp_servers.<name>.tools.*]`), or Codex
+  rejects the file.
+- **After `migrate`:** before starting Codex, restore plugin restrictions such as
+  `disabled_tools` from the backup without repeating a table header, and do not
+  add a second `default_permissions`; duplicate keys are invalid TOML. Approve
+  the generated servers' tools again. Changes take effect in the next session.
 - Use `openai`, not `openai-codex` (which also requires
   `hermes auth add openai-codex`).
-- `codex-runtime migrate` updates only the `# managed by hermes-agent` block
-  (`default_permissions = ":workspace"`, `hermes-tools` MCP callback, MCP
-  servers, plugins) and preserves edits outside it, except `[plugins.*]` tables.
-  Do not add a second `default_permissions` outside the block; duplicate keys
-  are invalid TOML. Runtime changes take effect next session.
-- Codex can save its own settings (e.g. the default model or `codex mcp add`
-  servers) inside that block, and rerunning `migrate` drops them. Move them out
-  first: root keys above the block, complete `[mcp_servers.<name>]` tables of
-  servers you added with Codex below it. Do not move tables of servers that
-  `migrate` generates (`hermes-tools` and Hermes MCP servers), including saved
-  tool approvals (`[mcp_servers.<name>.tools.*]`): Codex then rejects the file.
-  Approve those tools again after `migrate`.
 - Auxiliary tasks outside Codex turns use the OpenAI API; set `OPENAI_API_KEY`
   (`hermes config set OPENAI_API_KEY <key>`) or `auxiliary.<task>.provider`.
 
 ### Sandbox check
 
-Verify on the deployment host with `cap_drop: ALL` and `no-new-privileges`
-enabled:
+Verify on the deployment host:
 
-1. Start `docker compose run --rm hermes hermes chat`, check `/model --runtime`
+1. In `docker compose run --rm hermes hermes chat`, check that `/model --runtime`
    reports `codex_app_server`, ask Codex to run
-   `pwd && touch /workspace/.codex-write-test`, and verify/clean up on the host
-   with `test -f .codex-write-test && rm .codex-write-test`.
+   `touch /workspace/.codex-write-test`, and run
+   `test -f .codex-write-test && rm .codex-write-test` on the host.
 2. Ask Codex to request approval for `touch /home/agent/.codex-deny-test`,
    choose **Deny**, and verify absence with
    `docker compose run --rm hermes test ! -e /home/agent/.codex-deny-test`.
@@ -117,10 +104,9 @@ docker compose exec -it hermes hermes --tui          # attach TUI to running gat
 
 ### Browser UI (Webapp)
 
-The gateway serves the pre-built Webapp on `127.0.0.1:9120` (the port `9119`
-Dashboard is disabled since the image uses `tini`, not `s6`). Because it
-listens on `0.0.0.0` in the container, configure Basic Auth in a gitignored
-`.env` (`chmod 600 .env`; generate with `openssl rand -hex 24` and
+The gateway serves the Webapp on `127.0.0.1:9120` (the port `9119` Dashboard is
+disabled). It listens on `0.0.0.0` in the container, so configure Basic Auth in
+a gitignored `.env` (`chmod 600 .env`; generate with `openssl rand -hex 24` and
 `openssl rand -hex 32`):
 
 ```dotenv
@@ -141,37 +127,19 @@ docker compose up -d --force-recreate hermes
 docker compose exec hermes hermes webapp --status
 ```
 
-## Runtime isolation
+## Runtime notes
 
 - `herdr` and `hermes` run as `agent` with `cap_drop: ALL` and
-  `no-new-privileges`.
+  `no-new-privileges`, but share credentials (`home-data` and `GH_TOKEN`); do not
+  run untrusted multi-tenant workloads.
 - `AI_CODER_PIDS_LIMIT` defaults to `-1` (unlimited); tighten it (e.g.
   `AI_CODER_PIDS_LIMIT=2048`) after measuring workloads.
-- Credentials are **not** isolated between agents (`home-data` and `GH_TOKEN`
-  are shared); do not run untrusted multi-tenant workloads.
-
-## Image layout
-
-- **Home:** `HOME=/home/agent` (`home-data`), `HERMES_HOME=~/.hermes`,
-  `CODEX_HOME=~/.codex`. `entrypoint.sh` (serialized via `flock`) seeds
-  missing files from `/opt/agent` (including `~/.codex/config.toml`) on a
-  volume's first start, refreshes
-  `~/.hermes/{installs,tools}` from `/opt/cli/hermes-home` on Hermes upgrades
-  without overwriting user state (keeping declined-dependency records), and
-  registers `/workspace` as a Git safe directory. Avoid `docker compose down -v`
-  to preserve state.
-- **Tools:** Mise (`/opt/cli/.mise`), Rust (`/opt/cli/{rustup,cargo}`), pnpm
-  (`/opt/pnpm`), uv (`/usr/local/bin`, Python in `/opt/uv/python`), project
-  envs (`/opt/cli`), Playwright Chromium (`/opt/cli/ms-playwright`).
-- **Shell:** Self-contained `zshrc` from
-  [dceoy/ansible-dev-server](https://github.com/dceoy/ansible-dev-server) +
-  [litmus](https://github.com/dceoy/litmus-zsh-theme) prompt (no Oh My Zsh);
-  on existing volumes, run `cp /opt/agent/.zshrc ~/.zshrc`.
-- **Skills:** Stored in `~/.agents/skills` (seeded from `/opt/agent`),
-  symlinked into `~/.claude/skills` and `~/.codex/skills`, including
-  [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance).
-- **Build inputs:** Staged with BuildKit `RUN --mount=type=bind`, not
-  `COPY`/`ADD`.
+- `home-data` is seeded from `/opt/agent` only on its first start. Hermes upgrades
+  refresh `~/.hermes/{installs,tools}` and keep user state. To take over another
+  newer file, copy it, e.g. `cp /opt/agent/.zshrc ~/.zshrc`. Avoid
+  `docker compose down -v`, which deletes the volume.
+- Tools shared by all users live in `/opt` and `/usr/local`; agent skills are in
+  `~/.agents/skills`, linked into `~/.claude/skills` and `~/.codex/skills`.
 
 ## Dependencies
 
