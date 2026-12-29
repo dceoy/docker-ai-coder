@@ -93,20 +93,23 @@ The Webapp stays off until a password is set. To change the password, repeat ste
 ### Sharing with Nous Research
 
 New volumes turn off usage metrics, the guest account, hosted connectors, update
-checks, and the online model catalog. Turn them off in an existing volume with:
+checks, and the online model catalog. To turn them off in an existing volume:
 
 ```sh
+docker compose pull hermes
 docker compose run --rm hermes bash -c '
   for key in telemetry.shared_metrics.enabled telemetry.shared_metrics.send \
     nous.guest tools.connectors.enabled updates.check model_catalog.enabled; do
     hermes config set "$key" false
   done
   hermes config set telemetry.shared_metrics.offer_version 2'
-docker compose restart hermes
+docker compose up -d --force-recreate hermes
 ```
 
-Hermes still downloads its plugin catalog from Nous to update plugins. To stop
-that and the automatic updates, set `plugins.auto_update_check_hours` to `0`.
+Hermes still downloads its plugin catalog from Nous. To stop that, set both
+`plugins.auto_update_check_hours` to `0` and `security.allow_lazy_installs` to
+`false`. Hermes then no longer updates plugins or installs default plugins and
+optional packages by itself.
 
 ### Existing volumes and upgrades
 
@@ -121,11 +124,16 @@ docker compose run --rm hermes hermes config set model.codex_bin /opt/cli/node_m
 docker compose run --rm hermes hermes config set terminal.cwd /workspace
 ```
 
-An earlier setup may have set `webapp.public_url` to `http://localhost:9120`.
-Clear it, or chat fails from other machines, then restart Hermes:
+If you set up the Webapp from an earlier README:
+
+- Remove `HERMES_UI_*` from `.env`; these values override the stored password.
+- Clear `webapp.public_url`, or chat fails from other machines.
+
+Then repeat step 3 of the quick start and recreate the container:
 
 ```sh
 docker compose run --rm hermes hermes config set webapp.public_url ""
+docker compose up -d --force-recreate hermes
 ```
 
 Regenerate `~/.codex/config.toml` after changing the Codex settings, after Hermes
