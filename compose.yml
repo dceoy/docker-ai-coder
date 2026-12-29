@@ -31,6 +31,7 @@ services:
     working_dir: /workspace
     environment:
       GH_TOKEN: ${GH_TOKEN:-}
+      MISE_TRUSTED_CONFIG_PATHS: /workspace/mise.toml
     entrypoint:
       - /usr/bin/tini
       - --
