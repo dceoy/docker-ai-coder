@@ -1,5 +1,7 @@
 # syntax=docker/dockerfile:1
-FROM dhi.io/sbx-templates:shell-docker AS cli
+FROM dhi.io/sbx-templates:shell-docker AS base
+
+ARG USER_NAME='agent'
 
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 
@@ -26,7 +28,7 @@ ENV CARGO_HOME=/opt/cli/cargo
 ENV UV_LINK_MODE=copy
 ENV UV_PYTHON_INSTALL_DIR=/opt/uv/python
 ENV UV_PYTHON_PREFERENCE=only-managed
-ENV PATH="/home/agent/.local/bin:/home/agent/.opencode/bin:/opt/cli/muse/bin:/opt/cli/.mise/data/shims:/opt/cli/node_modules/.bin:/opt/cli/.venv/bin:/opt/pnpm/bin:/opt/cli/cargo/bin:${PATH}"
+ENV PATH="/home/${USER_NAME}/.local/bin:/home/${USER_NAME}/.opencode/bin:/opt/cli/muse/bin:/opt/cli/.mise/data/shims:/opt/cli/node_modules/.bin:/opt/cli/.venv/bin:/opt/pnpm/bin:/opt/cli/cargo/bin:${PATH}"
 
 USER root
 
@@ -56,9 +58,9 @@ RUN \
         https://raw.githubusercontent.com/dceoy/print-github-tags/master/print-github-tags \
       && curl -fsSL -o /usr/local/bin/cursor.install.sh https://cursor.com/install \
       && chmod +x /usr/local/bin/print-github-tags /usr/local/bin/cursor.install.sh \
-      && install -d -o agent -g agent \
+      && install -d -o "${USER_NAME}" -g "${USER_NAME}" \
         /opt/agent /opt/agsrv /opt/cli /opt/cli/.mise /opt/pnpm /opt/uv \
-      && install -d -m 0700 -o agent -g agent \
+      && install -d -m 0700 -o "${USER_NAME}" -g "${USER_NAME}" \
         /workspace /workspace/repos /workspace/.agsrv-stage /workspace/.agsrv-state
 
 USER agent
@@ -67,13 +69,19 @@ WORKDIR /opt/agent
 RUN \
       curl -fsSL https://get.pnpm.io/install.sh | env SHELL=/bin/bash sh -
 
+HEALTHCHECK NONE
+
+
+FROM base AS mise-tools
+
 # The ARM64 Google Cloud SDK requires Python while mise installs its tools.
 RUN \
       --mount=type=bind,source=pyproject.toml,target=/tmp/pyproject.toml \
       --mount=type=bind,source=uv.lock,target=/tmp/uv.lock \
       --mount=type=cache,target=/opt/agent/.cache/uv,uid=1000,gid=1000,sharing=locked \
       cp /tmp/pyproject.toml /tmp/uv.lock /opt/cli/ \
-      && uv sync --project /opt/cli --locked
+      && uv sync --project /opt/cli --locked \
+      && find /opt/cli/.venv -type d -name __pycache__ -prune -exec rm -rf {} +
 
 RUN \
       --mount=type=bind,source=mise.toml,target=/tmp/mise.toml \
@@ -84,6 +92,9 @@ RUN \
       && mise install --locked --include-lazy \
       && aws --version && gcloud --version && go version && rustc --version && cargo --version \
       && terraform version && trivy --version
+
+
+FROM mise-tools AS dependencies
 
 # Keep the pnpm store in the image: the managed Node runtime links into it.
 RUN \
@@ -99,13 +110,14 @@ RUN \
       --mount=type=cache,target=/opt/agent/.cache/uv,uid=1000,gid=1000,sharing=locked \
       UV_PROJECT_ENVIRONMENT=/opt/agsrv/.venv uv sync --project /opt/cli --locked --no-default-groups \
         --group agsrv --python 3.13 --no-install-project \
-      && /opt/agsrv/.venv/bin/python -c 'from agsrv.main import app'
+      && /opt/agsrv/.venv/bin/python -c 'from agsrv.main import app' \
+      && find /opt/agsrv/.venv -type d -name __pycache__ -prune -exec rm -rf {} +
 
 # entrypoint.sh relies on the paths listed by `ls`.
 RUN \
       --mount=type=cache,target=/opt/agent/.cache/uv,uid=1000,gid=1000,sharing=locked \
       unset UV_PYTHON_PREFERENCE \
-      && export HERMES_HOME=/home/agent/.hermes \
+      && export HERMES_HOME="/home/${USER_NAME}/.hermes" \
       && hermes=/opt/cli/hermes/.hermes/bin/hermes \
       && version="$(mise tool github:NousResearch/hermes-agent --requested)" \
       && mise exec -- install.sh --branch "v${version#v}" --dir /opt/cli/hermes \
@@ -123,7 +135,8 @@ RUN \
       && env "${HERMES_HOME}"/tools/pnpm-*/pnpm store prune --store-dir "${HERMES_HOME}/cache/pnpm/store" \
       && ls -d "${HERMES_HOME}"/{.env,installs,tools} \
       && mv "${HERMES_HOME}" /opt/cli/hermes-home \
-      && echo "${version#v}" > /opt/cli/hermes-runtime-stamp
+      && echo "${version#v}" > /opt/cli/hermes-runtime-stamp \
+      && find /opt/cli/hermes -type d -name __pycache__ -prune -exec rm -rf {} +
 
 USER root
 
@@ -138,6 +151,9 @@ RUN \
 
 USER agent
 
+
+FROM dependencies AS cli
+
 RUN \
       --mount=type=cache,target=/opt/agent/.cache,uid=1000,gid=1000,sharing=locked \
       playwright-cli install-browser chromium \
@@ -150,6 +166,7 @@ RUN \
         ln -sfnr "$(readlink -f "${link}")" "${link}"; \
       done
 
+# hadolint ignore=DL4006
 RUN \
       mkdir -p /opt/cli/muse/bin \
       && curl -fsSL https://dev.meta.ai/install.sh \
@@ -183,7 +200,7 @@ RUN \
       && claude plugin marketplace add --scope=user anthropics/knowledge-work-plugins \
       && claude plugin marketplace add --scope=user openai/codex-plugin-cc \
       && claude plugin install --scope=user codex@openai-codex \
-      && sed -i "s|${HOME}/|/home/agent/|g" \
+      && sed -i "s|${HOME}/|/home/${USER_NAME}/|g" \
         "${CLAUDE_CONFIG_DIR}/plugins/installed_plugins.json" \
         "${CLAUDE_CONFIG_DIR}/plugins/known_marketplaces.json"
 
@@ -203,7 +220,7 @@ RUN \
       && printf '[terminal]\nshell_mode = "login"\n' > "${HOME}/.config/herdr/config.toml" \
       && echo '.DS_Store' > "${HOME}/.gitignore" \
       && git config --global color.ui auto \
-      && git config --global core.excludesfile /home/agent/.gitignore \
+      && git config --global core.excludesfile "/home/${USER_NAME}/.gitignore" \
       && git config --global core.pager '' \
       && git config --global core.quotepath false \
       && git config --global core.precomposeunicode false \
@@ -217,12 +234,11 @@ RUN \
 RUN \
       --mount=type=bind,source=entrypoint.sh,target=/tmp/entrypoint.sh \
       install -m 0755 /tmp/entrypoint.sh /opt/cli/entrypoint.sh \
-      && ! find /home/agent ! -user agent | grep .
+      && ! find "/home/${USER_NAME}" ! -user "${USER_NAME}" | grep .
 
-ENV HOME=/home/agent
+ENV HOME="/home/${USER_NAME}"
 ENV SHELL=/usr/bin/zsh
-WORKDIR /home/agent
+WORKDIR "/home/${USER_NAME}"
 
-HEALTHCHECK NONE
 ENTRYPOINT ["/usr/bin/tini", "--", "/opt/cli/entrypoint.sh"]
 CMD ["herdr", "server"]
