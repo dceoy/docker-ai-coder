@@ -43,37 +43,37 @@ url = "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_
 url_api = "https://api.github.com/repos/rhysd/actionlint/releases/assets/384924919"
 
 [[tools.awscli]]
-version = "2.44.8"
+version = "2.44.9"
 backend = "aqua:aws/aws-cli"
 specifiers = ["2"]
 
 [tools.awscli."platforms.linux-arm64"]
-checksum = "sha256:6310548fa94e90bfa2a789495d841076a5997ae484ede67dca89c7e649a8e348"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.8.zip"
+checksum = "sha256:f00874927d78921320ca282a988ded2e776d176d26ba8f433cd3b2937690652f"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.9.zip"
 
 [tools.awscli."platforms.linux-arm64-musl"]
-checksum = "sha256:6310548fa94e90bfa2a789495d841076a5997ae484ede67dca89c7e649a8e348"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.8.zip"
+checksum = "sha256:f00874927d78921320ca282a988ded2e776d176d26ba8f433cd3b2937690652f"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.9.zip"
 
 [tools.awscli."platforms.linux-x64"]
-checksum = "sha256:26bcf80dd4a42ea441b4d0e6a993bc517814e4aa2af56d9b943996148cbeae32"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.8.zip"
+checksum = "sha256:a3284927f97774184de34af867452165dcd6382fdfce8a01fb9759acfbad08b7"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.9.zip"
 
 [tools.awscli."platforms.linux-x64-musl"]
-checksum = "sha256:26bcf80dd4a42ea441b4d0e6a993bc517814e4aa2af56d9b943996148cbeae32"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.8.zip"
+checksum = "sha256:a3284927f97774184de34af867452165dcd6382fdfce8a01fb9759acfbad08b7"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.9.zip"
 
 [tools.awscli."platforms.macos-arm64"]
-checksum = "sha256:acd55a7f008deb7d7e76a8e2bb6ea59e699f6765fa4af69a042d8db30b9d27b0"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.8.pkg"
+checksum = "sha256:7992d60074aeddef9f8f7e6c3a497e2c3d24ff458dffa1fe54e031c115c2f5dc"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.9.pkg"
 
 [tools.awscli."platforms.macos-x64"]
-checksum = "sha256:acd55a7f008deb7d7e76a8e2bb6ea59e699f6765fa4af69a042d8db30b9d27b0"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.8.pkg"
+checksum = "sha256:7992d60074aeddef9f8f7e6c3a497e2c3d24ff458dffa1fe54e031c115c2f5dc"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.9.pkg"
 
 [tools.awscli."platforms.windows-x64"]
-checksum = "sha256:ae095b9a9e465fc890e0b5b4aa877a7c420e329058008065b66f6b2d897f765c"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.8.msi"
+checksum = "sha256:ec1204bfc3b5feacdd1514829ef22ec36f80baeea1977a703ff29b51cbfdebcd"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.9.msi"
 
 [[tools.gcloud]]
 version = "596.0.2"
